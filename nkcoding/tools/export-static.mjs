@@ -184,6 +184,15 @@ DirectoryIndex index.html
 ${Object.entries(OLD_PAGES).map(([f, t]) => `Redirect 301 /${f} ${t}`).join('\n')}
 </IfModule>
 
+# One address per page: the bare domain goes to www, and /index.html to /.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteCond %{HTTP_HOST} ^${new URL(SITE).hostname.replace(/^www\./, '').replace(/\./g, '\\.')}$ [NC]
+	RewriteRule ^(.*)$ ${SITE}/$1 [R=301,L]
+	RewriteCond %{THE_REQUEST} \\s/index\\.html[\\s?]
+	RewriteRule ^index\\.html$ / [R=301,L]
+</IfModule>
+
 <IfModule mod_expires.c>
 	ExpiresActive On
 	ExpiresByType text/css "access plus 1 month"

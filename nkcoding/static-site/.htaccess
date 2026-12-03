@@ -12,6 +12,15 @@ Redirect 301 /booking.html /contact/
 Redirect 301 /home.html /
 </IfModule>
 
+# One address per page: the bare domain goes to www, and /index.html to /.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteCond %{HTTP_HOST} ^nkcoding\.co\.uk$ [NC]
+	RewriteRule ^(.*)$ https://www.nkcoding.co.uk/$1 [R=301,L]
+	RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+	RewriteRule ^index\.html$ / [R=301,L]
+</IfModule>
+
 <IfModule mod_expires.c>
 	ExpiresActive On
 	ExpiresByType text/css "access plus 1 month"
