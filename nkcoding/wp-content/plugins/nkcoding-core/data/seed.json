@@ -8,7 +8,8 @@
     "email": "shailendavdra@gmail.com",
     "region": "Kent",
     "price_range": "£120 per hour",
-    "hide_address": "1"
+    "hide_address": "1",
+    "hours": ""
   },
   "categories": [
     {
@@ -2284,7 +2285,7 @@
       "caveats": [
         "Prices assume the part is correct for the car and correctly fitted. Extra fault finding is charged at the trade diagnostic rate, with your agreement first.",
         "Jobs needing a manufacturer online session (component protection, SCN, some software loads) depend on that service being available, and are confirmed before we travel.",
-        "Trade prices show at checkout once your trade account is approved."
+        "Garages with a trade account get trade prices on every job."
       ],
       "prep": [
         "VIN",
@@ -2386,7 +2387,7 @@
         },
         {
           "q": "Do you offer this to garages?",
-          "a": "Yes. It's one of our most common trade jobs. Trade account holders see trade pricing at checkout."
+          "a": "Yes. It's one of our most common trade jobs. Trade account holders get trade pricing."
         }
       ],
       "body": [
@@ -2766,8 +2767,8 @@
         [
           "ul",
           [
-            "<strong>Apply below.</strong> Once approved, log in and trade prices show automatically at checkout.",
-            "<strong>Book online or call.</strong> Use <a href=\"/fix/trade-garage-coding-support/\">trade on-site support</a> for a single job, half day or full day, and include the fault codes or the part fitted.",
+            "<strong>Apply below.</strong> Once approved, trade prices apply to every job you send us.",
+            "<strong>Message, call or book.</strong> Use <a href=\"/fix/trade-garage-coding-support/\">trade on-site support</a> for a single job, half day or full day, and include the fault codes or the part fitted.",
             "<strong>Straight answers first.</strong> If a job needs an online manufacturer session or a part we can't work with, we tell you before we travel.",
             "<strong>Invoice your customer as normal.</strong> We invoice you, not them."
           ]
@@ -2919,10 +2920,6 @@
       "terms": true,
       "body": [
         [
-          "p",
-          "<em>Template. Have these reviewed before going live, and make sure they match how you actually trade (VAT status, cancellation window, call-out charges).</em>"
-        ],
-        [
           "h2",
           "Fixed-price jobs"
         ],
@@ -2940,6 +2937,14 @@
         ],
         [
           "h2",
+          "Payment"
+        ],
+        [
+          "p",
+          "Payment is due when the job is finished, unless we agree otherwise when you book. Deposits and fixed-price jobs can be paid in advance by secure payment link. Garages with a trade account are invoiced."
+        ],
+        [
+          "h2",
           "Rearranging and cancelling"
         ],
         [
@@ -2953,6 +2958,75 @@
         [
           "p",
           "We don't carry out emissions-equipment removal or defeat, odometer changes, disabling of safety systems, or immobiliser bypassing, and we'll decline or stop a job that would require them."
+        ]
+      ]
+    },
+    {
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "privacy": true,
+      "seo_title": "Privacy Policy | NKCoding",
+      "meta_description": "How NKCoding uses the details you send us when you ask for a quote, book a job or apply for a trade account.",
+      "body": [
+        [
+          "p",
+          "This explains what NKCoding (North Kent Coding & Diagnostics) does with your details. Questions: call or WhatsApp <a href=\"tel:+447722115258\">07722 115258</a> or email <a href=\"mailto:shailendavdra@gmail.com\">shailendavdra@gmail.com</a>."
+        ],
+        [
+          "h2",
+          "What we collect"
+        ],
+        [
+          "ul",
+          [
+            "The details you send us: name, phone number, email, vehicle registration, VIN, the postcode where the car is, and your description of the fault or job.",
+            "Vehicle data we read while working on your car: fault codes, module and software information, and service records.",
+            "For trade accounts: your business name, contact details and workshop postcode."
+          ]
+        ],
+        [
+          "h2",
+          "Why we use it"
+        ],
+        [
+          "p",
+          "To reply to you, check compatibility, quote, arrange and carry out the job, send your written report, and keep the records we have to keep for tax. We don't sell your details or use them for marketing."
+        ],
+        [
+          "h2",
+          "Who else sees it"
+        ],
+        [
+          "ul",
+          [
+            "WhatsApp (Meta) or your email provider, depending on how you choose to contact us.",
+            "A manufacturer's online service (for example, for digital service history or online coding), which receives the VIN and job details needed.",
+            "A payment provider such as Stripe, if you pay online."
+          ]
+        ],
+        [
+          "h2",
+          "How long we keep it"
+        ],
+        [
+          "p",
+          "Job records and invoices are kept for six years for tax purposes. Enquiries that don't become a job are deleted within 12 months."
+        ],
+        [
+          "h2",
+          "Cookies"
+        ],
+        [
+          "p",
+          "This website doesn't use tracking or advertising cookies."
+        ],
+        [
+          "h2",
+          "Your rights"
+        ],
+        [
+          "p",
+          "You can ask for a copy of the details we hold about you, ask us to correct them, or ask us to delete them where we don't need to keep them. If you're unhappy with how we've handled your details, you can complain to the Information Commissioner's Office (ico.org.uk)."
         ]
       ]
     }

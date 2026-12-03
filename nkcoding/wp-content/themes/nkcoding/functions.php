@@ -50,6 +50,11 @@ add_action(
 	}
 );
 
+/** True when pages are being rendered for the static HTML site (see nkc_is_static()). */
+function nkt_static() {
+	return function_exists( 'nkc_is_static' ) && nkc_is_static();
+}
+
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
@@ -58,8 +63,16 @@ add_action(
 		wp_enqueue_style( 'nkcoding', get_template_directory_uri() . '/assets/css/main.css', array(), NKT_VERSION . '.' . filemtime( $css ) );
 		wp_enqueue_script( 'nkcoding', get_template_directory_uri() . '/assets/js/site.js', array(), NKT_VERSION . '.' . filemtime( $js ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 
+		// Static site: booking and forms by WhatsApp / email. nk-config.js holds the contact details,
+		// an optional form-service endpoint and optional payment links, editable after export.
+		if ( nkt_static() ) {
+			$sjs = get_template_directory() . '/assets/js/static.js';
+			wp_enqueue_script( 'nkcoding-config', home_url( '/nk-config.js' ), array(), null, array( 'in_footer' => true ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+			wp_enqueue_script( 'nkcoding-static', get_template_directory_uri() . '/assets/js/static.js', array( 'nkcoding-config' ), NKT_VERSION . '.' . filemtime( $sjs ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		}
+
 		// Block library CSS only where block content is shown.
-		if ( ! is_singular() && ! is_home() ) {
+		if ( nkt_static() || ( ! is_singular() && ! is_home() ) ) {
 			wp_dequeue_style( 'wp-block-library' );
 			wp_dequeue_style( 'wp-block-library-theme' );
 			wp_dequeue_style( 'global-styles' );
@@ -68,7 +81,7 @@ add_action(
 
 		// WooCommerce assets only where a booking form or the shop is on screen.
 		if ( class_exists( 'WooCommerce' ) ) {
-			$woo_context = is_woocommerce() || is_cart() || is_checkout() || is_account_page() || is_singular( 'nk_service' );
+			$woo_context = ! nkt_static() && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() || is_singular( 'nk_service' ) );
 			if ( ! $woo_context ) {
 				foreach ( array( 'woocommerce-general', 'woocommerce-layout', 'woocommerce-smallscreen', 'wc-blocks-style', 'wc-blocks-vendors-style' ) as $h ) {
 					wp_dequeue_style( $h );
@@ -146,7 +159,7 @@ add_filter(
 );
 
 function nkt_cart_link() {
-	if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
+	if ( nkt_static() || ! function_exists( 'WC' ) || ! WC()->cart ) {
 		return;
 	}
 	$count = WC()->cart->get_cart_contents_count();

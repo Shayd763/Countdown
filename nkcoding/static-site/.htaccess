@@ -1,0 +1,22 @@
+# NKCoding static site (Apache). Safe to delete if your host ignores .htaccess.
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+<IfModule mod_alias.c>
+Redirect 301 /services.html /fix/
+Redirect 301 /brands.html /marques/
+Redirect 301 /common-issues.html /services/distress-diagnostics/
+Redirect 301 /areas-covered.html /areas-we-cover/
+Redirect 301 /about.html /equipment/
+Redirect 301 /booking.html /contact/
+Redirect 301 /home.html /
+</IfModule>
+
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresByType text/css "access plus 1 month"
+	ExpiresByType application/javascript "access plus 1 month"
+	ExpiresByType font/woff2 "access plus 1 year"
+	ExpiresByType image/svg+xml "access plus 1 month"
+	ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

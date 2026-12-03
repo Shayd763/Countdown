@@ -193,7 +193,48 @@ while ( have_posts() ) :
 				<p class="nk-label"><?php echo esc_html( $b[0] ); ?></p>
 				<h2 class="nk-book__title"><?php echo esc_html( $short ); ?></h2>
 				<?php
-				if ( $s['product'] && function_exists( 'woocommerce_template_single_add_to_cart' ) ) :
+				if ( nkt_static() ) :
+					// Static site: a booking request sent by WhatsApp or email (assets/js/static.js).
+					$opts = array();
+					if ( $s['product'] && $s['product']->is_type( 'variable' ) ) {
+						foreach ( $s['product']->get_children() as $vid ) {
+							$v = wc_get_product( $vid );
+							if ( $v && $v->is_purchasable() ) {
+								$opts[] = array( implode( ' / ', array_filter( array_values( $v->get_attributes() ) ) ), (float) $v->get_price() );
+							}
+						}
+					}
+					$attr  = $s['product'] && $s['product']->is_type( 'variable' ) ? implode( ' / ', array_map( 'wc_attribute_label', array_keys( $s['product']->get_variation_attributes() ) ) ) : '';
+					$notes = array(
+						'fixed'   => __( 'We confirm compatibility from your reg before the day. Pay on the day, or by secure payment link once the job is confirmed.', 'nkcoding' ),
+						'deposit' => $b[1],
+						'quote'   => $b[1],
+					);
+					?>
+					<?php if ( null !== $s['price_from'] ) : ?>
+						<p class="nk-book__price"><?php echo esc_html( $opts ? sprintf( /* translators: %s price */ __( 'From %s', 'nkcoding' ), nkc_money( $s['price_from'] ) ) : nkc_money( $s['price_from'] ) ); ?></p>
+					<?php endif; ?>
+					<p class="nk-book__note"><?php echo esc_html( $notes[ $s['booking'] ] ?? $notes['fixed'] ); ?></p>
+					<form class="nk-book__form nk-form nk-form--book" data-nk-book data-service="<?php echo esc_attr( $short ); ?>" data-sku="<?php echo esc_attr( $s['product'] ? $s['product']->get_sku() : '' ); ?>">
+						<?php if ( $opts ) : ?>
+							<p class="nk-field"><label for="nkb-option"><?php echo esc_html( $attr ?: __( 'Option', 'nkcoding' ) ); ?> <abbr title="required">*</abbr></label>
+								<select id="nkb-option" name="option" required>
+									<option value=""><?php esc_html_e( 'Choose…', 'nkcoding' ); ?></option>
+									<?php foreach ( $opts as $o ) : ?>
+										<option value="<?php echo esc_attr( $o[0] ); ?>"><?php echo esc_html( $o[0] . ' — ' . nkc_money( $o[1] ) ); ?></option>
+									<?php endforeach; ?>
+								</select></p>
+						<?php endif; ?>
+						<p class="nk-field"><label for="nkb-reg"><?php esc_html_e( 'Registration', 'nkcoding' ); ?> <abbr title="required">*</abbr></label><input id="nkb-reg" name="reg" required maxlength="10" autocapitalize="characters"></p>
+						<p class="nk-field"><label for="nkb-postcode"><?php esc_html_e( 'Postcode where the car is', 'nkcoding' ); ?> <abbr title="required">*</abbr></label><input id="nkb-postcode" name="postcode" required maxlength="9" autocapitalize="characters" autocomplete="postal-code"></p>
+						<p class="nk-field"><label for="nkb-notes"><?php esc_html_e( 'Anything we should know? (optional)', 'nkcoding' ); ?></label><textarea id="nkb-notes" name="notes" rows="2"></textarea></p>
+						<button class="nk-btn nk-btn--primary nk-btn--block" type="submit" value="whatsapp"><?php esc_html_e( 'Book on WhatsApp', 'nkcoding' ); ?></button>
+						<button class="nk-btn nk-btn--block nk-book__alt" type="submit" value="email" data-nk-send-email><?php esc_html_e( 'Book by email', 'nkcoding' ); ?></button>
+						<a class="nk-btn nk-btn--block nk-book__alt" href="#" data-nk-pay hidden><?php echo esc_html( 'fixed' === $s['booking'] ? __( 'Pay online', 'nkcoding' ) : __( 'Pay deposit online', 'nkcoding' ) ); ?></a>
+						<p class="nk-form__status" data-nk-form-status role="status" hidden></p>
+					</form>
+				<?php
+				elseif ( $s['product'] && function_exists( 'woocommerce_template_single_add_to_cart' ) ) :
 					$GLOBALS['product'] = $s['product']; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 					wc_print_notices();
 					?>
@@ -216,7 +257,7 @@ while ( have_posts() ) :
 					<li><?php esc_html_e( 'Time confirmed by phone or WhatsApp', 'nkcoding' ); ?></li>
 					<li><?php esc_html_e( 'Manufacturer-level software', 'nkcoding' ); ?></li>
 					<li><?php esc_html_e( 'Written report emailed after every job', 'nkcoding' ); ?></li>
-					<li><?php esc_html_e( 'Garages: trade prices on account', 'nkcoding' ); ?></li>
+					<li><?php echo esc_html( nkt_static() ? __( 'Garages: ask about trade rates', 'nkcoding' ) : __( 'Garages: trade prices on account', 'nkcoding' ) ); ?></li>
 				</ul>
 				<?php if ( nkc_tel() ) : ?>
 					<p class="nk-book__call"><?php esc_html_e( 'Prefer to talk?', 'nkcoding' ); ?> <a href="tel:<?php echo esc_attr( nkc_tel() ); ?>"><?php echo esc_html( nkc_setting( 'phone' ) ); ?></a></p>

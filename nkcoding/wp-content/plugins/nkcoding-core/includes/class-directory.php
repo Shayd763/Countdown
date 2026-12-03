@@ -190,7 +190,14 @@ class NKC_Directory {
 		$marques  = get_the_terms( $post, 'nk_marque' );
 		$types    = nkc_requirement_types();
 		$req      = $s['requires'];
-		$keywords = strtolower( wp_strip_all_tags( $s['title'] . ' ' . $s['summary'] . ' ' . get_post_meta( $post->ID, '_nk_short', true ) . ' ' . str_replace( '-', ' ', implode( ' ', $data ) ) . ' ' . implode( ' ', wp_list_pluck( array_intersect_key( $types, array_flip( $req ) ), 'label' ) ) ) );
+		// Factory software of the marques it covers, so "ODIS" or "Xentry" finds the right jobs.
+		$software = array();
+		if ( $marques && ! is_wp_error( $marques ) ) {
+			foreach ( $marques as $m ) {
+				$software = array_merge( $software, nkc_term_software( $m ) );
+			}
+		}
+		$keywords = strtolower( wp_strip_all_tags( implode( ' ', array_unique( $software ) ) . ' ' . $s['title'] . ' ' . $s['summary'] . ' ' . get_post_meta( $post->ID, '_nk_short', true ) . ' ' . str_replace( '-', ' ', implode( ' ', $data ) ) . ' ' . implode( ' ', wp_list_pluck( array_intersect_key( $types, array_flip( $req ) ), 'label' ) ) ) );
 		$badge    = array(
 			'fixed'   => __( 'Fixed price', 'nkcoding' ),
 			'deposit' => __( 'Diagnostic deposit', 'nkcoding' ),

@@ -2,6 +2,8 @@
 
 A problem-first coding and diagnostics directory with built-in booking for **nkcoding.co.uk**. Niche coding unlocks come first (full-screen CarPlay, factory CarPlay activation, AMG/performance menus, digital service history, air suspension calibration, import conversions). Local distress diagnostics and B2B trade support back them up. It covers North Kent (Gravesend, Dartford, Medway), London, Essex and Sussex, for car owners and independent garages.
 
+> **Going live now on Fasthosts (FTP, no WordPress):** upload the ready-made plain HTML site in [`static-site/`](static-site/) with FileZilla. See [`STATIC-SITE.md`](STATIC-SITE.md). Bookings arrive by WhatsApp or email. The WordPress + WooCommerce build below is for later, and uses the same content and URLs.
+
 **Data model & WooCommerce setup:** see [`docs/data-model.md`](docs/data-model.md).
 
 ```

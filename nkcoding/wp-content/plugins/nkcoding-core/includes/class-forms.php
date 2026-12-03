@@ -44,6 +44,11 @@ class NKC_Forms {
 	}
 
 	private static function open( $type ) {
+		if ( nkc_is_static() ) {
+			// Static site: assets/js/static.js sends it by WhatsApp, email or the form service in nk-config.js.
+			return '<form class="nk-form" data-nk-static-form="' . esc_attr( $type ) . '">'
+				. '<p class="nk-hp" aria-hidden="true"><label>Leave blank<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>';
+		}
 		$out  = '<form class="nk-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		$out .= wp_nonce_field( 'nkc_form_' . $type, '_nkc', true, false );
 		$out .= '<input type="hidden" name="action" value="nkc_form"><input type="hidden" name="type" value="' . esc_attr( $type ) . '">';
@@ -54,6 +59,9 @@ class NKC_Forms {
 	}
 
 	private static function notice() {
+		if ( nkc_is_static() ) {
+			return '';
+		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$s = isset( $_GET['nk_sent'] ) ? sanitize_key( $_GET['nk_sent'] ) : '';
 		if ( 'ok' === $s ) {
@@ -90,7 +98,7 @@ class NKC_Forms {
 		$out .= self::field( 'message', __( 'What\'s happening, or what would you like coded?', 'nkcoding' ), 'textarea', true, 'placeholder="' . esc_attr__( 'Warning messages, fault codes, when it started, anything already replaced…', 'nkcoding' ) . '"' );
 		$out .= '</div>';
 		$out .= '<p class="nk-form__consent">' . esc_html__( 'We only use these details to reply to you about your vehicle.', 'nkcoding' ) . '</p>';
-		$out .= '<button class="nk-btn nk-btn--lg" type="submit">' . esc_html__( 'Send — we\'ll check and reply', 'nkcoding' ) . '</button></form>';
+		$out .= self::submit( __( 'Send — we\'ll check and reply', 'nkcoding' ) ) . '</form>';
 		return $out;
 	}
 
@@ -101,11 +109,22 @@ class NKC_Forms {
 		$out .= self::field( 'company', __( 'Garage / business name', 'nkcoding' ), 'text', true, 'autocomplete="organization"' );
 		$out .= self::field( 'name', __( 'Contact name', 'nkcoding' ), 'text', true, 'autocomplete="name"' );
 		$out .= self::field( 'phone', __( 'Phone', 'nkcoding' ), 'tel', true, 'autocomplete="tel"' );
-		$out .= self::field( 'email', __( 'Email (your trade login)', 'nkcoding' ), 'email', true, 'autocomplete="email"' );
+		$out .= self::field( 'email', nkc_is_static() ? __( 'Email', 'nkcoding' ) : __( 'Email (your trade login)', 'nkcoding' ), 'email', true, 'autocomplete="email"' );
 		$out .= self::field( 'postcode', __( 'Workshop postcode', 'nkcoding' ), 'text', true, 'autocomplete="postal-code" autocapitalize="characters"' );
 		$out .= self::field( 'message', __( 'Marques you see most & the jobs you\'d send us', 'nkcoding' ), 'textarea', false );
-		$out .= '</div><button class="nk-btn nk-btn--lg" type="submit">' . esc_html__( 'Apply for a trade account', 'nkcoding' ) . '</button></form>';
+		$out .= '</div>' . self::submit( __( 'Apply for a trade account', 'nkcoding' ) ) . '</form>';
 		return $out;
+	}
+
+	/** Submit button; on the static site, a WhatsApp / email pair. */
+	private static function submit( $label ) {
+		if ( ! nkc_is_static() ) {
+			return '<button class="nk-btn nk-btn--lg" type="submit">' . esc_html( $label ) . '</button>';
+		}
+		return '<div class="nk-form__send">'
+			. '<button class="nk-btn nk-btn--lg nk-btn--primary" type="submit" value="whatsapp">' . esc_html__( 'Send on WhatsApp', 'nkcoding' ) . '</button>'
+			. '<button class="nk-btn nk-btn--lg nk-btn--outline" type="submit" value="email" data-nk-send-email>' . esc_html__( 'Send by email', 'nkcoding' ) . '</button>'
+			. '</div><p class="nk-form__status" data-nk-form-status role="status" hidden></p>';
 	}
 
 	public static function handle() {

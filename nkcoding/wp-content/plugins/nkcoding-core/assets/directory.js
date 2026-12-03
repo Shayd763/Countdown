@@ -113,6 +113,21 @@
 			});
 		}
 
+		// Filters from the URL (?q=…&marque=…). WordPress pre-selects them server-side; a static host can't.
+		if (window.URLSearchParams) {
+			var params = new URLSearchParams(window.location.search);
+			if (qInput && params.get('q') && !qInput.value) { qInput.value = params.get('q'); }
+			KEYS.forEach(function (k) {
+				var v = params.get(k);
+				if (!v) { return; }
+				Array.prototype.forEach.call(form.querySelectorAll('input[data-nk-filter="' + k + '"]'), function (r) {
+					if (r.value === v) { r.checked = true; }
+				});
+				var sel = form.querySelector('select[data-nk-filter="' + k + '"]');
+				if (sel && Array.prototype.some.call(sel.options, function (o) { return o.value === v; })) { sel.value = v; }
+			});
+		}
+
 		apply(false);
 	}
 

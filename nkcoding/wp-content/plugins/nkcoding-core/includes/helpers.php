@@ -293,3 +293,13 @@ function nkc_breadcrumbs() {
 function nkc_seo_plugin_active() {
 	return defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' );
 }
+
+/**
+ * Static-export mode: pages are rendered for a plain HTML site (tools/export-static.mjs),
+ * so booking and forms go by WhatsApp / email / form service instead of WooCommerce
+ * and admin-post. Enabled by defining NKC_STATIC (see tools/static/nk-static-mode.php).
+ */
+function nkc_is_static() {
+	return (bool) apply_filters( 'nkc_static', defined( 'NKC_STATIC' ) && NKC_STATIC );
+}
+
