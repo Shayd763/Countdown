@@ -51,7 +51,7 @@
 	// Reveal sections as they enter the viewport, staggering their list items.
 	var reveals = document.querySelectorAll('[data-reveal]');
 	Array.prototype.forEach.call(reveals, function (sec) {
-		var items = sec.querySelectorAll('.nk-index li, .nk-steps li, .nk-marques li, .nk-cat, .nk-area-card, .nk-card');
+		var items = sec.querySelectorAll('.nk-index li, .nk-unlocks li, .nk-steps li, .nk-marques li, .nk-cat, .nk-area-card, .nk-card');
 		Array.prototype.forEach.call(items, function (el, i) { el.style.setProperty('--i', Math.min(i, 12)); });
 	});
 	if (reduce || !('IntersectionObserver' in window)) {

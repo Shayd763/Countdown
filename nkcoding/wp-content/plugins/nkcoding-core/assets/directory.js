@@ -2,7 +2,7 @@
 (function () {
 	'use strict';
 
-	var KEYS = ['category', 'symptom', 'marque', 'audience'];
+	var KEYS = ['category', 'symptom', 'marque', 'system', 'audience'];
 
 	function norm(s) {
 		return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').trim();
@@ -13,18 +13,25 @@
 		'ad blue': 'adblue', 'scr': 'adblue', 'def': 'adblue', 'nox': 'adblue', 'urea': 'adblue',
 		'particulate': 'dpf', 'regen': 'dpf', 'fap': 'dpf',
 		'handbrake': 'brake', 'parking brake': 'brake', 'epb': 'brake',
-		'apple': 'carplay', 'android': 'android', 'mirror link': 'carplay',
+		'apple': 'carplay', 'android': 'android', 'mirror link': 'carplay', 'split screen': 'full screen', 'widescreen': 'full screen', 'fullscreen': 'full screen', 'boxed': 'full screen',
+		'amg menu': 'performance', 'race menu': 'performance', 'lap timer': 'performance', 'g meter': 'performance', 'boost gauge': 'performance', 'oil temp': 'performance',
+		'start stop': 'start/stop', 'auto start': 'start/stop', 'vim': 'video in motion', 'dvd': 'video in motion',
+		'jdm': 'import', 'japanese': 'import', 'grey import': 'import', 'us spec': 'import', 'mph': 'import', 'fm band': 'import',
+		'osh': 'service history', 'dsb': 'service history', 'dsr': 'service history',
+		'comand': 'ntg', 'mbux': 'ntg6', 'discover pro': 'mib', 'idrive': 'nbt', 'sync3': 'sync 3', 'pivi': 'pivi pro',
 		'ecall': 'sos', 'emergency call': 'sos',
 		'service book': 'service history', 'dsh': 'service history', 'stamp': 'service history',
 		'airmatic': 'air suspension', 'abc': 'air suspension'
 	};
 
-	function expand(q) {
+	// Synonym phrases for a query (each matched as a whole phrase, not word by word).
+	function synonyms(q) {
 		q = norm(q);
+		var out = [];
 		Object.keys(SYNONYMS).forEach(function (k) {
-			if (q.indexOf(k) !== -1) { q += ' ' + SYNONYMS[k]; }
+			if ((' ' + q + ' ').indexOf(' ' + k + ' ') !== -1) { out.push(norm(SYNONYMS[k])); } // whole words only: "scr" must not match "screen"
 		});
-		return q;
+		return out;
 	}
 
 	function init(root) {
@@ -47,18 +54,18 @@
 
 		function apply(push) {
 			var s = state();
-			var terms = expand(s.q).split(/\s+/).filter(Boolean);
+			var words = norm(s.q).split(/\s+/).filter(Boolean);
+			var extra = synonyms(s.q);
 			var shown = 0;
 			cards.forEach(function (card) {
 				var ok = KEYS.every(function (k) {
 					return !s[k] || (' ' + card.getAttribute('data-' + k) + ' ').indexOf(' ' + s[k] + ' ') !== -1;
 				});
-				if (ok && terms.length) {
-					var hay = card.getAttribute('data-search');
-					// Match if the original words all match, or any expanded synonym matches.
-					var words = norm(s.q).split(/\s+/).filter(Boolean);
+				if (ok && words.length) {
+					var hay = card._nkHay || (card._nkHay = norm(card.getAttribute('data-search')).replace(/\s+/g, ' '));
+					// Every typed word matches, or one of the synonym phrases does.
 					ok = words.every(function (w) { return hay.indexOf(w) !== -1; }) ||
-						terms.slice(words.length).some(function (w) { return hay.indexOf(w) !== -1; });
+						extra.some(function (p) { return hay.indexOf(p) !== -1; });
 				}
 				card.hidden = !ok;
 				if (ok) { shown++; }

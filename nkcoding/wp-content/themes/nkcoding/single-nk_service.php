@@ -14,6 +14,10 @@ while ( have_posts() ) :
 	$cat      = nkc_primary_term( get_the_ID(), 'nk_category' );
 	$marques  = get_the_terms( get_the_ID(), 'nk_marque' );
 	$symptoms = get_the_terms( get_the_ID(), 'nk_symptom' );
+	$systems  = get_the_terms( get_the_ID(), 'nk_system' );
+	$types    = function_exists( 'nkc_requirement_types' ) ? nkc_requirement_types() : array();
+	$req      = $s['requires'] ?? array();
+	$lead     = array_values( array_diff( $req, array( 'coding' ) ) )[0] ?? ( $req ? 'coding' : '' );
 	$areas    = get_terms( array( 'taxonomy' => 'nk_area', 'hide_empty' => false ) );
 	$short    = get_post_meta( get_the_ID(), '_nk_short', true ) ?: get_the_title();
 	$booking  = array(
@@ -52,7 +56,11 @@ while ( have_posts() ) :
 				<?php if ( $s['mode'] ) : ?>
 					<div><dt><?php esc_html_e( 'Where', 'nkcoding' ); ?></dt><dd><?php echo esc_html( $s['mode'] ); ?></dd></div>
 				<?php endif; ?>
-				<div><dt><?php esc_html_e( 'Booking', 'nkcoding' ); ?></dt><dd><?php echo esc_html( $b[0] ); ?></dd></div>
+				<?php if ( $lead ) : ?>
+					<div><dt><?php esc_html_e( 'Job type', 'nkcoding' ); ?></dt><dd><a href="#nk-compat"><?php echo esc_html( $types[ $lead ]['label'] ); ?></a></dd></div>
+				<?php else : ?>
+					<div><dt><?php esc_html_e( 'Booking', 'nkcoding' ); ?></dt><dd><?php echo esc_html( $b[0] ); ?></dd></div>
+				<?php endif; ?>
 			</dl>
 		</div>
 	</header>
@@ -84,10 +92,20 @@ while ( have_posts() ) :
 				</section>
 			<?php endif; ?>
 
-			<?php if ( $s['caveats'] || ( $marques && ! is_wp_error( $marques ) ) ) : ?>
+			<?php if ( $s['caveats'] || $req || ( $marques && ! is_wp_error( $marques ) ) ) : ?>
 				<section class="nk-block nk-caveats" aria-labelledby="nk-compat" data-reveal>
 					<p class="nk-label"><?php echo esc_html( $num() ); ?> — <?php esc_html_e( 'Compatibility', 'nkcoding' ); ?></p>
 					<h2 id="nk-compat"><?php esc_html_e( 'Will it work on your car?', 'nkcoding' ); ?></h2>
+					<?php if ( $req ) : ?>
+						<div class="nk-jobtype">
+							<p class="nk-jobtype__h"><?php esc_html_e( 'What this job depends on', 'nkcoding' ); ?></p>
+							<ul class="nk-jobtype__list">
+								<?php foreach ( $req as $r ) : ?>
+									<li class="nk-jobtype__item nk-jobtype__item--<?php echo esc_attr( $r ); ?>"><strong><?php echo esc_html( $types[ $r ]['label'] ); ?></strong><span><?php echo esc_html( $types[ $r ]['desc'] ); ?></span></li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+					<?php endif; ?>
 					<?php
 					if ( $marques && ! is_wp_error( $marques ) ) :
 						$top = array_filter( $marques, static fn( $m ) => 0 === $m->parent );
@@ -100,6 +118,18 @@ while ( have_posts() ) :
 							<div><dt><?php esc_html_e( 'Marques', 'nkcoding' ); ?></dt><dd><?php echo wp_kses_post( $fmt( $top ) ); ?></dd></div>
 							<?php if ( $sub ) : ?>
 								<div><dt><?php esc_html_e( 'Common platforms', 'nkcoding' ); ?></dt><dd><?php echo wp_kses_post( $fmt( $sub ) ); ?></dd></div>
+							<?php endif; ?>
+							<?php
+							if ( $systems && ! is_wp_error( $systems ) ) :
+								$units = array_filter( $systems, static fn( $t ) => 0 !== $t->parent && 'head-units' === get_term( $t->parent )->slug );
+								$other = array_filter( $systems, static fn( $t ) => 0 !== $t->parent && 'head-units' !== get_term( $t->parent )->slug );
+								?>
+								<?php if ( $units ) : ?>
+									<div><dt><?php esc_html_e( 'Head units', 'nkcoding' ); ?></dt><dd><?php echo wp_kses_post( $fmt( $units ) ); ?></dd></div>
+								<?php endif; ?>
+								<?php if ( $other ) : ?>
+									<div><dt><?php esc_html_e( 'Systems', 'nkcoding' ); ?></dt><dd><?php echo wp_kses_post( $fmt( $other ) ); ?></dd></div>
+								<?php endif; ?>
 							<?php endif; ?>
 						</dl>
 					<?php endif; ?>

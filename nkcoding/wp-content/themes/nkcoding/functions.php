@@ -229,12 +229,12 @@ function nkt_terms( $taxonomy, $args = array() ) {
 /** Popular quick-search chips for the hero. */
 function nkt_popular_searches() {
 	$items = array(
+		array( 'Full-screen CarPlay', 'full-screen-carplay-android-auto' ),
+		array( 'CarPlay activation', 'apple-carplay-android-auto-activation' ),
+		array( 'AMG menus', 'performance-menus-cluster-coding' ),
+		array( 'Service history', 'digital-service-history-update' ),
 		array( 'AdBlue countdown', 'adblue-countdown-scr-fault' ),
 		array( 'DPF light', 'dpf-warning-light-regeneration' ),
-		array( 'SOS fault', 'sos-emergency-call-system-fault' ),
-		array( 'CarPlay', 'apple-carplay-android-auto-activation' ),
-		array( 'EPB pads', 'electronic-parking-brake-service-mode' ),
-		array( 'Service history', 'digital-service-history-update' ),
 	);
 	$out = array();
 	foreach ( $items as $i ) {

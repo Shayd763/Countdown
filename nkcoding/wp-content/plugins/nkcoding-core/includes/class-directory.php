@@ -26,20 +26,20 @@ class NKC_Directory {
 	}
 
 	public static function shortcode( $atts ) {
-		return self::render( shortcode_atts( array( 'category' => '', 'symptom' => '', 'marque' => '', 'audience' => '', 'filters' => '1', 'limit' => 200, 'heading' => '' ), $atts ) );
+		return self::render( shortcode_atts( array( 'category' => '', 'symptom' => '', 'marque' => '', 'system' => '', 'audience' => '', 'filters' => '1', 'limit' => 200, 'heading' => '' ), $atts ) );
 	}
 
 	/**
 	 * @param array $args See class doc. Also accepts 'posts' => WP_Post[] to render a given set.
 	 */
 	public static function render( $args = array() ) {
-		$args = wp_parse_args( $args, array( 'category' => '', 'symptom' => '', 'marque' => '', 'audience' => '', 'filters' => '1', 'limit' => 200, 'posts' => null, 'heading' => '' ) );
+		$args = wp_parse_args( $args, array( 'category' => '', 'symptom' => '', 'marque' => '', 'system' => '', 'audience' => '', 'filters' => '1', 'limit' => 200, 'posts' => null, 'heading' => '' ) );
 
 		if ( is_array( $args['posts'] ) ) {
 			$posts = $args['posts'];
 		} else {
 			$tax_query = array();
-			foreach ( array( 'category', 'symptom', 'marque', 'audience' ) as $k ) {
+			foreach ( array( 'category', 'symptom', 'marque', 'system', 'audience' ) as $k ) {
 				if ( $args[ $k ] ) {
 					$tax_query[] = array( 'taxonomy' => 'nk_' . $k, 'field' => 'slug', 'terms' => array_map( 'trim', explode( ',', $args[ $k ] ) ) );
 				}
@@ -124,8 +124,9 @@ class NKC_Directory {
 
 		echo '<div class="nk-filters__selects">';
 		$selects = array(
-			'symptom'  => array( 'nk_symptom', __( 'Symptom / warning light', 'nkcoding' ), __( 'Any symptom', 'nkcoding' ) ),
+			'symptom'  => array( 'nk_symptom', __( 'Problem, feature or warning', 'nkcoding' ), __( 'Any problem or feature', 'nkcoding' ) ),
 			'marque'   => array( 'nk_marque', __( 'Marque / chassis', 'nkcoding' ), __( 'Any marque', 'nkcoding' ) ),
+			'system'   => array( 'nk_system', __( 'Head unit / system', 'nkcoding' ), __( 'Any head unit or system', 'nkcoding' ) ),
 			'audience' => array( 'nk_audience', __( 'I am a…', 'nkcoding' ), __( 'Car owner or garage', 'nkcoding' ) ),
 		);
 		foreach ( $selects as $key => $s ) {
@@ -167,7 +168,7 @@ class NKC_Directory {
 			return '';
 		}
 		$data = array();
-		foreach ( array( 'category', 'symptom', 'marque', 'audience' ) as $k ) {
+		foreach ( array( 'category', 'symptom', 'marque', 'system', 'audience' ) as $k ) {
 			$terms = get_the_terms( $post, 'nk_' . $k );
 			$slugs = array();
 			if ( $terms && ! is_wp_error( $terms ) ) {
@@ -182,14 +183,16 @@ class NKC_Directory {
 		}
 		$cat      = nkc_primary_term( $post->ID, 'nk_category' );
 		$marques  = get_the_terms( $post, 'nk_marque' );
-		$keywords = strtolower( wp_strip_all_tags( $s['title'] . ' ' . $s['summary'] . ' ' . get_post_meta( $post->ID, '_nk_short', true ) . ' ' . str_replace( '-', ' ', implode( ' ', $data ) ) ) );
+		$types    = nkc_requirement_types();
+		$req      = $s['requires'];
+		$keywords = strtolower( wp_strip_all_tags( $s['title'] . ' ' . $s['summary'] . ' ' . get_post_meta( $post->ID, '_nk_short', true ) . ' ' . str_replace( '-', ' ', implode( ' ', $data ) ) . ' ' . implode( ' ', wp_list_pluck( array_intersect_key( $types, array_flip( $req ) ), 'label' ) ) ) );
 		$badge    = array(
 			'fixed'   => __( 'Fixed price', 'nkcoding' ),
 			'deposit' => __( 'Diagnostic deposit', 'nkcoding' ),
 			'quote'   => __( 'Free compatibility check', 'nkcoding' ),
 		);
 
-		$html  = '<li class="nk-card" data-category="' . esc_attr( $data['category'] ) . '" data-symptom="' . esc_attr( $data['symptom'] ) . '" data-marque="' . esc_attr( $data['marque'] ) . '" data-audience="' . esc_attr( $data['audience'] ) . '" data-search="' . esc_attr( $keywords ) . '">';
+		$html  = '<li class="nk-card" data-category="' . esc_attr( $data['category'] ) . '" data-symptom="' . esc_attr( $data['symptom'] ) . '" data-marque="' . esc_attr( $data['marque'] ) . '" data-system="' . esc_attr( $data['system'] ) . '" data-requires="' . esc_attr( implode( ' ', $req ) ) . '" data-audience="' . esc_attr( $data['audience'] ) . '" data-search="' . esc_attr( $keywords ) . '">';
 		$html .= '<a class="nk-card__link" href="' . esc_url( $s['url'] ) . '">';
 		$html .= '<span class="nk-card__body">';
 		if ( $cat ) {
@@ -202,6 +205,11 @@ class NKC_Directory {
 			$html .= '<span class="nk-card__price">' . esc_html( sprintf( /* translators: %s price */ __( 'From %s', 'nkcoding' ), nkc_money( $s['price_from'] ) ) ) . '</span>';
 		}
 		$html .= '<span class="nk-tag nk-tag--' . esc_attr( $s['booking'] ) . '">' . esc_html( $badge[ $s['booking'] ] ?? '' ) . '</span>';
+		// Lead with the most important dependency, so "coding only" and "needs hardware" read differently at a glance.
+		$lead = array_values( array_diff( $req, array( 'coding' ) ) )[0] ?? ( $req ? 'coding' : '' );
+		if ( $lead ) {
+			$html .= '<span class="nk-tag nk-tag--req nk-tag--' . esc_attr( $lead ) . '" title="' . esc_attr( $types[ $lead ]['desc'] ) . '">' . esc_html( $types[ $lead ]['short'] ) . '</span>';
+		}
 		if ( $marques && ! is_wp_error( $marques ) ) {
 			$top   = array_filter( $marques, static fn( $m ) => 0 === $m->parent );
 			$names = wp_list_pluck( $top ?: $marques, 'name' );

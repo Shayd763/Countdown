@@ -46,6 +46,25 @@ while ( have_posts() ) :
 			<?php endforeach; ?>
 		</ul>
 	</div>
+	<?php foreach ( nkt_terms( 'nk_system' ) as $i => $group ) : ?>
+		<?php $units = nkt_terms( 'nk_system', array( 'parent' => $group->term_id ) ); ?>
+		<?php if ( $units ) : ?>
+			<section class="nk-section nk-section--rule nk-section--tight" data-reveal>
+				<div class="nk-wrap">
+					<header class="nk-section__head">
+						<p class="nk-label"><?php echo esc_html( 0 === $i ? __( 'Head units', 'nkcoding' ) : __( 'Systems', 'nkcoding' ) ); ?></p>
+						<h2><a href="<?php echo esc_url( get_term_link( $group ) ); ?>" style="color:inherit;text-decoration:none"><?php echo esc_html( $group->name ); ?></a></h2>
+						<p><?php echo esc_html( wp_strip_all_tags( $group->description ) ); ?></p>
+					</header>
+					<ol class="nk-index">
+						<?php foreach ( $units as $u ) : ?>
+							<li><a href="<?php echo esc_url( get_term_link( $u ) ); ?>"><span class="nk-index__name"><?php echo esc_html( $u->name ); ?></span><span class="nk-arrow" aria-hidden="true">→</span></a></li>
+						<?php endforeach; ?>
+					</ol>
+				</div>
+			</section>
+		<?php endif; ?>
+	<?php endforeach; ?>
 	<?php get_template_part( 'template-parts/cta-band', null, array( 'heading' => __( 'Different make or model?', 'nkcoding' ), 'text' => __( 'Send the registration and we\'ll tell you honestly what we can do for it.', 'nkcoding' ) ) ); ?>
 </main>
 	<?php

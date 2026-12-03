@@ -164,7 +164,7 @@ class NKC_Schema {
 			$post    = get_queried_object();
 			$graph[] = self::service( $post );
 			$graph[] = self::faq( nkc_service( $post )['faqs'], get_permalink( $post ) );
-		} elseif ( is_post_type_archive( 'nk_service' ) || is_tax( array( 'nk_symptom', 'nk_category', 'nk_marque', 'nk_area', 'nk_audience' ) ) ) {
+		} elseif ( is_post_type_archive( 'nk_service' ) || is_tax( NKC_Content::TAXONOMIES ) ) {
 			global $wp_query;
 			$list = array();
 			foreach ( (array) $wp_query->posts as $i => $p ) {

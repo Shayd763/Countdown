@@ -16,7 +16,7 @@ class NKC_Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'menus' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
 		add_action( 'admin_post_nkc_seed', array( __CLASS__, 'handle_seed' ) );
-		foreach ( array( 'nk_symptom', 'nk_category', 'nk_marque', 'nk_audience', 'nk_area' ) as $tax ) {
+		foreach ( NKC_Content::TAXONOMIES as $tax ) {
 			add_action( "{$tax}_edit_form_fields", array( __CLASS__, 'term_fields' ) );
 			add_action( "edited_{$tax}", array( __CLASS__, 'save_term' ) );
 		}
@@ -80,6 +80,13 @@ class NKC_Admin {
 		}
 		echo '</select></p>';
 		$text( 'nk_product_id', __( 'Linked WooCommerce product ID', 'nkcoding' ), get_post_meta( $post->ID, '_nk_product_id', true ) );
+		echo '</div>';
+		echo '<fieldset style="margin:1em 0"><legend><strong>' . esc_html__( 'Job type: what this depends on', 'nkcoding' ) . '</strong></legend><p class="description" style="margin-top:0">' . esc_html__( 'Shown on the page and the directory card so customers know whether it is simple coding or needs hardware, firmware, online access or a repair first.', 'nkcoding' ) . '</p>';
+		foreach ( nkc_requirement_types() as $k => $r ) {
+			printf( '<label style="display:block;margin:.3em 0"><input type="checkbox" name="nk_requires[]" value="%s"%s> <strong>%s</strong> <span class="description">— %s</span></label>', esc_attr( $k ), checked( in_array( $k, $s['requires'], true ), true, false ), esc_html( $r['label'] ), esc_html( $r['desc'] ) );
+		}
+		echo '<input type="hidden" name="nk_requires_present" value="1"></fieldset>';
+		echo '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">';
 		$text( 'nk_price_from', __( 'Fallback "from" price (£, if no product)', 'nkcoding' ), get_post_meta( $post->ID, '_nk_price_from', true ) );
 		echo '</div>';
 
@@ -129,6 +136,10 @@ class NKC_Admin {
 		}
 		if ( isset( $_POST['nk_faqs'] ) ) {
 			update_post_meta( $post_id, '_nk_faqs', self::parse_faqs( wp_unslash( $_POST['nk_faqs'] ) ) );
+		}
+		if ( isset( $_POST['nk_requires_present'] ) ) {
+			$req = array_map( 'sanitize_key', (array) wp_unslash( $_POST['nk_requires'] ?? array() ) );
+			update_post_meta( $post_id, '_nk_requires', array_values( array_intersect( array_keys( nkc_requirement_types() ), $req ) ) );
 		}
 		// phpcs:enable
 	}
@@ -204,6 +215,16 @@ class NKC_Admin {
 			<th scope="row"><label for="nk_seo_title"><?php esc_html_e( 'Page H1 / SEO title', 'nkcoding' ); ?></label></th>
 			<td><input name="nk_seo_title" id="nk_seo_title" type="text" value="<?php echo esc_attr( get_term_meta( $term->term_id, 'nk_seo_title', true ) ); ?>"></td>
 		</tr>
+		<?php if ( 'nk_symptom' === $term->taxonomy ) : ?>
+		<tr class="form-field">
+			<th scope="row"><label for="nk_kind"><?php esc_html_e( 'Kind', 'nkcoding' ); ?></label></th>
+			<td><select name="nk_kind" id="nk_kind">
+				<option value="fault" <?php selected( get_term_meta( $term->term_id, 'nk_kind', true ), 'fault' ); ?>><?php esc_html_e( 'Fault / warning (distress)', 'nkcoding' ); ?></option>
+				<option value="feature" <?php selected( get_term_meta( $term->term_id, 'nk_kind', true ), 'feature' ); ?>><?php esc_html_e( 'Feature / niche problem (unlock)', 'nkcoding' ); ?></option>
+			</select>
+			<p class="description"><?php esc_html_e( 'Decides whether it is listed under "Unlocks" or "Something wrong?" on the home page.', 'nkcoding' ); ?></p></td>
+		</tr>
+		<?php endif; ?>
 		<tr class="form-field">
 			<th scope="row"><label for="nk_intro"><?php esc_html_e( 'Page body (below the listings)', 'nkcoding' ); ?></label></th>
 			<td><?php wp_editor( get_term_meta( $term->term_id, 'nk_intro', true ), 'nk_intro', array( 'textarea_rows' => 8, 'media_buttons' => false ) ); ?>
@@ -219,6 +240,9 @@ class NKC_Admin {
 		update_term_meta( $term_id, 'nk_icon', sanitize_key( wp_unslash( $_POST['nk_icon'] ?? '' ) ) );
 		update_term_meta( $term_id, 'nk_seo_title', sanitize_text_field( wp_unslash( $_POST['nk_seo_title'] ?? '' ) ) );
 		update_term_meta( $term_id, 'nk_intro', wp_kses_post( wp_unslash( $_POST['nk_intro'] ?? '' ) ) );
+		if ( isset( $_POST['nk_kind'] ) ) {
+			update_term_meta( $term_id, 'nk_kind', 'feature' === $_POST['nk_kind'] ? 'feature' : 'fault' );
+		}
 	}
 
 	/* ---------- Settings & setup ---------- */
@@ -309,15 +333,15 @@ class NKC_Admin {
 			}
 			echo '</ul></div>';
 		}
-		echo '<p>' . esc_html__( 'Imports the starter content from the plugin\'s data/seed.json: symptoms, categories, marques & chassis, coverage areas, every fix / service page, a linked WooCommerce product for each, the core pages (Trade, Contact, Equipment, Areas, Marques) and the main menu.', 'nkcoding' ) . '</p>';
-		echo '<p>' . esc_html__( 'Safe to run more than once: existing items are matched by slug and skipped. Tick "overwrite" only if you want to reset service copy back to the seed version (your edits to those pages are replaced; prices and products are never overwritten).', 'nkcoding' ) . '</p>';
+		echo '<p>' . esc_html__( 'Imports the starter content from the plugin\'s data/seed.json: problems & feature unlocks, categories, marques & chassis, head units & systems, coverage areas, every fix / service page, a linked WooCommerce product for each, the core pages (Trade, Contact, Equipment, Areas, Marques) and the main menu.', 'nkcoding' ) . '</p>';
+		echo '<p>' . esc_html__( 'Safe to run more than once: existing items are matched by slug and skipped. Tick "overwrite" to re-apply the seed: service copy and job types are reset to the seed version, WooCommerce products, prices and variations are synced to it, and retired services redirect to their replacements. Your edits to those pages and prices are replaced.', 'nkcoding' ) . '</p>';
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'WooCommerce is not active — pages will be created without bookable products. Activate WooCommerce and run this again to add them.', 'nkcoding' ) . '</p></div>';
 		}
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'nkc_seed' );
 		echo '<input type="hidden" name="action" value="nkc_seed">';
-		echo '<p><label><input type="checkbox" name="update" value="1"> ' . esc_html__( 'Overwrite existing service copy with the seed version', 'nkcoding' ) . '</label></p>';
+		echo '<p><label><input type="checkbox" name="update" value="1"> ' . esc_html__( 'Overwrite: re-apply service copy and sync products & prices from the seed', 'nkcoding' ) . '</label></p>';
 		submit_button( __( 'Import starter content', 'nkcoding' ) );
 		echo '</form></div>';
 	}

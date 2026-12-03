@@ -1,0 +1,79 @@
+Taxonomy,Filter,Slug,Name,Parent,Kind,URL,Services
+nk_category,Category,coding-retrofits,Coding unlocks & retrofits,,,/services/coding-retrofits/,10
+nk_category,Category,distress-diagnostics,Distress diagnostics,,,/services/distress-diagnostics/,7
+nk_category,Category,service-resets-history,"Resets, adaptations & service history",,,/services/service-resets-history/,10
+nk_symptom,Problem / feature,split-screen-carplay,CarPlay only fills part of the screen,,feature,/symptom/split-screen-carplay/,1
+nk_symptom,Problem / feature,phone-media,No CarPlay / Android Auto,,feature,/symptom/phone-media/,3
+nk_symptom,Problem / feature,hidden-performance-menus,Missing performance / AMG menus,,feature,/symptom/hidden-performance-menus/,1
+nk_symptom,Problem / feature,start-stop-annoyance,Start/Stop turns itself back on,,feature,/symptom/start-stop-annoyance/,2
+nk_symptom,Problem / feature,import-settings,"Imported car: wrong radio, units or language",,feature,/symptom/import-settings/,1
+nk_symptom,Problem / feature,feature-unlock,Another feature I want to unlock,,feature,/symptom/feature-unlock/,8
+nk_symptom,Problem / feature,adblue-countdown,AdBlue / emissions countdown,,fault,/symptom/adblue-countdown/,3
+nk_symptom,Problem / feature,engine-management-light,Engine management light,,fault,/symptom/engine-management-light/,6
+nk_symptom,Problem / feature,dpf-light,DPF / exhaust filter light,,fault,/symptom/dpf-light/,3
+nk_symptom,Problem / feature,limp-mode,Limp mode / reduced power,,fault,/symptom/limp-mode/,4
+nk_symptom,Problem / feature,sos-fault,SOS / eCall fault,,fault,/symptom/sos-fault/,1
+nk_symptom,Problem / feature,brake-warning,Parking brake / brake warning,,fault,/symptom/brake-warning/,3
+nk_symptom,Problem / feature,battery-warning,Battery / charging / start-stop,,fault,/symptom/battery-warning/,2
+nk_symptom,Problem / feature,suspension-warning,Suspension warning / ride height,,fault,/symptom/suspension-warning/,3
+nk_symptom,Problem / feature,service-due,Service due / history missing,,fault,/symptom/service-due/,2
+nk_symptom,Problem / feature,module-replaced,Module replaced / not communicating,,fault,/symptom/module-replaced/,6
+nk_marque,Marque / chassis,mercedes-benz,Mercedes-Benz,,,/marque/mercedes-benz/,22
+nk_marque,Marque / chassis,mercedes-w205,C-Class W205 / S205,mercedes-benz,,/marque/mercedes-benz/mercedes-w205/,5
+nk_marque,Marque / chassis,mercedes-w206,C-Class W206,mercedes-benz,,/marque/mercedes-benz/mercedes-w206/,2
+nk_marque,Marque / chassis,mercedes-w213,E-Class W213,mercedes-benz,,/marque/mercedes-benz/mercedes-w213/,6
+nk_marque,Marque / chassis,mercedes-w177,A-Class W177 / MFA2,mercedes-benz,,/marque/mercedes-benz/mercedes-w177/,3
+nk_marque,Marque / chassis,mercedes-x253,GLC X253,mercedes-benz,,/marque/mercedes-benz/mercedes-x253/,4
+nk_marque,Marque / chassis,mercedes-vans,Sprinter W907 / Vito W447,mercedes-benz,,/marque/mercedes-benz/mercedes-vans/,5
+nk_marque,Marque / chassis,vw-group,"VW Group (VW, Audi, SEAT, Skoda, Cupra)",,,/marque/vw-group/,22
+nk_marque,Marque / chassis,vw-mqb,"MQB (Golf 7, A3 8V, Leon 3, Octavia 3)",vw-group,,/marque/vw-group/vw-mqb/,5
+nk_marque,Marque / chassis,vw-mqb-evo,"MQB Evo (Golf 8, A3 8Y, Octavia 4)",vw-group,,/marque/vw-group/vw-mqb-evo/,3
+nk_marque,Marque / chassis,vw-mlb-evo,"MLB Evo (A4 B9, A5, Q5, Q7)",vw-group,,/marque/vw-group/vw-mlb-evo/,4
+nk_marque,Marque / chassis,vw-vans,Transporter T6 / Crafter,vw-group,,/marque/vw-group/vw-vans/,3
+nk_marque,Marque / chassis,bmw-mini,BMW & MINI,,,/marque/bmw-mini/,21
+nk_marque,Marque / chassis,bmw-f-series,F-series (2011–2019),bmw-mini,,/marque/bmw-mini/bmw-f-series/,2
+nk_marque,Marque / chassis,bmw-g-series,G-series (2017-on),bmw-mini,,/marque/bmw-mini/bmw-g-series/,4
+nk_marque,Marque / chassis,mini-f5x,MINI F55 / F56 / F60,bmw-mini,,/marque/bmw-mini/mini-f5x/,0
+nk_marque,Marque / chassis,land-rover-jaguar,Land Rover & Jaguar,,,/marque/land-rover-jaguar/,19
+nk_marque,Marque / chassis,lr-l494,Range Rover Sport L494,land-rover-jaguar,,/marque/land-rover-jaguar/lr-l494/,2
+nk_marque,Marque / chassis,lr-l462,Discovery 5 L462,land-rover-jaguar,,/marque/land-rover-jaguar/lr-l462/,2
+nk_marque,Marque / chassis,lr-l551,Evoque L551 / Velar L560,land-rover-jaguar,,/marque/land-rover-jaguar/lr-l551/,0
+nk_marque,Marque / chassis,jaguar-x761,Jaguar F-Pace X761 / XE / XF,land-rover-jaguar,,/marque/land-rover-jaguar/jaguar-x761/,0
+nk_marque,Marque / chassis,ford,Ford,,,/marque/ford/,16
+nk_marque,Marque / chassis,ford-transit,Transit / Transit Custom,ford,,/marque/ford/ford-transit/,6
+nk_marque,Marque / chassis,ford-cars,Focus / Kuga / Puma,ford,,/marque/ford/ford-cars/,1
+nk_marque,Marque / chassis,ford-ranger,Ranger,ford,,/marque/ford/ford-ranger/,0
+nk_marque,Marque / chassis,volvo,Volvo,,,/marque/volvo/,17
+nk_marque,Marque / chassis,volvo-spa,"SPA (XC90, XC60, S90/V90)",volvo,,/marque/volvo/volvo-spa/,2
+nk_marque,Marque / chassis,volvo-cma,CMA (XC40),volvo,,/marque/volvo/volvo-cma/,0
+nk_system,Head unit / system,head-units,Head units & infotainment,,,/system/head-units/,2
+nk_system,Head unit / system,vw-mib2,VW Group MIB2 / MIB2.5,head-units,,/system/head-units/vw-mib2/,3
+nk_system,Head unit / system,vw-mib3,VW Group MIB3,head-units,,/system/head-units/vw-mib3/,4
+nk_system,Head unit / system,mercedes-ntg5,Mercedes NTG5 / NTG5.5,head-units,,/system/head-units/mercedes-ntg5/,3
+nk_system,Head unit / system,mercedes-ntg6-mbux,Mercedes MBUX (NTG6 / NTG7),head-units,,/system/head-units/mercedes-ntg6-mbux/,3
+nk_system,Head unit / system,bmw-nbt-evo,BMW NBT EVO (iDrive 5 / 6),head-units,,/system/head-units/bmw-nbt-evo/,1
+nk_system,Head unit / system,bmw-mgu,BMW MGU (iDrive 7 / 8),head-units,,/system/head-units/bmw-mgu/,2
+nk_system,Head unit / system,ford-sync3,Ford SYNC 3,head-units,,/system/head-units/ford-sync3/,1
+nk_system,Head unit / system,jlr-ictp,JLR InControl Touch Pro,head-units,,/system/head-units/jlr-ictp/,0
+nk_system,Head unit / system,jlr-pivi-pro,JLR Pivi Pro,head-units,,/system/head-units/jlr-pivi-pro/,1
+nk_system,Head unit / system,volvo-sensus,Volvo Sensus Connect,head-units,,/system/head-units/volvo-sensus/,0
+nk_system,Head unit / system,vehicle-systems,Vehicle systems,,,/system/vehicle-systems/,2
+nk_system,Head unit / system,scr-adblue,AdBlue / SCR,vehicle-systems,,/system/vehicle-systems/scr-adblue/,3
+nk_system,Head unit / system,dpf-system,DPF / exhaust aftertreatment,vehicle-systems,,/system/vehicle-systems/dpf-system/,3
+nk_system,Head unit / system,epb-system,Electronic parking brake,vehicle-systems,,/system/vehicle-systems/epb-system/,1
+nk_system,Head unit / system,air-suspension-system,Air suspension,vehicle-systems,,/system/vehicle-systems/air-suspension-system/,2
+nk_system,Head unit / system,instrument-cluster,Instrument cluster / virtual cockpit,vehicle-systems,,/system/vehicle-systems/instrument-cluster/,3
+nk_system,Head unit / system,telematics-ecall,Telematics / eCall,vehicle-systems,,/system/vehicle-systems/telematics-ecall/,1
+nk_system,Head unit / system,battery-management,Battery management,vehicle-systems,,/system/vehicle-systems/battery-management/,2
+nk_system,Head unit / system,body-gateway-modules,"Body, comfort & gateway modules",vehicle-systems,,/system/vehicle-systems/body-gateway-modules/,5
+nk_system,Head unit / system,engine-fuel-system,Engine & fuel system,vehicle-systems,,/system/vehicle-systems/engine-fuel-system/,3
+nk_system,Head unit / system,service-records,Service records,vehicle-systems,,/system/vehicle-systems/service-records/,2
+nk_audience,Audience,retail,Car owners,,,/for/retail/,20
+nk_audience,Audience,trade,Independent garages,,,/for/trade/,18
+nk_area,Area,north-kent,North Kent,,,/areas/north-kent/,
+nk_area,Area,gravesend,Gravesend,north-kent,,/areas/north-kent/gravesend/,
+nk_area,Area,dartford,Dartford,north-kent,,/areas/north-kent/dartford/,
+nk_area,Area,medway,Medway,north-kent,,/areas/north-kent/medway/,
+nk_area,Area,london,London,,,/areas/london/,
+nk_area,Area,essex,Essex,,,/areas/essex/,
+nk_area,Area,sussex,Sussex,,,/areas/sussex/,

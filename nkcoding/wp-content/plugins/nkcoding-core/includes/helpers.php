@@ -89,10 +89,53 @@ function nkc_service( $post = null ) {
 		'mode'       => get_post_meta( $id, '_nk_mode', true ),
 		'icon'       => get_post_meta( $id, '_nk_icon', true ) ?: 'wrench',
 		'booking'    => get_post_meta( $id, '_nk_booking', true ) ?: 'fixed',
+		'requires'   => nkc_requires( $id ),
 		'product'    => ( $product && 'publish' === $product->get_status() ) ? $product : null,
 		'price_from' => nkc_price_from( $product, $id ),
 		'url'        => get_permalink( $id ),
 	);
+}
+
+/**
+ * Job types. Every service says honestly what it depends on, so a simple
+ * coding job is never confused with one that needs hardware, firmware,
+ * manufacturer access or a repair first.
+ */
+function nkc_requirement_types() {
+	return array(
+		'coding'    => array(
+			'label' => __( 'Straightforward coding', 'nkcoding' ),
+			'short' => __( 'Coding only', 'nkcoding' ),
+			'desc'  => __( 'A coding, adaptation or reset on hardware the car already has. Normally finished in one visit.', 'nkcoding' ),
+		),
+		'hardware'  => array(
+			'label' => __( 'Depends on fitted hardware', 'nkcoding' ),
+			'short' => __( 'Hardware dependent', 'nkcoding' ),
+			'desc'  => __( 'Only possible if the right head unit, display, USB / authentication port, module or sensor is already fitted. We check this from your VIN first.', 'nkcoding' ),
+		),
+		'firmware'  => array(
+			'label' => __( 'Depends on firmware / certificates', 'nkcoding' ),
+			'short' => __( 'Firmware dependent', 'nkcoding' ),
+			'desc'  => __( 'May need a software update, a feature certificate (FEC / FSC / SFD) or a manufacturer release. Newer or locked software builds sometimes can\'t be changed.', 'nkcoding' ),
+		),
+		'online'    => array(
+			'label' => __( 'Manufacturer online access', 'nkcoding' ),
+			'short' => __( 'Online access', 'nkcoding' ),
+			'desc'  => __( 'Recorded or authorised through the manufacturer\'s own online system. Availability and turnaround vary by brand.', 'nkcoding' ),
+		),
+		'diagnosis' => array(
+			'label' => __( 'Diagnosis first', 'nkcoding' ),
+			'short' => __( 'Diagnosis first', 'nkcoding' ),
+			'desc'  => __( 'The fault has to be found, and usually repaired, before anything is reset or adapted. Resetting a live fault only brings it back.', 'nkcoding' ),
+		),
+	);
+}
+
+/** The job-type keys stored on a service, in display order. */
+function nkc_requires( $service_id ) {
+	$raw = get_post_meta( $service_id, '_nk_requires', true );
+	$raw = is_array( $raw ) ? $raw : array_filter( array_map( 'trim', explode( ',', (string) $raw ) ) );
+	return array_values( array_intersect( array_keys( nkc_requirement_types() ), $raw ) );
 }
 
 /** "From £x" figure: live WooCommerce price where linked, otherwise the stored fallback. */
@@ -190,6 +233,7 @@ function nkc_breadcrumbs() {
 		$tax  = get_taxonomy( $term->taxonomy );
 		$hubs = array(
 			'nk_marque' => get_page_by_path( 'marques' ),
+			'nk_system' => get_page_by_path( 'marques' ),
 			'nk_area'   => get_page_by_path( 'areas-we-cover' ),
 		);
 		if ( ! empty( $hubs[ $term->taxonomy ] ) ) {

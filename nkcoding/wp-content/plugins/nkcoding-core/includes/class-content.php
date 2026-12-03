@@ -6,9 +6,10 @@
  * URL map
  *   /fix/                         directory hub (post type archive)
  *   /fix/{service}/               problem / service page (canonical, indexed)
- *   /symptom/{warning-light}/     symptom hub
+ *   /symptom/{problem}/           problem / feature-unlock / warning-light hub
  *   /services/{category}/         Distress diagnostics, Coding & retrofits, Service history
  *   /marque/{marque}/{chassis}/   marque & chassis pages (hierarchical)
+ *   /system/{group}/{system}/     head units (NTG6, MIB3, NBT EVO…) and vehicle systems (SCR, EPB…)
  *   /areas/{area}/                coverage pages (hierarchical: north-kent/gravesend)
  *   /for/{retail|trade}/          audience filter (noindex — thin by nature)
  */
@@ -19,9 +20,13 @@ class NKC_Content {
 
 	const LIST_META = array( '_nk_triggers', '_nk_resolution', '_nk_caveats', '_nk_prep' );
 
+	/** Every taxonomy the directory filters on, in filter order. */
+	const TAXONOMIES = array( 'nk_category', 'nk_symptom', 'nk_marque', 'nk_system', 'nk_audience', 'nk_area' );
+
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'register' ) );
 		add_action( 'pre_get_posts', array( __CLASS__, 'archive_queries' ) );
+		add_action( 'template_redirect', array( __CLASS__, 'redirect_retired' ), 1 );
 	}
 
 	public static function register() {
@@ -48,9 +53,10 @@ class NKC_Content {
 		);
 
 		$taxes = array(
-			'nk_symptom'  => array( __( 'Symptoms & warning lights', 'nkcoding' ), __( 'Symptom', 'nkcoding' ), 'symptom', false ),
+			'nk_symptom'  => array( __( 'Problems & feature unlocks', 'nkcoding' ), __( 'Problem / feature', 'nkcoding' ), 'symptom', false ),
 			'nk_category' => array( __( 'Service categories', 'nkcoding' ), __( 'Category', 'nkcoding' ), 'services', false ),
 			'nk_marque'   => array( __( 'Marques & chassis', 'nkcoding' ), __( 'Marque / chassis', 'nkcoding' ), 'marque', true ),
+			'nk_system'   => array( __( 'Head units & systems', 'nkcoding' ), __( 'Head unit / system', 'nkcoding' ), 'system', true ),
 			'nk_audience' => array( __( 'Audience', 'nkcoding' ), __( 'Audience', 'nkcoding' ), 'for', false ),
 			'nk_area'     => array( __( 'Coverage areas', 'nkcoding' ), __( 'Area', 'nkcoding' ), 'areas', true ),
 		);
@@ -65,7 +71,7 @@ class NKC_Content {
 					),
 					'public'            => true,
 					'hierarchical'      => true, // checkbox UI for all; URL nesting only where it matters.
-					'show_admin_column' => in_array( $tax, array( 'nk_category', 'nk_symptom', 'nk_marque' ), true ),
+					'show_admin_column' => in_array( $tax, array( 'nk_category', 'nk_symptom', 'nk_marque', 'nk_system' ), true ),
 					'show_in_rest'      => true,
 					'rewrite'           => array(
 						'slug'         => $l[2],
@@ -76,6 +82,7 @@ class NKC_Content {
 			);
 			register_term_meta( $tax, 'nk_icon', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'sanitize_callback' => 'sanitize_key' ) );
 			register_term_meta( $tax, 'nk_seo_title', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'sanitize_callback' => 'sanitize_text_field' ) );
+			register_term_meta( $tax, 'nk_kind', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'sanitize_callback' => 'sanitize_key' ) );
 			register_term_meta( $tax, 'nk_intro', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'sanitize_callback' => 'wp_kses_post' ) );
 		}
 
@@ -84,7 +91,25 @@ class NKC_Content {
 			register_post_meta( 'nk_service', $key, array( 'type' => 'string', 'single' => true, 'show_in_rest' => false, 'auth_callback' => array( __CLASS__, 'can_edit' ) ) );
 		}
 		register_post_meta( 'nk_service', '_nk_product_id', array( 'type' => 'integer', 'single' => true, 'auth_callback' => array( __CLASS__, 'can_edit' ) ) );
+		register_post_meta( 'nk_service', '_nk_requires', array( 'type' => 'array', 'single' => true, 'show_in_rest' => false, 'auth_callback' => array( __CLASS__, 'can_edit' ) ) );
 		register_post_meta( 'nk_service', '_nk_price_from', array( 'type' => 'string', 'single' => true, 'auth_callback' => array( __CLASS__, 'can_edit' ) ) );
+	}
+
+	/** 301 retired /fix/{old}/ URLs (set by the seeder) to their replacement. */
+	public static function redirect_retired() {
+		if ( ! is_404() ) {
+			return;
+		}
+		$map = (array) get_option( 'nkc_redirects', array() );
+		if ( ! $map ) {
+			return;
+		}
+		$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH ), '/' );
+		if ( preg_match( '#(?:^|/)fix/([^/]+)$#', $path, $m ) && ! empty( $map[ $m[1] ] ) ) {
+			$target = get_page_by_path( $map[ $m[1] ], OBJECT, 'nk_service' );
+			wp_safe_redirect( $target ? get_permalink( $target ) : get_post_type_archive_link( 'nk_service' ), 301 );
+			exit;
+		}
 	}
 
 	public static function can_edit() {
@@ -100,7 +125,7 @@ class NKC_Content {
 		if ( is_admin() || ! $q->is_main_query() ) {
 			return;
 		}
-		if ( $q->is_post_type_archive( 'nk_service' ) || $q->is_tax( array( 'nk_symptom', 'nk_category', 'nk_marque', 'nk_audience', 'nk_area' ) ) ) {
+		if ( $q->is_post_type_archive( 'nk_service' ) || $q->is_tax( self::TAXONOMIES ) ) {
 			$q->set( 'posts_per_page', 200 );
 			$q->set( 'orderby', array( 'menu_order' => 'ASC', 'title' => 'ASC' ) );
 			$q->set( 'no_found_rows', true );

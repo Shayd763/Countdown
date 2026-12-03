@@ -11,6 +11,9 @@ class NKC_Seeder {
 
 	private static $report = array();
 
+	/** seed.json key → taxonomy. */
+	const TAX_MAP = array( 'categories' => 'nk_category', 'symptoms' => 'nk_symptom', 'marques' => 'nk_marque', 'systems' => 'nk_system', 'audiences' => 'nk_audience', 'areas' => 'nk_area' );
+
 	public static function run( $file, $update = false ) {
 		self::$report = array();
 		if ( ! file_exists( $file ) ) {
@@ -24,15 +27,16 @@ class NKC_Seeder {
 		NKC_Content::register();
 
 		self::defaults();
-		$map = array( 'symptoms' => 'nk_symptom', 'categories' => 'nk_category', 'marques' => 'nk_marque', 'audiences' => 'nk_audience', 'areas' => 'nk_area' );
+		$map = self::TAX_MAP;
 		foreach ( $map as $key => $tax ) {
 			foreach ( $seed[ $key ] ?? array() as $i => $t ) {
-				self::term( $tax, $t, 0, $i );
+				self::term( $tax, $t, 0, $i, $update );
 			}
 		}
 		foreach ( $seed['services'] ?? array() as $i => $s ) {
 			self::service( $s, $i, $update );
 		}
+		self::retire( $seed['retired'] ?? array() );
 		foreach ( $seed['pages'] ?? array() as $p ) {
 			self::page( $p, $update );
 		}
@@ -71,10 +75,13 @@ class NKC_Seeder {
 		}
 	}
 
-	private static function term( $tax, $t, $parent = 0, $order = 0 ) {
+	private static function term( $tax, $t, $parent = 0, $order = 0, $update = false ) {
 		$existing = get_term_by( 'slug', $t['slug'], $tax );
 		if ( $existing ) {
 			$id = $existing->term_id;
+			if ( $update ) {
+				wp_update_term( $id, $tax, array( 'name' => $t['name'], 'description' => $t['description'] ?? '' ) );
+			}
 		} else {
 			$res = wp_insert_term( $t['name'], $tax, array( 'slug' => $t['slug'], 'parent' => $parent, 'description' => $t['description'] ?? '' ) );
 			if ( is_wp_error( $res ) ) {
@@ -82,24 +89,115 @@ class NKC_Seeder {
 				return;
 			}
 			$id = $res['term_id'];
-			foreach ( array( 'icon' => 'nk_icon', 'seo_title' => 'nk_seo_title', 'intro' => 'nk_intro' ) as $k => $meta ) {
-				if ( ! empty( $t[ $k ] ) ) {
-					update_term_meta( $id, $meta, $t[ $k ] );
-				}
-			}
-			update_term_meta( $id, 'nk_order', $order );
 		}
+		// Term meta is always refreshed so re-importing picks up new order / kind / copy.
+		foreach ( array( 'icon' => 'nk_icon', 'seo_title' => 'nk_seo_title', 'intro' => 'nk_intro', 'kind' => 'nk_kind' ) as $k => $meta ) {
+			if ( ! empty( $t[ $k ] ) && ( ! $existing || $update || '' === (string) get_term_meta( $id, $meta, true ) || 'kind' === $k ) ) {
+				update_term_meta( $id, $meta, $t[ $k ] );
+			}
+		}
+		update_term_meta( $id, 'nk_order', $order );
 		foreach ( $t['children'] ?? array() as $i => $child ) {
-			self::term( $tax, $child, $id, $i );
+			self::term( $tax, $child, $id, $i, $update );
 		}
 	}
 
-	private static function product( $s ) {
+	/**
+	 * Retired services: unpublished, and their old URL 301s to the replacement
+	 * (see NKC_Content::redirect_retired). seed.json: "retired": { "old-slug": "new-slug" }.
+	 */
+	private static function retire( $retired ) {
+		$map = (array) get_option( 'nkc_redirects', array() );
+		foreach ( $retired as $old => $new ) {
+			$map[ sanitize_title( $old ) ] = sanitize_title( $new );
+			$post = get_page_by_path( $old, OBJECT, 'nk_service' );
+			if ( $post && 'publish' === $post->post_status ) {
+				wp_update_post( array( 'ID' => $post->ID, 'post_status' => 'draft' ) );
+				delete_post_meta( $post->ID, '_nk_product_id' );
+				self::log( "Service retired: {$old} → {$new} (301)" );
+			}
+		}
+		update_option( 'nkc_redirects', $map, false );
+	}
+
+	/**
+	 * Re-import: bring an existing product in line with seed.json (name, prices,
+	 * trade prices, variations). A simple ↔ variable change archives the old
+	 * product (SKU suffixed, set to draft) so a fresh one can be created.
+	 * Returns the product ID to keep, or 0 if a new one should be created.
+	 */
+	private static function sync_product( $pid, $s ) {
+		$p       = $s['product'];
+		$product = wc_get_product( $pid );
+		$is_var  = ! empty( $p['variations'] );
+		if ( ! $product ) {
+			return 0;
+		}
+		if ( $product->is_type( 'variable' ) !== $is_var ) {
+			$product->set_sku( $p['sku'] . '-old-' . $pid );
+			$product->set_status( 'draft' );
+			$product->save();
+			self::log( "Product {$p['sku']} archived (type changed); creating a new one." );
+			return 0;
+		}
+		$product->set_name( $p['name'] ?? $s['short'] );
+		$product->set_short_description( $s['summary'] );
+		if ( ! $is_var ) {
+			$product->set_regular_price( (string) $p['price'] );
+			$product->update_meta_data( '_nk_trade_price', isset( $p['trade_price'] ) ? (string) $p['trade_price'] : '' );
+			$product->save();
+			self::log( "Product synced: {$p['sku']}" );
+			return $pid;
+		}
+		$key  = sanitize_title( $p['attribute'] );
+		$attr = new WC_Product_Attribute();
+		$attr->set_name( $p['attribute'] );
+		$attr->set_options( wp_list_pluck( $p['variations'], 'option' ) );
+		$attr->set_visible( true );
+		$attr->set_variation( true );
+		$product->set_attributes( array( $attr ) );
+		$product->save();
+		$have = array();
+		foreach ( $product->get_children() as $vid ) {
+			$v = wc_get_product( $vid );
+			if ( $v ) {
+				$have[ (string) $v->get_attribute( $key ) ] = $v;
+			}
+		}
+		$wanted = array();
+		foreach ( $p['variations'] as $row ) {
+			$wanted[] = $row['option'];
+			$var      = $have[ $row['option'] ] ?? new WC_Product_Variation();
+			if ( ! $var->get_id() ) {
+				$var->set_parent_id( $pid );
+				$var->set_virtual( true );
+			}
+			$var->set_attributes( array( $key => $row['option'] ) );
+			$var->set_regular_price( (string) $row['price'] );
+			$var->set_status( 'publish' );
+			$var->update_meta_data( '_nk_trade_price', isset( $row['trade_price'] ) ? (string) $row['trade_price'] : '' );
+			$var->save();
+		}
+		foreach ( $have as $option => $var ) {
+			if ( ! in_array( $option, $wanted, true ) ) {
+				$var->set_status( 'private' ); // Disabled, kept for order history.
+				$var->save();
+			}
+		}
+		WC_Product_Variable::sync( $pid );
+		self::log( "Product synced: {$p['sku']}" );
+		return $pid;
+	}
+
+	private static function product( $s, $update = false ) {
 		if ( ! class_exists( 'WooCommerce' ) || empty( $s['product'] ) ) {
 			return 0;
 		}
 		$p   = $s['product'];
 		$pid = wc_get_product_id_by_sku( $p['sku'] );
+		if ( $pid && $update ) {
+			$pid = self::sync_product( $pid, $s );
+		}
 		if ( $pid ) {
 			return $pid;
 		}
@@ -191,6 +289,7 @@ class NKC_Seeder {
 			'_nk_mode'       => $s['mode'] ?? '',
 			'_nk_icon'       => $s['icon'] ?? 'wrench',
 			'_nk_booking'    => $s['booking'] ?? 'fixed',
+			'_nk_requires'   => array_values( array_intersect( (array) ( $s['requires'] ?? array() ), array_keys( nkc_requirement_types() ) ) ),
 			'_nk_seo_title'  => $s['seo_title'] ?? '',
 			'_nk_meta_desc'  => $s['meta_description'] ?? '',
 			'_nk_price_from' => isset( $s['product']['price'] ) ? (string) $s['product']['price'] : ( isset( $s['product']['variations'][0]['price'] ) ? (string) min( wp_list_pluck( $s['product']['variations'], 'price' ) ) : '' ),
@@ -198,7 +297,7 @@ class NKC_Seeder {
 		foreach ( $meta as $k => $v ) {
 			update_post_meta( $id, $k, $v );
 		}
-		$tax = array( 'symptoms' => 'nk_symptom', 'categories' => 'nk_category', 'marques' => 'nk_marque', 'audiences' => 'nk_audience', 'areas' => 'nk_area' );
+		$tax = self::TAX_MAP;
 		foreach ( $tax as $key => $taxonomy ) {
 			$slugs = $s[ $key ] ?? array();
 			if ( 'areas' === $key && ! $slugs ) {
@@ -215,8 +314,8 @@ class NKC_Seeder {
 			}
 			wp_set_object_terms( $id, $ids, $taxonomy );
 		}
-		if ( ! get_post_meta( $id, '_nk_product_id', true ) ) {
-			$pid = self::product( $s );
+		if ( $update || ! get_post_meta( $id, '_nk_product_id', true ) ) {
+			$pid = self::product( $s, $update );
 			if ( $pid ) {
 				update_post_meta( $id, '_nk_product_id', $pid );
 			}

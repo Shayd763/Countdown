@@ -1,0 +1,1989 @@
+{
+  "_about": "NK Coding directory data model, generated from wp-content/plugins/nkcoding-core/data/seed.json by tools/build-data.mjs. Edit seed.json, not this file.",
+  "job_types": {
+    "coding": "Straightforward coding",
+    "hardware": "Depends on fitted hardware",
+    "firmware": "Depends on firmware / certificates",
+    "online": "Manufacturer online access",
+    "diagnosis": "Diagnosis first"
+  },
+  "booking_types": {
+    "fixed": "Fixed price, paid online",
+    "deposit": "Diagnostic / assessment deposit, deducted from the final bill",
+    "quote": "Free compatibility check, then a deposit"
+  },
+  "taxonomies": {
+    "nk_category": {
+      "label": "Category",
+      "url": "/services/{slug}/",
+      "terms": [
+        {
+          "slug": "coding-retrofits",
+          "name": "Coding unlocks & retrofits",
+          "description": "Full-screen CarPlay, factory smartphone activation, performance menus, comfort coding and region conversions, coded on the hardware your car already has. Compatibility checked from your VIN first."
+        },
+        {
+          "slug": "distress-diagnostics",
+          "name": "Distress diagnostics",
+          "description": "Countdown on the dash, limp mode or a warning that won't clear. Dealer-level fault finding at your door, with the cause confirmed from live data before anything is replaced."
+        },
+        {
+          "slug": "service-resets-history",
+          "name": "Resets, adaptations & service history",
+          "description": "The jobs that follow a service or a parts swap: service indicators, parking brakes, battery registration, DPF and SCR adaptations, injector coding and digital service records."
+        }
+      ]
+    },
+    "nk_symptom": {
+      "label": "Problem / feature",
+      "url": "/symptom/{slug}/",
+      "terms": [
+        {
+          "slug": "split-screen-carplay",
+          "name": "CarPlay only fills part of the screen",
+          "kind": "feature",
+          "description": "Apple CarPlay or Android Auto shows in a boxed or split view instead of using the full width of a widescreen display."
+        },
+        {
+          "slug": "phone-media",
+          "name": "No CarPlay / Android Auto",
+          "kind": "feature",
+          "description": "The screen has no Apple CarPlay or Android Auto option, or it disappeared after a module or software change."
+        },
+        {
+          "slug": "hidden-performance-menus",
+          "name": "Missing performance / AMG menus",
+          "kind": "feature",
+          "description": "No oil or gearbox temperature, boost, G-meter or lap timer pages, or cockpit layouts that higher trims have."
+        },
+        {
+          "slug": "start-stop-annoyance",
+          "name": "Start/Stop turns itself back on",
+          "kind": "feature",
+          "description": "Auto Start/Stop re-enables every journey, lock chimes are missing, or video stops on the passenger screen when moving."
+        },
+        {
+          "slug": "import-settings",
+          "name": "Imported car: wrong radio, units or language",
+          "kind": "feature",
+          "description": "Japanese or US-spec car with the wrong FM band, km/h or Fahrenheit, foreign-language menus or navigation set for another region."
+        },
+        {
+          "slug": "feature-unlock",
+          "name": "Another feature I want to unlock",
+          "kind": "feature",
+          "description": "Displays, comfort features, lighting or region settings you'd like changed."
+        },
+        {
+          "slug": "adblue-countdown",
+          "name": "AdBlue / emissions countdown",
+          "kind": "fault",
+          "description": "\"No engine start in 500 miles\", \"Check AdBlue\" and SCR emissions warnings."
+        },
+        {
+          "slug": "engine-management-light",
+          "name": "Engine management light",
+          "kind": "fault",
+          "description": "Amber engine light, steady or flashing, with or without loss of power."
+        },
+        {
+          "slug": "dpf-light",
+          "name": "DPF / exhaust filter light",
+          "kind": "fault",
+          "description": "Particulate filter warning, regeneration messages or blocked-filter limp mode."
+        },
+        {
+          "slug": "limp-mode",
+          "name": "Limp mode / reduced power",
+          "kind": "fault",
+          "description": "Engine power reduced, gearbox stuck in one gear or a 'Visit workshop' message."
+        },
+        {
+          "slug": "sos-fault",
+          "name": "SOS / eCall fault",
+          "kind": "fault",
+          "description": "\"SOS call system malfunction\", \"Emergency call not available\" and telematics faults."
+        },
+        {
+          "slug": "brake-warning",
+          "name": "Parking brake / brake warning",
+          "kind": "fault",
+          "description": "EPB fault lights, parking brake that won't release, or pads to change on an electronic caliper."
+        },
+        {
+          "slug": "battery-warning",
+          "name": "Battery / charging / start-stop",
+          "kind": "fault",
+          "description": "Battery or charging warnings, start-stop not working, or a new battery fitted."
+        },
+        {
+          "slug": "suspension-warning",
+          "name": "Suspension warning / ride height",
+          "kind": "fault",
+          "description": "Air suspension warnings, car sitting low or uneven, or ride height you want calibrated."
+        },
+        {
+          "slug": "service-due",
+          "name": "Service due / history missing",
+          "kind": "fault",
+          "description": "Service indicator still showing after a service, or a service record to log."
+        },
+        {
+          "slug": "module-replaced",
+          "name": "Module replaced / not communicating",
+          "kind": "fault",
+          "description": "A new or used ECU, cluster, head unit or control module that won't work after fitting."
+        }
+      ]
+    },
+    "nk_marque": {
+      "label": "Marque / chassis",
+      "url": "/marque/{parent}/{slug}/",
+      "terms": [
+        {
+          "slug": "mercedes-benz",
+          "name": "Mercedes-Benz",
+          "description": "Xentry diagnostics and DTS Monaco engineering for Mercedes-Benz cars and vans: AdBlue/SCR, SOS faults, Airmatic, service records and coding.",
+          "children": [
+            {
+              "slug": "mercedes-w205",
+              "name": "C-Class W205 / S205",
+              "description": "2014–2021 C-Class saloon, estate and coupe."
+            },
+            {
+              "slug": "mercedes-w206",
+              "name": "C-Class W206",
+              "description": "2021-on C-Class."
+            },
+            {
+              "slug": "mercedes-w213",
+              "name": "E-Class W213",
+              "description": "2016–2023 E-Class."
+            },
+            {
+              "slug": "mercedes-w177",
+              "name": "A-Class W177 / MFA2",
+              "description": "2018-on A-Class, CLA, GLA, B-Class."
+            },
+            {
+              "slug": "mercedes-x253",
+              "name": "GLC X253",
+              "description": "2015–2022 GLC and GLC Coupe."
+            },
+            {
+              "slug": "mercedes-vans",
+              "name": "Sprinter W907 / Vito W447",
+              "description": "Sprinter and Vito / V-Class vans, common AdBlue countdown candidates."
+            }
+          ]
+        },
+        {
+          "slug": "vw-group",
+          "name": "VW Group (VW, Audi, SEAT, Skoda, Cupra)",
+          "description": "ODIS diagnostics and coding for Volkswagen, Audi, SEAT, Skoda and Cupra: AdBlue faults, DPF, EPB, CarPlay on MIB units, cluster and comfort coding.",
+          "children": [
+            {
+              "slug": "vw-mqb",
+              "name": "MQB (Golf 7, A3 8V, Leon 3, Octavia 3)",
+              "description": "2012–2020 transverse platform."
+            },
+            {
+              "slug": "vw-mqb-evo",
+              "name": "MQB Evo (Golf 8, A3 8Y, Octavia 4)",
+              "description": "2020-on, many modules SFD-protected."
+            },
+            {
+              "slug": "vw-mlb-evo",
+              "name": "MLB Evo (A4 B9, A5, Q5, Q7)",
+              "description": "Audi longitudinal platform."
+            },
+            {
+              "slug": "vw-vans",
+              "name": "Transporter T6 / Crafter",
+              "description": "VW commercial vans."
+            }
+          ]
+        },
+        {
+          "slug": "bmw-mini",
+          "name": "BMW & MINI",
+          "description": "BMW and MINI diagnostics over ENET/DoIP: battery registration, service resets, EPB, AdBlue on diesels and coding on F and G-series.",
+          "children": [
+            {
+              "slug": "bmw-f-series",
+              "name": "F-series (2011–2019)",
+              "description": "1/2/3/4/5 Series, X1, X3, X5 F-chassis."
+            },
+            {
+              "slug": "bmw-g-series",
+              "name": "G-series (2017-on)",
+              "description": "G20 3 Series, G30 5 Series, G05 X5 and more."
+            },
+            {
+              "slug": "mini-f5x",
+              "name": "MINI F55 / F56 / F60",
+              "description": "Third-generation MINI hatch & Countryman."
+            }
+          ]
+        },
+        {
+          "slug": "land-rover-jaguar",
+          "name": "Land Rover & Jaguar",
+          "description": "SDD and Pathfinder diagnostics for Land Rover and Jaguar: air suspension calibration, AdBlue/SCR, DPF, EPB and module configuration.",
+          "children": [
+            {
+              "slug": "lr-l494",
+              "name": "Range Rover Sport L494",
+              "description": "2013–2022 Range Rover Sport."
+            },
+            {
+              "slug": "lr-l462",
+              "name": "Discovery 5 L462",
+              "description": "2017-on Discovery."
+            },
+            {
+              "slug": "lr-l551",
+              "name": "Evoque L551 / Velar L560",
+              "description": "2018-on Evoque and Velar."
+            },
+            {
+              "slug": "jaguar-x761",
+              "name": "Jaguar F-Pace X761 / XE / XF",
+              "description": "Ingenium-era Jaguars."
+            }
+          ]
+        },
+        {
+          "slug": "ford",
+          "name": "Ford",
+          "description": "Ford car and Transit van diagnostics: AdBlue/SCR, DPF, injector coding, battery monitoring resets and SYNC 3 updates.",
+          "children": [
+            {
+              "slug": "ford-transit",
+              "name": "Transit / Transit Custom",
+              "description": "EcoBlue diesel vans."
+            },
+            {
+              "slug": "ford-cars",
+              "name": "Focus / Kuga / Puma",
+              "description": "Recent Ford cars."
+            },
+            {
+              "slug": "ford-ranger",
+              "name": "Ranger",
+              "description": "Ranger pickup."
+            }
+          ]
+        },
+        {
+          "slug": "volvo",
+          "name": "Volvo",
+          "description": "Volvo diagnostics on SPA and CMA platforms: AdBlue/SCR, DPF, EPB, battery registration and air suspension calibration.",
+          "children": [
+            {
+              "slug": "volvo-spa",
+              "name": "SPA (XC90, XC60, S90/V90)",
+              "description": "2015-on large Volvos."
+            },
+            {
+              "slug": "volvo-cma",
+              "name": "CMA (XC40)",
+              "description": "Compact Volvo platform."
+            }
+          ]
+        }
+      ]
+    },
+    "nk_system": {
+      "label": "Head unit / system",
+      "url": "/system/{parent}/{slug}/",
+      "terms": [
+        {
+          "slug": "head-units",
+          "name": "Head units & infotainment",
+          "description": "Factory infotainment units we code: CarPlay and Android Auto activation, full-screen projection, video in motion for passenger screens and region settings.",
+          "children": [
+            {
+              "slug": "vw-mib2",
+              "name": "VW Group MIB2 / MIB2.5",
+              "description": "Composition Media, Discover Media and Discover Pro (Gen 1 and 2), Audi MMI and SEAT / Skoda equivalents, roughly 2014–2020."
+            },
+            {
+              "slug": "vw-mib3",
+              "name": "VW Group MIB3",
+              "description": "Golf 8, Octavia 4, Leon 4, A3 8Y and other 2020-on MQB Evo infotainment."
+            },
+            {
+              "slug": "mercedes-ntg5",
+              "name": "Mercedes NTG5 / NTG5.5",
+              "description": "Audio 20 and COMAND Online on W205, W213 (early), X253 and related models."
+            },
+            {
+              "slug": "mercedes-ntg6-mbux",
+              "name": "Mercedes MBUX (NTG6 / NTG7)",
+              "description": "MBUX on W177, W247, W206, W223, later W213 and related models."
+            },
+            {
+              "slug": "bmw-nbt-evo",
+              "name": "BMW NBT EVO (iDrive 5 / 6)",
+              "description": "ID5 / ID6 software on F-series and early G-series BMW and MINI."
+            },
+            {
+              "slug": "bmw-mgu",
+              "name": "BMW MGU (iDrive 7 / 8)",
+              "description": "Live Cockpit Professional on later G-series models."
+            },
+            {
+              "slug": "ford-sync3",
+              "name": "Ford SYNC 3",
+              "description": "SYNC 3 on Focus, Fiesta, Kuga, Puma, Transit Custom, Ranger and more."
+            },
+            {
+              "slug": "jlr-ictp",
+              "name": "JLR InControl Touch Pro",
+              "description": "Touch Pro and Touch Pro Duo on Land Rover and Jaguar, roughly 2017–2020."
+            },
+            {
+              "slug": "jlr-pivi-pro",
+              "name": "JLR Pivi Pro",
+              "description": "Pivi Pro on Defender L663, facelift Range Rover Sport / Velar and later Jaguar."
+            },
+            {
+              "slug": "volvo-sensus",
+              "name": "Volvo Sensus Connect",
+              "description": "Portrait-screen Sensus on SPA and CMA Volvos up to the Google-based system."
+            }
+          ]
+        },
+        {
+          "slug": "vehicle-systems",
+          "name": "Vehicle systems",
+          "description": "The systems behind the warning lights: emissions aftertreatment, parking brake, air suspension, telematics, clusters and body modules.",
+          "children": [
+            {
+              "slug": "scr-adblue",
+              "name": "AdBlue / SCR",
+              "description": "Selective catalytic reduction: AdBlue tank, pump, heater, doser and NOx sensors."
+            },
+            {
+              "slug": "dpf-system",
+              "name": "DPF / exhaust aftertreatment",
+              "description": "Diesel particulate filter, differential pressure sensor and regeneration."
+            },
+            {
+              "slug": "epb-system",
+              "name": "Electronic parking brake",
+              "description": "EPB calipers, service mode and calibration."
+            },
+            {
+              "slug": "air-suspension-system",
+              "name": "Air suspension",
+              "description": "Airmatic, EAS and air suspension on Mercedes, Land Rover, Audi, VW, Volvo and BMW."
+            },
+            {
+              "slug": "instrument-cluster",
+              "name": "Instrument cluster / virtual cockpit",
+              "description": "Digital and analogue clusters, Virtual Cockpit and MBUX displays."
+            },
+            {
+              "slug": "telematics-ecall",
+              "name": "Telematics / eCall",
+              "description": "SOS emergency call, telematics control units, antennas and backup batteries."
+            },
+            {
+              "slug": "battery-management",
+              "name": "Battery management",
+              "description": "Battery registration, coding and start/stop behaviour."
+            },
+            {
+              "slug": "body-gateway-modules",
+              "name": "Body, comfort & gateway modules",
+              "description": "Body control, comfort, lighting and gateway modules."
+            },
+            {
+              "slug": "engine-fuel-system",
+              "name": "Engine & fuel system",
+              "description": "Engine management, injectors and fuel system adaptations."
+            },
+            {
+              "slug": "service-records",
+              "name": "Service records",
+              "description": "Manufacturer digital service books and service indicators."
+            }
+          ]
+        }
+      ]
+    },
+    "nk_audience": {
+      "label": "Audience",
+      "url": "/for/{slug}/ (noindex)",
+      "terms": [
+        {
+          "slug": "retail",
+          "name": "Car owners",
+          "description": "Private owners. We come to you at home or work."
+        },
+        {
+          "slug": "trade",
+          "name": "Independent garages",
+          "description": "Workshops that need dealer-level coding, adaptations and fault support on site."
+        }
+      ]
+    },
+    "nk_area": {
+      "label": "Area",
+      "url": "/areas/{parent}/{slug}/",
+      "terms": [
+        {
+          "slug": "north-kent",
+          "name": "North Kent",
+          "description": "Our home patch. Same-week mobile diagnostics and coding across Gravesend, Dartford, Medway and the villages in between.",
+          "children": [
+            {
+              "slug": "gravesend",
+              "name": "Gravesend",
+              "description": "Mobile diagnostics and coding in Gravesend, Northfleet, Ebbsfleet, Meopham, Higham and Istead Rise."
+            },
+            {
+              "slug": "dartford",
+              "name": "Dartford",
+              "description": "Mobile diagnostics and coding in Dartford, Greenhithe, Stone, Swanscombe, Wilmington and around Bluewater."
+            },
+            {
+              "slug": "medway",
+              "name": "Medway",
+              "description": "Mobile diagnostics and coding across the Medway towns: Strood, Rochester, Chatham, Gillingham, Rainham and the Hoo Peninsula."
+            }
+          ]
+        },
+        {
+          "slug": "london",
+          "name": "London",
+          "description": "South-east London weekly, wider London by appointment: Bexley, Bexleyheath, Sidcup, Erith, Bromley, Greenwich and Lewisham."
+        },
+        {
+          "slug": "essex",
+          "name": "Essex",
+          "description": "Across the Dartford Crossing to Thurrock, Grays, Basildon, Brentwood and Southend, with wider Essex by appointment."
+        },
+        {
+          "slug": "sussex",
+          "name": "Sussex",
+          "description": "Planned visits across East and West Sussex for coding, retrofits and diagnostics: Crawley, East Grinstead, Haywards Heath and Brighton."
+        }
+      ]
+    }
+  },
+  "services": [
+    {
+      "order": 1,
+      "url": "/fix/full-screen-carplay-android-auto/",
+      "slug": "full-screen-carplay-android-auto",
+      "short": "Full-screen CarPlay & Android Auto",
+      "h1": "CarPlay boxed into part of your widescreen? Code it to use the full display where your head unit supports it",
+      "summary": "Many widescreen head units project Apple CarPlay and Android Auto into a boxed window (for example 1280×720 on a 1920×720 panel) with the factory menus taking the rest. On supported units and software, coding switches projection to the full width of the display. We check the head unit generation, screen and software from your VIN before you pay.",
+      "categories": [
+        "coding-retrofits"
+      ],
+      "problems": [
+        "split-screen-carplay",
+        "phone-media",
+        "feature-unlock"
+      ],
+      "marques": [
+        "bmw-mini",
+        "bmw-f-series",
+        "bmw-g-series",
+        "mercedes-benz",
+        "mercedes-w205",
+        "mercedes-w213",
+        "mercedes-x253",
+        "vw-group",
+        "vw-mqb",
+        "vw-mqb-evo"
+      ],
+      "systems": [
+        "bmw-nbt-evo",
+        "mercedes-ntg5",
+        "vw-mib2",
+        "vw-mib3"
+      ],
+      "audiences": [
+        "retail",
+        "trade"
+      ],
+      "job_type": [
+        "hardware",
+        "firmware"
+      ],
+      "booking": "fixed",
+      "turnaround": "30–60 minutes",
+      "mode": "Mobile",
+      "caveats": [
+        "You need a widescreen display. Smaller factory screens (for example 6.5″ or 8″ units) already use the full panel and there's nothing to gain.",
+        "Support depends on head unit generation and software. BMW NBT EVO on ID5 / ID6 with the 10.25″ screen is well supported; Mercedes NTG5.5 and some VW Group MIB2.5 / MIB3 builds depend on the software version. Some newer or locked firmware builds can't be changed, and a dealer software update can reset it.",
+        "CarPlay or Android Auto must already be active. If it isn't, see factory activation (BMW CarPlay activation is a BMW-licensed feature we don't sell).",
+        "Wireless projection depends on the head unit's hardware. Full-screen coding doesn't make a wired-only unit wireless.",
+        "Phone apps decide how they use the extra width. Most maps and media apps scale well; a few still letterbox.",
+        "Full refund if we can't complete it on a car we confirmed as compatible."
+      ],
+      "faq_count": 4,
+      "product": {
+        "sku": "NK-CARPLAY-FULL",
+        "name": "Full-screen CarPlay & Android Auto coding",
+        "type": "variable",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "attribute": "Head unit",
+        "variations": [
+          {
+            "option": "BMW / MINI — NBT EVO (ID5 / ID6)",
+            "price": 99,
+            "trade_price": 80
+          },
+          {
+            "option": "Mercedes-Benz — NTG5.5",
+            "price": 129,
+            "trade_price": 105
+          },
+          {
+            "option": "VW / Audi / SEAT / Skoda — MIB2.5 / MIB3",
+            "price": 119,
+            "trade_price": 95
+          }
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "url": "/fix/apple-carplay-android-auto-activation/",
+      "slug": "apple-carplay-android-auto-activation",
+      "short": "Factory CarPlay & Android Auto activation",
+      "h1": "No CarPlay on your factory screen? Activate Apple CarPlay & Android Auto where the hardware supports it",
+      "summary": "Many cars were built with head units that can run CarPlay and Android Auto, but the feature wasn't enabled. We check your VIN and software version first, then activate it on the factory screen. No aftermarket box, and your original look and steering-wheel controls stay.",
+      "categories": [
+        "coding-retrofits"
+      ],
+      "problems": [
+        "phone-media",
+        "feature-unlock"
+      ],
+      "marques": [
+        "vw-group",
+        "vw-mqb",
+        "vw-mlb-evo",
+        "mercedes-benz",
+        "mercedes-w205",
+        "mercedes-w213",
+        "mercedes-x253",
+        "ford",
+        "ford-cars"
+      ],
+      "systems": [
+        "vw-mib2",
+        "vw-mib3",
+        "mercedes-ntg5",
+        "mercedes-ntg6-mbux",
+        "ford-sync3"
+      ],
+      "audiences": [
+        "retail"
+      ],
+      "job_type": [
+        "hardware",
+        "firmware"
+      ],
+      "booking": "fixed",
+      "turnaround": "45–90 minutes",
+      "mode": "Mobile",
+      "caveats": [
+        "The head unit must have the right hardware. On VW Group cars the USB hub needs the Apple authentication chip (usually a data-capable port marked with a phone symbol). Charge-only ports and lower-spec units such as Composition Media without App-Connect hardware need parts first.",
+        "Some units need a software update before activation, and some need a feature-enablement code (FEC) or online release from the manufacturer. Locked or very new software builds can't always be activated. We confirm which applies to your VIN before you pay.",
+        "Wireless CarPlay depends on the head unit's Wi-Fi hardware. Many units are wired only, and coding can't add wireless.",
+        "BMW / MINI CarPlay is a licensed feature (FSC) sold by BMW, so we don't offer activation. Full-screen coding for BMWs that already have CarPlay is on its own page.",
+        "Full refund if a compatibility issue we couldn't see in advance stops the activation."
+      ],
+      "faq_count": 4,
+      "product": {
+        "sku": "NK-CARPLAY",
+        "name": "Apple CarPlay & Android Auto activation",
+        "type": "variable",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "attribute": "Head unit",
+        "variations": [
+          {
+            "option": "VW / Audi / SEAT / Skoda — MIB2 / MIB2.5",
+            "price": 149,
+            "trade_price": 120
+          },
+          {
+            "option": "VW / Audi / SEAT / Skoda — MIB3",
+            "price": 169,
+            "trade_price": 135
+          },
+          {
+            "option": "Mercedes-Benz — NTG5 / NTG5.5",
+            "price": 199,
+            "trade_price": 165
+          },
+          {
+            "option": "Ford — SYNC 3",
+            "price": 129,
+            "trade_price": 100
+          }
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "url": "/fix/performance-menus-cluster-coding/",
+      "slug": "performance-menus-cluster-coding",
+      "short": "AMG / performance menus & cluster coding",
+      "h1": "Missing the performance pages your car can already show? Unlock oil and gearbox temps, boost, G-meter and lap timer",
+      "summary": "Many clusters and head units can show performance pages that were left switched off: oil and transmission temperature, boost, G-meter, lap timer, extra Virtual Cockpit or MBUX layouts, digital speed and needle sweep. We code what your hardware and software genuinely support. It's display configuration, not a remap: power and emissions are unchanged.",
+      "categories": [
+        "coding-retrofits"
+      ],
+      "problems": [
+        "hidden-performance-menus",
+        "feature-unlock"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "mercedes-w205",
+        "mercedes-w206",
+        "mercedes-w213",
+        "mercedes-w177",
+        "vw-group",
+        "vw-mqb",
+        "vw-mqb-evo",
+        "vw-mlb-evo",
+        "bmw-mini",
+        "bmw-g-series"
+      ],
+      "systems": [
+        "instrument-cluster",
+        "mercedes-ntg5",
+        "mercedes-ntg6-mbux",
+        "vw-mib2",
+        "vw-mib3",
+        "bmw-mgu"
+      ],
+      "audiences": [
+        "retail"
+      ],
+      "job_type": [
+        "coding",
+        "hardware"
+      ],
+      "booking": "fixed",
+      "turnaround": "30–75 minutes",
+      "mode": "Mobile",
+      "caveats": [
+        "Options depend on cluster and head unit hardware and software. Analogue clusters can't gain Virtual Cockpit layouts, and some readouts need a sensor the car doesn't have (e.g. boost on a non-turbo engine).",
+        "On newer VW Group cars with SFD-protected modules, changes need an online SFD unlock first. On some Mercedes MBUX builds, certain menus are certificate-locked. We confirm from your VIN.",
+        "No engine remapping, power or emissions changes.",
+        "We don't alter mileage / odometer readings."
+      ],
+      "faq_count": 3,
+      "product": {
+        "sku": "NK-CODE-PERF",
+        "name": "Performance menus & cluster coding",
+        "type": "variable",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "attribute": "Marque",
+        "variations": [
+          {
+            "option": "Mercedes-Benz (NTG5.5 / MBUX)",
+            "price": 99,
+            "trade_price": 80
+          },
+          {
+            "option": "VW / Audi / SEAT / Skoda (Virtual Cockpit / MIB)",
+            "price": 79,
+            "trade_price": 60
+          },
+          {
+            "option": "BMW / MINI (G-series)",
+            "price": 99,
+            "trade_price": 80
+          }
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "url": "/fix/digital-service-history-update/",
+      "slug": "digital-service-history-update",
+      "short": "Digital Service History (DSH) update",
+      "h1": "Serviced independently? Get it on the official digital service record and protect the car's value",
+      "summary": "Most manufacturers now keep the service book online. When a service is done independently, it only counts towards provenance and resale value if it's on that record. We log genuine, invoiced work through the manufacturer's official independent-operator access, so dealers and future buyers see it.",
+      "categories": [
+        "coding-retrofits",
+        "service-resets-history"
+      ],
+      "problems": [
+        "service-due"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "mercedes-vans",
+        "land-rover-jaguar",
+        "bmw-mini",
+        "ford",
+        "ford-transit",
+        "vw-group"
+      ],
+      "systems": [
+        "service-records"
+      ],
+      "audiences": [
+        "retail",
+        "trade"
+      ],
+      "job_type": [
+        "online"
+      ],
+      "booking": "fixed",
+      "turnaround": "Usually same or next working day",
+      "mode": "Remote, or at your garage",
+      "caveats": [
+        "We only record genuine work backed by an invoice. We never create service history for work that wasn't done.",
+        "Entries go through each manufacturer's independent-operator (RMI) portal. We only list the brands we currently hold access for, and access, cost and turnaround can change; we confirm all three when you book.",
+        "If the service wasn't done to the manufacturer's schedule and specification (correct oil and filters, inspection items), it may be logged as an independent entry rather than a full scheduled service.",
+        "Some manufacturers need the car connected for the entry or the service reset, so we may ask to see it briefly."
+      ],
+      "faq_count": 4,
+      "product": {
+        "sku": "NK-DSH",
+        "name": "Digital service history entry",
+        "type": "variable",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "attribute": "Manufacturer record",
+        "variations": [
+          {
+            "option": "Mercedes-Benz Digital Service Booklet",
+            "price": 45,
+            "trade_price": 35
+          },
+          {
+            "option": "Land Rover / Jaguar Online Service History",
+            "price": 45,
+            "trade_price": 35
+          },
+          {
+            "option": "BMW / MINI service history",
+            "price": 45,
+            "trade_price": 35
+          },
+          {
+            "option": "Ford Digital Service Record",
+            "price": 40,
+            "trade_price": 30
+          },
+          {
+            "option": "VW / Audi / SEAT / Skoda digital service schedule",
+            "price": 40,
+            "trade_price": 30
+          }
+        ]
+      }
+    },
+    {
+      "order": 5,
+      "url": "/fix/air-suspension-calibration/",
+      "slug": "air-suspension-calibration",
+      "short": "Air suspension ride-height calibration",
+      "h1": "Car sitting uneven or too low, or want a precise ride height? Air suspension calibrated with factory routines",
+      "summary": "After a strut, sensor or compressor replacement, or when a car sits unevenly, air suspension needs its height sensors calibrated with the manufacturer's own routine. We level the car to specification, adapt steering-angle and level sensors, and can set a lower ride height within the range the system allows.",
+      "categories": [
+        "coding-retrofits",
+        "distress-diagnostics"
+      ],
+      "problems": [
+        "suspension-warning",
+        "feature-unlock"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "mercedes-w213",
+        "land-rover-jaguar",
+        "lr-l494",
+        "lr-l462",
+        "vw-group",
+        "vw-mlb-evo",
+        "volvo",
+        "volvo-spa",
+        "bmw-mini"
+      ],
+      "systems": [
+        "air-suspension-system"
+      ],
+      "audiences": [
+        "retail",
+        "trade"
+      ],
+      "job_type": [
+        "coding",
+        "diagnosis"
+      ],
+      "booking": "deposit",
+      "turnaround": "60–120 minutes",
+      "mode": "Mobile (level ground needed) or at your garage",
+      "caveats": [
+        "Calibration needs a level surface and accurate measurement, so a sloped drive may mean we calibrate at your garage or ours.",
+        "It won't hold if there's a leak, a failing compressor or a faulty sensor. That gets diagnosed and repaired first, which is why this starts with a deposit.",
+        "Lowering stays within the range the system can calibrate to. Going lower affects headlamp aim, wheel alignment and possibly your insurance, so tell your insurer and check alignment and headlamp aim afterwards.",
+        "The deposit is deducted from the final bill if you go ahead."
+      ],
+      "faq_count": 2,
+      "product": {
+        "sku": "NK-AIRSUS",
+        "name": "Air suspension calibration — deposit",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 75,
+        "trade_price": 60
+      }
+    },
+    {
+      "order": 6,
+      "url": "/fix/import-region-conversion/",
+      "slug": "import-region-conversion",
+      "short": "Import & region conversion",
+      "h1": "Imported car with the wrong radio band, km/h or foreign menus? Converted to UK settings where the hardware allows",
+      "summary": "Japanese, US and European imports often come with the wrong FM band, km/h or Fahrenheit, foreign-language menus and navigation for another region. Much of this is configuration: we change what the fitted head unit and cluster support, and tell you clearly what needs parts or the manufacturer instead.",
+      "categories": [
+        "coding-retrofits"
+      ],
+      "problems": [
+        "import-settings",
+        "phone-media",
+        "feature-unlock"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "vw-group",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "volvo"
+      ],
+      "systems": [
+        "head-units",
+        "instrument-cluster"
+      ],
+      "audiences": [
+        "retail",
+        "trade"
+      ],
+      "job_type": [
+        "hardware",
+        "firmware"
+      ],
+      "booking": "quote",
+      "turnaround": "1–3 hours depending on scope",
+      "mode": "Mobile or at your garage",
+      "caveats": [
+        "Japanese-market head units often have a tuner that can't receive the UK FM band at all, so they need replacing rather than coding.",
+        "Analogue speedometer faces printed in km/h may need a new face or cluster. Coding can change the digital display and mileage units, but not the printed dial.",
+        "UK headlamp beam pattern can only be coded on some adaptive or matrix units. Many imports need headlamp adjustment or replacement to pass the MOT.",
+        "Navigation map regions, voice languages and connected services are licensed by the manufacturer, and may need a map purchase or software load.",
+        "We assess first with a deposit because the outcome depends so heavily on the exact hardware."
+      ],
+      "faq_count": 2,
+      "product": {
+        "sku": "NK-IMPORT-ASSESS",
+        "name": "Import / region conversion — deposit",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 90,
+        "trade_price": 75
+      }
+    },
+    {
+      "order": 7,
+      "url": "/fix/comfort-convenience-coding/",
+      "slug": "comfort-convenience-coding",
+      "short": "Start/Stop memory, lock chimes & comfort coding",
+      "h1": "Start/Stop back on every time you start the car? Code it to remember your last setting, plus lock chimes and comfort options",
+      "summary": "Small factory options that make a car nicer to live with: Start/Stop that remembers whether you turned it off (last-mode memory), audible lock and unlock confirmation, mirrors folding on lock, windows closing from the key and comfort lighting. We code what your modules support, with a backup first.",
+      "categories": [
+        "coding-retrofits"
+      ],
+      "problems": [
+        "start-stop-annoyance",
+        "feature-unlock"
+      ],
+      "marques": [
+        "vw-group",
+        "mercedes-benz",
+        "bmw-mini",
+        "volvo",
+        "land-rover-jaguar"
+      ],
+      "systems": [
+        "body-gateway-modules",
+        "battery-management"
+      ],
+      "audiences": [
+        "retail"
+      ],
+      "job_type": [
+        "coding"
+      ],
+      "booking": "fixed",
+      "turnaround": "30–60 minutes",
+      "mode": "Mobile",
+      "caveats": [
+        "Start/Stop memory keeps your last choice; it doesn't delete the system. On some newer cars the manufacturer has locked this, and we'll tell you from the VIN.",
+        "Only features your modules and hardware support. Mirror folding needs folding mirror motors; puddle lights need the lamps fitted.",
+        "Acoustic lock chimes need a horn or siren the body module can drive; some markets use a different alarm siren.",
+        "We don't disable legally required or safety warnings (seatbelt reminders, eCall, airbag lights, TPMS)."
+      ],
+      "faq_count": 2,
+      "product": {
+        "sku": "NK-CODE-COMFORT",
+        "name": "Comfort coding",
+        "type": "variable",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "attribute": "Package",
+        "variations": [
+          {
+            "option": "Single option (e.g. Start/Stop memory)",
+            "price": 60,
+            "trade_price": 45
+          },
+          {
+            "option": "Up to 3 options",
+            "price": 90,
+            "trade_price": 70
+          },
+          {
+            "option": "Up to 6 options",
+            "price": 130,
+            "trade_price": 100
+          }
+        ]
+      }
+    },
+    {
+      "order": 8,
+      "url": "/fix/video-in-motion-passenger-screens/",
+      "slug": "video-in-motion-passenger-screens",
+      "short": "Video in Motion for passenger screens",
+      "h1": "Passenger or rear screen goes blank when you drive off? Video in Motion coded for displays the driver can't see",
+      "summary": "Many cars blank video on passenger and rear-seat displays once the car moves above walking pace. Where the system supports it, coding lets passenger and rear screens keep playing video on the move. We only enable it for displays the driver can't see, because UK law forbids a driver being able to see video while driving.",
+      "categories": [
+        "coding-retrofits"
+      ],
+      "problems": [
+        "start-stop-annoyance",
+        "feature-unlock"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "mercedes-w206",
+        "mercedes-w177",
+        "bmw-mini",
+        "bmw-g-series",
+        "vw-group",
+        "vw-mlb-evo",
+        "land-rover-jaguar",
+        "lr-l494",
+        "lr-l462"
+      ],
+      "systems": [
+        "mercedes-ntg6-mbux",
+        "bmw-mgu",
+        "vw-mib3",
+        "jlr-pivi-pro"
+      ],
+      "audiences": [
+        "retail"
+      ],
+      "job_type": [
+        "coding",
+        "hardware"
+      ],
+      "booking": "fixed",
+      "turnaround": "30–45 minutes",
+      "mode": "Mobile",
+      "caveats": [
+        "UK law (Road Vehicles (Construction and Use) Regulations 1986, reg. 109) says a driver must not be able to see video while driving. We only code passenger and rear-seat displays. If your only screen is the central one the driver can see, we'll decline the job.",
+        "Support depends on the system: separate passenger screens (e.g. MBUX passenger display) and factory rear entertainment can often be configured independently; single-screen cars usually can't.",
+        "A dealer software update may reset it.",
+        "You remain responsible for how the screens are used in your car."
+      ],
+      "faq_count": 2,
+      "product": {
+        "sku": "NK-CODE-VIM",
+        "name": "Video in Motion — passenger / rear screens",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 79,
+        "trade_price": 60
+      }
+    },
+    {
+      "order": 9,
+      "url": "/fix/retrofit-coding/",
+      "slug": "retrofit-coding",
+      "short": "Retrofit coding",
+      "h1": "Fitted a genuine retrofit? Get it coded so it works like factory fit",
+      "summary": "Fitted (or having fitted) a towbar, reversing camera, LED lights, parking sensors or another OE-style retrofit? We code the car's modules so the retrofit works fully: trailer stability, guidelines, error-free lighting, and so on.",
+      "categories": [
+        "coding-retrofits"
+      ],
+      "problems": [
+        "feature-unlock",
+        "module-replaced"
+      ],
+      "marques": [
+        "vw-group",
+        "mercedes-benz",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "volvo"
+      ],
+      "systems": [
+        "body-gateway-modules"
+      ],
+      "audiences": [
+        "trade",
+        "retail"
+      ],
+      "job_type": [
+        "hardware"
+      ],
+      "booking": "fixed",
+      "turnaround": "45–120 minutes",
+      "mode": "Mobile or at your garage",
+      "caveats": [
+        "Coding price assumes the hardware is correctly fitted and wired. Fault finding on someone else's installation is charged at the diagnostic rate, with your agreement.",
+        "Universal (non-vehicle-specific) towbar electrics and cheap LED bulbs often can't be coded error-free.",
+        "Some retrofits on newer vehicles need online activation from the manufacturer."
+      ],
+      "faq_count": 1,
+      "product": {
+        "sku": "NK-CODE-RETROFIT",
+        "name": "Retrofit coding",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 75,
+        "trade_price": 60
+      }
+    },
+    {
+      "order": 10,
+      "url": "/fix/adblue-countdown-scr-fault/",
+      "slug": "adblue-countdown-scr-fault",
+      "short": "AdBlue countdown & SCR faults",
+      "h1": "AdBlue countdown on the dash? Find the real SCR fault before the engine won't restart",
+      "summary": "A countdown means the SCR system has seen a fault for long enough that the car will soon refuse to restart. Topping up rarely clears it. We find which part of the AdBlue system has failed, repair or advise, then run the adaptations and clear the countdown properly.",
+      "categories": [
+        "distress-diagnostics"
+      ],
+      "problems": [
+        "adblue-countdown",
+        "engine-management-light",
+        "limp-mode"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "mercedes-vans",
+        "mercedes-w205",
+        "mercedes-w213",
+        "mercedes-x253",
+        "vw-group",
+        "vw-mqb",
+        "vw-vans",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "ford-transit",
+        "volvo",
+        "volvo-spa"
+      ],
+      "systems": [
+        "scr-adblue"
+      ],
+      "audiences": [
+        "retail",
+        "trade"
+      ],
+      "job_type": [
+        "diagnosis"
+      ],
+      "booking": "deposit",
+      "turnaround": "60–120 minutes for diagnosis",
+      "mode": "Mobile, at your workshop or ours",
+      "caveats": [
+        "We repair AdBlue systems. We never delete, disable or emulate them. Removing or defeating emissions equipment is illegal for road use, fails the MOT and voids insurance.",
+        "If the countdown has reached zero, the engine may not restart until the fault is repaired and reset, so call us early.",
+        "Parts such as NOx sensors and tank-integrated pump/heater units are often supplied separately. We'll quote them, or fit customer-supplied parts on request.",
+        "The deposit covers diagnosis and is deducted from the final invoice if you go ahead with the repair."
+      ],
+      "faq_count": 4,
+      "product": {
+        "sku": "NK-DIAG-ADBLUE",
+        "name": "AdBlue / SCR diagnostic — deposit",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 75,
+        "trade_price": 60
+      }
+    },
+    {
+      "order": 11,
+      "url": "/fix/sos-emergency-call-system-fault/",
+      "slug": "sos-emergency-call-system-fault",
+      "short": "SOS / eCall system fault",
+      "h1": "“SOS call system malfunction” or “Emergency call not available”? Get your eCall working again",
+      "summary": "eCall automatically calls the emergency services after a serious crash. When it reports a fault, the cause is usually the module's backup battery, the antenna or the SIM/telematics unit. We find which, repair it, and code and test it so it works when it matters.",
+      "categories": [
+        "distress-diagnostics"
+      ],
+      "problems": [
+        "sos-fault"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "mercedes-w205",
+        "mercedes-w213",
+        "mercedes-w177",
+        "mercedes-x253",
+        "bmw-mini",
+        "vw-group",
+        "ford",
+        "volvo",
+        "land-rover-jaguar"
+      ],
+      "systems": [
+        "telematics-ecall"
+      ],
+      "audiences": [
+        "retail",
+        "trade"
+      ],
+      "job_type": [
+        "diagnosis"
+      ],
+      "booking": "deposit",
+      "turnaround": "60–120 minutes",
+      "mode": "Mobile or at your garage",
+      "caveats": [
+        "We repair eCall. We don't disable it. It's a legally required safety system on cars type-approved since 2018.",
+        "If the telematics module itself has failed, a replacement may need online coding by the manufacturer. We'll confirm before ordering parts.",
+        "Connected-services subscriptions (e.g. Mercedes me, BMW ConnectedDrive) are managed by the manufacturer, not by coding."
+      ],
+      "faq_count": 2,
+      "product": {
+        "sku": "NK-DIAG-SOS",
+        "name": "SOS / eCall diagnostic — deposit",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 75,
+        "trade_price": 60
+      }
+    },
+    {
+      "order": 12,
+      "url": "/fix/dpf-warning-light-regeneration/",
+      "slug": "dpf-warning-light-regeneration",
+      "short": "DPF light & forced regeneration",
+      "h1": "DPF light on or stuck in limp mode? Find out why it's blocking before you pay for a new filter",
+      "summary": "A DPF light means the filter is filling faster than it can burn off soot. We check the soot and ash figures, pressure sensor, EGR and injectors so the cause gets fixed, then run a forced regeneration if it's safe to.",
+      "categories": [
+        "distress-diagnostics"
+      ],
+      "problems": [
+        "dpf-light",
+        "limp-mode",
+        "engine-management-light"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "mercedes-vans",
+        "vw-group",
+        "vw-vans",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "ford-transit",
+        "volvo"
+      ],
+      "systems": [
+        "dpf-system"
+      ],
+      "audiences": [
+        "retail",
+        "trade"
+      ],
+      "job_type": [
+        "diagnosis"
+      ],
+      "booking": "deposit",
+      "turnaround": "60–120 minutes (a regeneration takes 20–40 minutes)",
+      "mode": "Mobile (needs a safe, ventilated outdoor space)",
+      "caveats": [
+        "If soot load is above the manufacturer's safe limit, a forced regeneration can damage the filter. Removal and cleaning, or replacement, may be the only safe option.",
+        "Forced regeneration produces high exhaust temperatures, so the car must be outside on a clear, non-flammable surface.",
+        "We do not remove, delete or bypass DPFs. It's illegal for road use and an MOT failure.",
+        "The deposit is deducted from the final bill if you go ahead."
+      ],
+      "faq_count": 3,
+      "product": {
+        "sku": "NK-DIAG-DPF",
+        "name": "DPF diagnostic & regeneration — deposit",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 85,
+        "trade_price": 65
+      }
+    },
+    {
+      "order": 13,
+      "url": "/fix/electronic-parking-brake-service-mode/",
+      "slug": "electronic-parking-brake-service-mode",
+      "short": "EPB service mode & calibration",
+      "h1": "Changing rear pads on an electronic handbrake? Wind it back and calibrate it properly",
+      "summary": "Electronic parking brakes need putting into service mode before rear pads can be changed, and calibrating afterwards. Forcing them damages the motors. We do it correctly, and diagnose EPB faults when the brake won't apply or release.",
+      "categories": [
+        "service-resets-history"
+      ],
+      "problems": [
+        "brake-warning"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "vw-group",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "volvo"
+      ],
+      "systems": [
+        "epb-system"
+      ],
+      "audiences": [
+        "trade",
+        "retail"
+      ],
+      "job_type": [
+        "coding"
+      ],
+      "booking": "fixed",
+      "turnaround": "20–45 minutes",
+      "mode": "Mobile or at your garage",
+      "caveats": [
+        "The price covers the electronic procedure. Brake parts and fitting are quoted separately if you want us to do them.",
+        "A seized caliper or failed motor needs repairing before calibration will succeed."
+      ],
+      "faq_count": 1,
+      "product": {
+        "sku": "NK-EPB",
+        "name": "EPB service mode & calibration",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 45,
+        "trade_price": 35
+      }
+    },
+    {
+      "order": 14,
+      "url": "/fix/battery-registration-coding/",
+      "slug": "battery-registration-coding",
+      "short": "Battery registration & coding",
+      "h1": "Fitted a new battery? Register it so the car charges it properly and start-stop works",
+      "summary": "Many modern cars track battery age and type to manage charging. Fit a new battery without registering it and the car keeps charging it as if it were old. That shortens its life and often disables start-stop. We register and, where needed, code the new battery's type and capacity.",
+      "categories": [
+        "service-resets-history"
+      ],
+      "problems": [
+        "battery-warning"
+      ],
+      "marques": [
+        "bmw-mini",
+        "bmw-f-series",
+        "bmw-g-series",
+        "vw-group",
+        "land-rover-jaguar",
+        "ford",
+        "volvo",
+        "mercedes-benz"
+      ],
+      "systems": [
+        "battery-management"
+      ],
+      "audiences": [
+        "retail",
+        "trade"
+      ],
+      "job_type": [
+        "coding"
+      ],
+      "booking": "fixed",
+      "turnaround": "15–30 minutes",
+      "mode": "Mobile or at your garage",
+      "caveats": [
+        "Fitting a different battery type than the car was built with can be done on some models but not all. We'll advise on the right replacement.",
+        "Start-stop also depends on cabin, temperature and battery charge conditions, so it may not work immediately after a battery change."
+      ],
+      "faq_count": 1,
+      "product": {
+        "sku": "NK-BATT-REG",
+        "name": "Battery registration / coding",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 45,
+        "trade_price": 30
+      }
+    },
+    {
+      "order": 15,
+      "url": "/fix/replacement-used-module-adaptation/",
+      "slug": "replacement-used-module-adaptation",
+      "short": "Used / replacement module adaptation",
+      "h1": "Fitted a used or new module and it won't work? Coding, adaptation and component protection checked first",
+      "summary": "New and used control modules usually need coding to the car's build, and sometimes an online release from the manufacturer, before they'll work. We tell you which applies to your module before booking, then code, adapt and test it.",
+      "categories": [
+        "distress-diagnostics",
+        "service-resets-history"
+      ],
+      "problems": [
+        "module-replaced",
+        "engine-management-light"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "vw-group",
+        "vw-mqb",
+        "vw-mqb-evo",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "volvo"
+      ],
+      "systems": [
+        "body-gateway-modules",
+        "instrument-cluster",
+        "head-units"
+      ],
+      "audiences": [
+        "trade",
+        "retail"
+      ],
+      "job_type": [
+        "hardware",
+        "online"
+      ],
+      "booking": "quote",
+      "turnaround": "Varies — confirmed at booking",
+      "mode": "Mobile, at your garage, or bench where possible",
+      "caveats": [
+        "Some modules can't be reused from another car at all (e.g. certain immobiliser, ESP and gateway units). Others need the manufacturer's online release: VW Group component protection removal needs an authenticated GeKo session, and Mercedes SCN coding needs an online connection. We confirm availability for your module before you pay.",
+        "We don't do immobiliser cloning, key programming or mileage changes.",
+        "Software flashing and bench work use a stabilised programming power supply and the correct calibration files. We'll tell you if your job needs this."
+      ],
+      "faq_count": 2,
+      "product": {
+        "sku": "NK-MODULE-ASSESS",
+        "name": "Module coding & adaptation — assessment deposit",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 90,
+        "trade_price": 75
+      }
+    },
+    {
+      "order": 16,
+      "url": "/fix/warning-light-full-diagnostic/",
+      "slug": "warning-light-full-diagnostic",
+      "short": "Full dealer-level diagnostic",
+      "h1": "A warning light you can't identify? Get a full dealer-level diagnostic on your drive",
+      "summary": "Engine light, gearbox warning, \"Visit workshop\", limp mode or several lights at once: we scan every module with manufacturer software, check live data and give you a plain-English written report of the cause and the fix. Book a mobile visit or a workshop slot.",
+      "categories": [
+        "distress-diagnostics"
+      ],
+      "problems": [
+        "engine-management-light",
+        "limp-mode",
+        "battery-warning",
+        "suspension-warning",
+        "brake-warning"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "vw-group",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "volvo"
+      ],
+      "systems": [
+        "vehicle-systems"
+      ],
+      "audiences": [
+        "retail",
+        "trade"
+      ],
+      "job_type": [
+        "diagnosis"
+      ],
+      "booking": "deposit",
+      "turnaround": "45–90 minutes",
+      "mode": "Mobile, or at our / your workshop",
+      "caveats": [
+        "Some faults need parts, mechanical inspection or a road test to confirm, and we'll be clear when that's the case.",
+        "The deposit is deducted from the final invoice if we carry out the repair."
+      ],
+      "faq_count": 1,
+      "product": {
+        "sku": "NK-DIAG-FULL",
+        "name": "Full diagnostic slot — deposit",
+        "type": "variable",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "attribute": "Where",
+        "variations": [
+          {
+            "option": "Mobile — North Kent (Gravesend, Dartford, Medway)",
+            "price": 65,
+            "trade_price": 50
+          },
+          {
+            "option": "Mobile — London, Essex or Sussex",
+            "price": 85,
+            "trade_price": 70
+          },
+          {
+            "option": "Workshop — at our base or your garage",
+            "price": 55,
+            "trade_price": 45
+          }
+        ]
+      }
+    },
+    {
+      "order": 17,
+      "url": "/fix/trade-garage-coding-support/",
+      "slug": "trade-garage-coding-support",
+      "short": "Trade garage coding & fault support",
+      "h1": "Job stuck because your scan tool can't code or adapt it? Dealer-level support in your bay, invoiced to you",
+      "summary": "When a job needs manufacturer-level coding, an adaptation or a guided test your scan tool can't reach, we come to your garage. Book a single job or a block of time for several cars. You keep the customer and the labour; we invoice you.",
+      "categories": [
+        "service-resets-history",
+        "coding-retrofits",
+        "distress-diagnostics"
+      ],
+      "problems": [
+        "module-replaced",
+        "adblue-countdown",
+        "dpf-light",
+        "brake-warning",
+        "suspension-warning"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "mercedes-vans",
+        "vw-group",
+        "vw-vans",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "ford-transit",
+        "volvo"
+      ],
+      "systems": [
+        "vehicle-systems",
+        "body-gateway-modules",
+        "scr-adblue",
+        "dpf-system",
+        "air-suspension-system",
+        "engine-fuel-system"
+      ],
+      "audiences": [
+        "trade"
+      ],
+      "job_type": [
+        "coding"
+      ],
+      "booking": "fixed",
+      "turnaround": "Booked by the job or the half-day",
+      "mode": "At your garage",
+      "caveats": [
+        "Prices assume the part is correct for the car and correctly fitted. Extra fault finding is charged at the trade diagnostic rate, with your agreement first.",
+        "Jobs needing a manufacturer online session (component protection, SCN, some software loads) depend on that service being available, and are confirmed before we travel.",
+        "Trade prices show at checkout once your trade account is approved."
+      ],
+      "faq_count": 2,
+      "product": {
+        "sku": "NK-TRADE-SUPPORT",
+        "name": "Trade on-site support",
+        "type": "variable",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "attribute": "Booking",
+        "variations": [
+          {
+            "option": "Single coding / adaptation job",
+            "price": 60,
+            "trade_price": 50
+          },
+          {
+            "option": "Half day on site (up to 4 hours)",
+            "price": 260,
+            "trade_price": 220
+          },
+          {
+            "option": "Full day on site (up to 8 hours)",
+            "price": 480,
+            "trade_price": 400
+          }
+        ]
+      }
+    },
+    {
+      "order": 18,
+      "url": "/fix/nox-sensor-adblue-doser-adaptation/",
+      "slug": "nox-sensor-adblue-doser-adaptation",
+      "short": "NOx sensor & AdBlue part adaptations",
+      "h1": "Fitted a new NOx sensor, doser or AdBlue tank? Get it adapted so the warning actually clears",
+      "summary": "Many cars need telling when SCR components are replaced. Without the adaptation, the fault and countdown can return within miles. A quick, fixed-price job for owners and garages who've already fitted the part.",
+      "categories": [
+        "service-resets-history"
+      ],
+      "problems": [
+        "adblue-countdown",
+        "module-replaced"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "mercedes-vans",
+        "vw-group",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "ford-transit",
+        "volvo"
+      ],
+      "systems": [
+        "scr-adblue"
+      ],
+      "audiences": [
+        "trade",
+        "retail"
+      ],
+      "job_type": [
+        "coding"
+      ],
+      "booking": "fixed",
+      "turnaround": "30–60 minutes",
+      "mode": "Mobile or at your garage",
+      "caveats": [
+        "The part must already be fitted correctly. If the fault persists after adaptation, we'll diagnose the cause (charged at the diagnostic rate, with your agreement).",
+        "Some poor-quality aftermarket NOx sensors read incorrectly and can't be adapted. OE or OE-equivalent parts are strongly recommended.",
+        "Repaired or reset faults on cars that are already at a no-start may need the vehicle to be towed or started by us on site."
+      ],
+      "faq_count": 2,
+      "product": {
+        "sku": "NK-ADAPT-SCR",
+        "name": "NOx / SCR component adaptation",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 60,
+        "trade_price": 45
+      }
+    },
+    {
+      "order": 19,
+      "url": "/fix/dpf-replacement-pressure-sensor-reset/",
+      "slug": "dpf-replacement-pressure-sensor-reset",
+      "short": "New DPF / pressure sensor reset",
+      "h1": "Replaced the DPF or pressure sensor? Reset the learned values so it regenerates correctly",
+      "summary": "After a new or cleaned DPF, or a new differential pressure sensor, the engine ECU still holds the old ash and soot values. Without a reset it can over-regenerate or flag a fault. A fixed-price follow-up job.",
+      "categories": [
+        "service-resets-history"
+      ],
+      "problems": [
+        "dpf-light",
+        "module-replaced"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "vw-group",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "volvo"
+      ],
+      "systems": [
+        "dpf-system"
+      ],
+      "audiences": [
+        "trade",
+        "retail"
+      ],
+      "job_type": [
+        "coding"
+      ],
+      "booking": "fixed",
+      "turnaround": "30–45 minutes",
+      "mode": "Mobile or at your garage",
+      "caveats": [
+        "The reset doesn't fix a blocked filter or an underlying soot problem. If the readings look wrong, we'll advise before going further."
+      ],
+      "faq_count": 1,
+      "product": {
+        "sku": "NK-RESET-DPF",
+        "name": "DPF / pressure sensor reset",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 50,
+        "trade_price": 38
+      }
+    },
+    {
+      "order": 20,
+      "url": "/fix/injector-coding/",
+      "slug": "injector-coding",
+      "short": "Injector coding",
+      "h1": "Replaced diesel injectors? Code their trim values so the engine runs clean and smooth",
+      "summary": "Each modern diesel injector has an individual correction code. Fit injectors without coding them and you can get rough idle, smoke, knocking and faster DPF loading. We enter the codes with manufacturer software and run the required adaptations.",
+      "categories": [
+        "service-resets-history"
+      ],
+      "problems": [
+        "engine-management-light",
+        "module-replaced"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "vw-group",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "ford-transit",
+        "volvo"
+      ],
+      "systems": [
+        "engine-fuel-system"
+      ],
+      "audiences": [
+        "trade"
+      ],
+      "job_type": [
+        "coding"
+      ],
+      "booking": "fixed",
+      "turnaround": "30–60 minutes",
+      "mode": "Mobile or at your garage",
+      "caveats": [
+        "Codes must match each injector's physical cylinder position.",
+        "Faulty or poorly reconditioned injectors still show in the smooth-running data. We'll flag them."
+      ],
+      "faq_count": 1,
+      "product": {
+        "sku": "NK-INJ-CODE",
+        "name": "Injector coding",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 60,
+        "trade_price": 45
+      }
+    },
+    {
+      "order": 21,
+      "url": "/fix/post-repair-adaptations/",
+      "slug": "post-repair-adaptations",
+      "short": "Steering angle, throttle & gearbox adaptations",
+      "h1": "Warning lights after a repair or alignment? Finish it with the right adaptations",
+      "summary": "Wheel alignment, suspension work, a throttle body clean or a gearbox fluid change often need an electronic reset to finish the job. Skip it and you get ESP lights, rough idle or harsh shifts. Quick, fixed-price adaptations.",
+      "categories": [
+        "service-resets-history"
+      ],
+      "problems": [
+        "engine-management-light",
+        "limp-mode"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "vw-group",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "volvo"
+      ],
+      "systems": [
+        "body-gateway-modules",
+        "engine-fuel-system"
+      ],
+      "audiences": [
+        "trade",
+        "retail"
+      ],
+      "job_type": [
+        "coding"
+      ],
+      "booking": "fixed",
+      "turnaround": "20–60 minutes",
+      "mode": "Mobile or at your garage",
+      "caveats": [
+        "ADAS camera and radar calibration needs targets and a level floor, and isn't included here.",
+        "Some gearbox adaptations finish during normal driving over the following miles."
+      ],
+      "faq_count": 1,
+      "product": {
+        "sku": "NK-ADAPT-POST",
+        "name": "Post-repair adaptation",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 45,
+        "trade_price": 35
+      }
+    },
+    {
+      "order": 22,
+      "url": "/fix/service-light-reset/",
+      "slug": "service-light-reset",
+      "short": "Service light reset",
+      "h1": "Service done but the spanner light's still on? Reset it the right way",
+      "summary": "Reset the service indicator correctly for the service carried out, including setting fixed or flexible intervals and resetting individual items (oil, brake fluid, filters) on systems like BMW CBS.",
+      "categories": [
+        "service-resets-history"
+      ],
+      "problems": [
+        "service-due"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "vw-group",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "volvo"
+      ],
+      "systems": [
+        "service-records"
+      ],
+      "audiences": [
+        "retail",
+        "trade"
+      ],
+      "job_type": [
+        "coding"
+      ],
+      "booking": "fixed",
+      "turnaround": "10–20 minutes",
+      "mode": "Mobile or at your garage",
+      "caveats": [
+        "We only reset items that have actually been serviced. If you'd also like it recorded in the manufacturer's digital service record, see Digital Service History."
+      ],
+      "faq_count": 1,
+      "product": {
+        "sku": "NK-SVC-RESET",
+        "name": "Service light reset",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 30,
+        "trade_price": 20
+      }
+    }
+  ]
+}

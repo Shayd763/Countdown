@@ -17,12 +17,13 @@ $is_nk = 0 === strpos( $tax, 'nk_' );
 $h1 = $h1 ?: $term->name;
 if ( 'nk_symptom' === $tax && ! get_term_meta( $term->term_id, 'nk_seo_title', true ) ) {
 	/* translators: %s: symptom name */
-	$h1 = sprintf( __( '%s: causes & fixes', 'nkcoding' ), $term->name );
+	$h1 = 'feature' === get_term_meta( $term->term_id, 'nk_kind', true ) ? $term->name : sprintf( __( '%s: causes & fixes', 'nkcoding' ), $term->name );
 }
 $list_heading = array(
 	'nk_area'     => sprintf( /* translators: %s area */ __( 'What we fix in %s', 'nkcoding' ), $term->name ),
 	'nk_marque'   => sprintf( /* translators: %s marque */ __( '%s fixes & coding', 'nkcoding' ), $term->name ),
-	'nk_symptom'  => __( 'Likely fixes', 'nkcoding' ),
+	'nk_system'   => sprintf( /* translators: %s system */ __( '%s: coding & fixes', 'nkcoding' ), $term->name ),
+	'nk_symptom'  => 'feature' === get_term_meta( $term->term_id, 'nk_kind', true ) ? __( 'How we can unlock it', 'nkcoding' ) : __( 'Likely fixes', 'nkcoding' ),
 	'nk_category' => '',
 	'nk_audience' => '',
 );
@@ -34,9 +35,10 @@ $list_heading = array(
 				<?php nkt_breadcrumbs(); ?>
 				<?php
 				$labels = array(
-					'nk_symptom'  => __( 'Symptom', 'nkcoding' ),
+					'nk_symptom'  => 'feature' === get_term_meta( $term->term_id, 'nk_kind', true ) ? __( 'Feature unlock', 'nkcoding' ) : __( 'Symptom', 'nkcoding' ),
 					'nk_category' => __( 'Service category', 'nkcoding' ),
 					'nk_marque'   => $term->parent ? __( 'Platform', 'nkcoding' ) : __( 'Marque', 'nkcoding' ),
+						'nk_system'   => $term->parent ? __( 'Head unit / system', 'nkcoding' ) : __( 'Systems', 'nkcoding' ),
 					'nk_area'     => __( 'Coverage area', 'nkcoding' ),
 					'nk_audience' => __( 'Audience', 'nkcoding' ),
 				);
@@ -57,7 +59,7 @@ $list_heading = array(
 
 	<?php if ( $kids && ! is_wp_error( $kids ) ) : ?>
 		<nav class="nk-wrap nk-subnav" aria-label="<?php echo esc_attr( 'nk_area' === $tax ? __( 'Towns', 'nkcoding' ) : __( 'Platforms', 'nkcoding' ) ); ?>">
-			<span><?php echo esc_html( 'nk_area' === $tax ? __( 'Towns:', 'nkcoding' ) : __( 'Choose your platform:', 'nkcoding' ) ); ?></span>
+			<span><?php echo esc_html( 'nk_area' === $tax ? __( 'Towns:', 'nkcoding' ) : ( 'nk_system' === $tax ? __( 'Choose yours:', 'nkcoding' ) : __( 'Choose your platform:', 'nkcoding' ) ) ); ?></span>
 			<?php foreach ( $kids as $k ) : ?>
 				<a href="<?php echo esc_url( get_term_link( $k ) ); ?>"><?php echo esc_html( $k->name ); ?></a>
 			<?php endforeach; ?>
