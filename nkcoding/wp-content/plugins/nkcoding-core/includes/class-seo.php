@@ -68,6 +68,10 @@ class NKC_SEO {
 			$custom = get_post_meta( get_queried_object_id(), '_nk_seo_title', true );
 		} elseif ( is_tax() ) {
 			$custom = get_term_meta( get_queried_object_id(), 'nk_seo_title', true );
+			if ( ! $custom ) {
+				$custom = self::term_title( get_queried_object() );
+				unset( $parts['site'] ); // Already carries the brand or location, or is too long for it.
+			}
 		} elseif ( is_post_type_archive( 'nk_service' ) ) {
 			$custom = __( 'Find the Fix: Car Warning Lights, Faults & Coding', 'nkcoding' );
 		}
@@ -75,11 +79,53 @@ class NKC_SEO {
 			$parts['title'] = $custom;
 			unset( $parts['tagline'] );
 			// A title that already names the brand or location doesn't need the site name appended.
-			if ( false !== strpos( $custom, ' | ' ) ) {
+			// Nor does a long one: Google cuts titles off at around 60 characters.
+			if ( false !== strpos( $custom, ' | ' ) || false !== stripos( $custom, 'NKCoding' ) || mb_strlen( $custom ) > 54 ) {
 				unset( $parts['site'] );
 			}
 		}
 		return $parts;
+	}
+
+	/** "Ford Ranger" rather than "Ranger": a marque platform named with its brand. */
+	public static function term_full_name( $term ) {
+		if ( 'nk_marque' !== $term->taxonomy || ! $term->parent ) {
+			return $term->name;
+		}
+		$parent = get_term( $term->parent );
+		if ( ! $parent || is_wp_error( $parent ) ) {
+			return $term->name;
+		}
+		// Term names are stored HTML-escaped ("BMW &amp; MINI").
+		$brands = array_map( 'trim', preg_split( '/&|\bGroup\b/', html_entity_decode( $parent->name, ENT_QUOTES, 'UTF-8' ) ) );
+		foreach ( array_merge( array_filter( $brands ), array( 'Range Rover' ) ) as $brand ) {
+			if ( false !== stripos( $term->name, $brand ) ) {
+				return $term->name;
+			}
+		}
+		return $brands[0] . ' ' . $term->name;
+	}
+
+	/** A searchable title for platform, system and symptom pages that have no custom one. */
+	public static function term_title( $term ) {
+		$name = self::term_full_name( $term );
+		switch ( $term->taxonomy ) {
+			case 'nk_marque':
+			case 'nk_system':
+				$options = array( $name . ' Coding & Diagnostics | Kent & London', $name . ' Coding & Diagnostics | NKCoding', $name . ' Coding & Diagnostics' );
+				break;
+			case 'nk_symptom':
+				$options = array( $name . ': Mobile Diagnosis | Kent & London', $name . ': Mobile Diagnosis | NKCoding', $name . ' | NKCoding' );
+				break;
+			default:
+				return '';
+		}
+		foreach ( $options as $t ) {
+			if ( mb_strlen( $t ) <= 62 ) {
+				return $t;
+			}
+		}
+		return end( $options );
 	}
 
 	/** Business description for schema: the home page meta description, else the tagline. */
@@ -102,7 +148,20 @@ class NKC_SEO {
 			return $d ?: get_the_excerpt( $id );
 		}
 		if ( is_tax() ) {
-			return term_description();
+			$term = get_queried_object();
+			$desc = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( term_description() ) ) );
+			// Short platform / system notes ("2021-on C-Class.") get context so the snippet says who, what and where.
+			if ( mb_strlen( $desc ) < 110 ) {
+				$name = self::term_full_name( $term );
+				$desc   = sprintf(
+					/* translators: 1: term name, 2: short description, 3: hourly rate */
+					__( '%1$s: %2$s Mobile coding and diagnostics with manufacturer software across North Kent & London. %3$s per hour, no call-out fee.', 'nkcoding' ),
+					$name,
+					rtrim( $desc, '.' ) . '.',
+					nkc_money( nkc_hourly_rate() )
+				);
+			}
+			return $desc;
 		}
 		if ( is_post_type_archive( 'nk_service' ) ) {
 			return __( 'Search every warning light, fault and coding job we handle — AdBlue, DPF, SOS, EPB, CarPlay, service history and more — with honest compatibility notes. £120 per hour, no call-out fee, across North Kent & London.', 'nkcoding' );

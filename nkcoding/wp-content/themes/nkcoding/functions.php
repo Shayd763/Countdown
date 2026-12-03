@@ -50,6 +50,14 @@ add_action(
 	}
 );
 
+/* A UK business: mark pages as British English even on a US-English WordPress install. */
+add_filter(
+	'language_attributes',
+	static function ( $output ) {
+		return str_replace( 'lang="en-US"', 'lang="en-GB"', $output );
+	}
+);
+
 /** True when pages are being rendered for the static HTML site (see nkc_is_static()). */
 function nkt_static() {
 	return function_exists( 'nkc_is_static' ) && nkc_is_static();
