@@ -68,13 +68,13 @@ class NKC_Admin {
 
 		echo '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">';
 		$text( 'nk_turnaround', __( 'Typical time on site', 'nkcoding' ), $s['turnaround'], __( 'e.g. 45–90 minutes', 'nkcoding' ) );
+		$text( 'nk_price_unit', __( 'Fixed fee unit', 'nkcoding' ), $s['price_unit'], __( 'e.g. per entry (fixed-fee services only)', 'nkcoding' ) );
 		$text( 'nk_mode', __( 'Where', 'nkcoding' ), $s['mode'], __( 'e.g. Mobile or workshop', 'nkcoding' ) );
 		$text( 'nk_icon', __( 'Icon', 'nkcoding' ), get_post_meta( $post->ID, '_nk_icon', true ), 'adblue, dpf, sos, battery, brake, module, carplay, book, gauge, suspension, globe, code, engine, key, light' );
 		echo '<p><label for="nk_booking"><strong>' . esc_html__( 'Booking type', 'nkcoding' ) . '</strong></label><br><select id="nk_booking" name="nk_booking" class="widefat">';
 		foreach ( array(
-			'fixed'   => __( 'Fixed price — pay online', 'nkcoding' ),
-			'deposit' => __( 'Diagnostic deposit — final price after reading fault data', 'nkcoding' ),
-			'quote'   => __( 'Quote / compatibility check first', 'nkcoding' ),
+			'hourly' => __( 'Hourly rate — estimate before we start', 'nkcoding' ),
+			'fixed'  => __( 'Fixed fee (product price)', 'nkcoding' ),
 		) as $k => $label ) {
 			printf( '<option value="%s"%s>%s</option>', esc_attr( $k ), selected( $s['booking'], $k, false ), esc_html( $label ) );
 		}
@@ -105,7 +105,7 @@ class NKC_Admin {
 			return;
 		}
 		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised per field below.
-		foreach ( array( 'headline', 'short', 'turnaround', 'mode', 'seo_title' ) as $f ) {
+		foreach ( array( 'headline', 'short', 'turnaround', 'price_unit', 'mode', 'seo_title' ) as $f ) {
 			if ( isset( $_POST[ "nk_$f" ] ) ) {
 				update_post_meta( $post_id, "_nk_$f", sanitize_text_field( wp_unslash( $_POST[ "nk_$f" ] ) ) );
 			}
@@ -120,7 +120,7 @@ class NKC_Admin {
 		}
 		if ( isset( $_POST['nk_booking'] ) ) {
 			$b = sanitize_key( wp_unslash( $_POST['nk_booking'] ) );
-			update_post_meta( $post_id, '_nk_booking', in_array( $b, array( 'fixed', 'deposit', 'quote' ), true ) ? $b : 'fixed' );
+			update_post_meta( $post_id, '_nk_booking', in_array( $b, array( 'hourly', 'fixed' ), true ) ? $b : 'hourly' );
 		}
 		if ( isset( $_POST['nk_product_id'] ) ) {
 			update_post_meta( $post_id, '_nk_product_id', absint( $_POST['nk_product_id'] ) );
@@ -278,6 +278,7 @@ class NKC_Admin {
 			'lng'               => array( __( 'Longitude (optional)', 'nkcoding' ), 'text' ),
 			'hours'             => array( __( 'Opening hours (one per line, e.g. "Mo-Fr 08:00-18:00")', 'nkcoding' ), 'textarea' ),
 			'price_range'       => array( __( 'Price range', 'nkcoding' ), 'text' ),
+			'hourly_rate'       => array( __( 'Hourly rate (£, number only)', 'nkcoding' ), 'text' ),
 			'same_as'           => array( __( 'Profile URLs — Google Business Profile, Facebook, Instagram (one per line)', 'nkcoding' ), 'textarea' ),
 			'coverage_prefixes' => array( __( 'Covered postcode areas (comma separated) — used for the booking form coverage hint', 'nkcoding' ), 'text' ),
 			'checkout_redirect' => array( __( 'Send customers straight to checkout after "Book"', 'nkcoding' ), 'checkbox' ),

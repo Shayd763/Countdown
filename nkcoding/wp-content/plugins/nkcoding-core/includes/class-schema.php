@@ -55,7 +55,7 @@ class NKC_Schema {
 			'name'        => nkc_setting( 'business_name' ),
 			'alternateName' => nkc_setting( 'legal_name' ),
 			'url'         => home_url( '/' ),
-			'description' => get_bloginfo( 'description' ),
+			'description' => NKC_SEO::description_for_home(),
 			'priceRange'  => nkc_setting( 'price_range' ),
 			'areaServed'  => $areas,
 			'knowsAbout'  => self::knows_about(),
@@ -109,7 +109,7 @@ class NKC_Schema {
 			'url'         => $s['url'],
 			'serviceType' => $cat ? $cat->name : 'Vehicle diagnostics',
 			'provider'    => array( '@id' => self::business_id() ),
-			'areaServed'  => ( $areas && ! is_wp_error( $areas ) ) ? array_map( static fn( $t ) => array( '@type' => 'Place', 'name' => $t->name ), array_values( $areas ) ) : array( '@type' => 'Place', 'name' => 'Kent, London, Essex and Sussex' ),
+			'areaServed'  => ( $areas && ! is_wp_error( $areas ) ) ? array_map( static fn( $t ) => array( '@type' => 'Place', 'name' => $t->name ), array_values( $areas ) ) : array( '@type' => 'Place', 'name' => 'North Kent and London' ),
 		);
 		$marques = get_the_terms( $post, 'nk_marque' );
 		if ( $marques && ! is_wp_error( $marques ) ) {
@@ -118,23 +118,30 @@ class NKC_Schema {
 		if ( has_post_thumbnail( $post ) ) {
 			$node['image'] = get_the_post_thumbnail_url( $post, 'large' );
 		}
-		if ( null !== $s['price_from'] ) {
-			$offer = array(
-				'@type'         => 'Offer',
+		$offer = array(
+			'@type'         => 'Offer',
+			'priceCurrency' => 'GBP',
+			'url'           => $s['url'],
+			'availability'  => 'https://schema.org/InStock',
+			'seller'        => array( '@id' => self::business_id() ),
+		);
+		if ( 'fixed' !== $s['booking'] ) {
+			// Charged by the hour: a unit price, not a fixed job price.
+			$offer['priceSpecification'] = array(
+				'@type'         => 'UnitPriceSpecification',
+				'price'         => (string) nkc_hourly_rate(),
 				'priceCurrency' => 'GBP',
-				'url'           => $s['url'],
-				'availability'  => 'https://schema.org/InStock',
-				'seller'        => array( '@id' => self::business_id() ),
+				'unitCode'      => 'HUR',
+				'unitText'      => 'hour',
 			);
-			if ( $s['product'] && $s['product']->is_type( 'variable' ) ) {
+			$node['offers'] = $offer;
+		} elseif ( null !== $s['price_from'] ) {
+			if ( $s['product'] && $s['product']->is_type( 'variable' ) && (float) $s['product']->get_variation_price( 'max', true ) !== (float) $s['price_from'] ) {
 				$offer['@type']     = 'AggregateOffer';
 				$offer['lowPrice']  = (string) $s['product']->get_variation_price( 'min', true );
 				$offer['highPrice'] = (string) $s['product']->get_variation_price( 'max', true );
 			} else {
 				$offer['price'] = (string) $s['price_from'];
-			}
-			if ( 'deposit' === $s['booking'] ) {
-				$offer['description'] = 'Diagnostic assessment deposit, deducted from the final invoice.';
 			}
 			$node['offers'] = $offer;
 		}

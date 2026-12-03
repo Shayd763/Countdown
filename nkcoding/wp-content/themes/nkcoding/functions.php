@@ -202,10 +202,10 @@ function nkt_breadcrumbs() {
 /** Primary contact actions (used in the sticky bar, CTA bands and footer). */
 function nkt_contact_actions( $context = 'band', $wa_message = '' ) {
 	$tel     = nkc_tel();
-	$wa      = nkc_whatsapp_url( $wa_message ?: __( 'Hi NK Coding, I have a question about my car: ', 'nkcoding' ) );
+	$wa      = nkc_whatsapp_url( $wa_message ?: __( 'Hi NKCoding, I have a question about my car: ', 'nkcoding' ) );
 	$contact = get_page_by_path( 'contact' );
 	echo '<div class="nk-actions nk-actions--' . esc_attr( $context ) . '">';
-	if ( $contact && 'bar' !== $context ) {
+	if ( $contact && 'bar' !== $context && ! is_page( $contact->ID ) ) {
 		echo '<a class="nk-btn nk-btn--primary" href="' . esc_url( get_permalink( $contact ) ) . '">' . esc_html__( 'Request a booking', 'nkcoding' ) . ' <span class="nk-arrow" aria-hidden="true">→</span></a>';
 	}
 	if ( $tel ) {

@@ -28,6 +28,7 @@ function nkc_setting( $key, $default = '' ) {
 				'lng'           => '',
 				'hours'         => '', // Not published on the current site: add yours (e.g. "Mo-Fr 08:00-18:00") in Settings → NK Coding.
 				'price_range'   => '£120 per hour',
+				'hourly_rate'   => '120', // Flat rate for every job except fixed-fee ones (digital service history).
 				'same_as'       => '',
 				'hide_address'  => '1',
 				'checkout_redirect' => '1',
@@ -116,9 +117,10 @@ function nkc_service( $post = null ) {
 		'prep'       => nkc_meta_list( $id, '_nk_prep' ),
 		'faqs'       => is_array( $faqs ) ? $faqs : array(),
 		'turnaround' => get_post_meta( $id, '_nk_turnaround', true ),
+		'price_unit' => get_post_meta( $id, '_nk_price_unit', true ),
 		'mode'       => get_post_meta( $id, '_nk_mode', true ),
 		'icon'       => get_post_meta( $id, '_nk_icon', true ) ?: 'wrench',
-		'booking'    => get_post_meta( $id, '_nk_booking', true ) ?: 'fixed',
+		'booking'    => get_post_meta( $id, '_nk_booking', true ) ?: 'hourly',
 		'requires'   => nkc_requires( $id ),
 		'product'    => ( $product && 'publish' === $product->get_status() ) ? $product : null,
 		'price_from' => nkc_price_from( $product, $id ),
@@ -178,6 +180,30 @@ function nkc_price_from( $product, $service_id = 0 ) {
 	}
 	$fallback = get_post_meta( $service_id, '_nk_price_from', true );
 	return '' === $fallback ? null : (float) $fallback;
+}
+
+/** The flat hourly rate (Settings → NK Coding). */
+function nkc_hourly_rate() {
+	$r = (float) nkc_setting( 'hourly_rate', '120' );
+	return $r > 0 ? $r : 120.0;
+}
+
+/**
+ * How a service is priced, in one place for cards, pages and booking panels.
+ * hourly: "£120 per hour" (or "£120/hr" when $short). fixed: the fixed fee, "From £x" if it varies.
+ */
+function nkc_price_label( $s, $short = false ) {
+	if ( 'fixed' !== ( $s['booking'] ?? 'hourly' ) ) {
+		return sprintf( $short ? '%s/hr' : '%s per hour', nkc_money( nkc_hourly_rate() ) );
+	}
+	if ( null === $s['price_from'] ) {
+		return '';
+	}
+	$p = $s['product'] ?? null;
+	if ( $p && $p->is_type( 'variable' ) && (float) $p->get_variation_price( 'max', true ) !== (float) $s['price_from'] ) {
+		return sprintf( /* translators: %s price */ __( 'From %s', 'nkcoding' ), nkc_money( $s['price_from'] ) );
+	}
+	return trim( nkc_money( $s['price_from'] ) . ' ' . ( $s['price_unit'] ?? '' ) );
 }
 
 function nkc_money( $amount ) {

@@ -99,7 +99,7 @@
 	// Contact and trade forms.
 	Array.prototype.forEach.call(document.querySelectorAll('[data-nk-static-form]'), function (form) {
 		var trade = form.getAttribute('data-nk-static-form') === 'trade';
-		var title = trade ? 'Trade account enquiry' : 'Enquiry';
+		var title = trade ? 'Trade enquiry' : 'Enquiry';
 		if (C.formEndpoint) {
 			var b = form.querySelector('[data-nk-send-email]');
 			if (b) { b.textContent = 'Send message'; }

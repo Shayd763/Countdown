@@ -62,6 +62,9 @@ class NKC_Seeder {
 		if ( ! empty( $b['business_name'] ) && ( $update || 'WordPress' === get_option( 'blogname' ) || '' === get_option( 'blogname' ) ) ) {
 			update_option( 'blogname', $b['business_name'] );
 		}
+		if ( ! empty( $b['tagline'] ) && ( $update || in_array( get_option( 'blogdescription' ), array( '', 'Just another WordPress site' ), true ) ) ) {
+			update_option( 'blogdescription', $b['tagline'] );
+		}
 		self::log( 'Business details applied from seed.json.' );
 	}
 
@@ -305,6 +308,7 @@ class NKC_Seeder {
 			'_nk_prep'       => $s['prep'] ?? array(),
 			'_nk_faqs'       => $s['faqs'] ?? array(),
 			'_nk_turnaround' => $s['turnaround'] ?? '',
+			'_nk_price_unit' => $s['price_unit'] ?? '',
 			'_nk_mode'       => $s['mode'] ?? '',
 			'_nk_icon'       => $s['icon'] ?? 'wrench',
 			'_nk_booking'    => $s['booking'] ?? 'fixed',

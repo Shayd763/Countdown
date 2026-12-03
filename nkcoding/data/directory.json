@@ -8,9 +8,8 @@
     "diagnosis": "Diagnosis first"
   },
   "booking_types": {
-    "fixed": "Fixed price, paid online",
-    "deposit": "Diagnostic / assessment deposit, deducted from the final bill",
-    "quote": "Free compatibility check, then a deposit"
+    "hourly": "Flat hourly rate (Settings → NK Coding), estimate before work starts",
+    "fixed": "Fixed fee (the product price)"
   },
   "taxonomies": {
     "nk_category": {
@@ -229,7 +228,7 @@
         {
           "slug": "porsche",
           "name": "Porsche",
-          "description": "PIWIS 3 and PIWIS 2 coding, programming and feature activation across the Porsche range, always to the correct specification for the VIN."
+          "description": "PIWIS 3 coding, programming and feature activation across the Porsche range, always to the correct specification for the VIN."
         },
         {
           "slug": "land-rover-jaguar",
@@ -310,7 +309,7 @@
         {
           "slug": "vauxhall-opel",
           "name": "Vauxhall & Opel",
-          "description": "GDS2 and Tech2 coding, programming and configuration for Vauxhall and Opel."
+          "description": "GDS2 coding, programming and configuration for Vauxhall and Opel."
         },
         {
           "slug": "nissan-renault",
@@ -467,7 +466,7 @@
         {
           "slug": "north-kent",
           "name": "North Kent",
-          "description": "Our home patch: Dartford, Greenhithe, Swanscombe, Gravesend, Northfleet, Meopham, Swanley, Longfield, Sevenoaks and Medway. Usually same-week availability.",
+          "description": "Our home patch: Dartford, Greenhithe, Swanscombe, Gravesend, Northfleet, Meopham, Swanley, Longfield, Sevenoaks and Medway.",
           "children": [
             {
               "slug": "gravesend",
@@ -507,16 +506,6 @@
               "description": "Mobile coding and diagnostics in Greenwich, Woolwich, Eltham, Lewisham, Catford, Canary Wharf and Docklands."
             }
           ]
-        },
-        {
-          "slug": "essex",
-          "name": "Essex",
-          "description": "Across the Dartford Crossing to Thurrock, Grays, Basildon, Brentwood and Southend, with wider Essex by appointment."
-        },
-        {
-          "slug": "sussex",
-          "name": "Sussex",
-          "description": "Planned visits across East and West Sussex for coding, retrofits and diagnostics: Crawley, East Grinstead, Haywards Heath and Brighton."
         }
       ]
     }
@@ -528,7 +517,7 @@
       "slug": "full-screen-carplay-android-auto",
       "short": "Full-screen CarPlay & Android Auto",
       "h1": "CarPlay boxed into part of your widescreen? Code it to use the full display where your head unit supports it",
-      "summary": "Many widescreen head units project Apple CarPlay and Android Auto into a boxed window (for example 1280×720 on a 1920×720 panel) with the factory menus taking the rest. On supported units and software, coding switches projection to the full width of the display. We check the head unit generation, screen and software from your VIN before you pay.",
+      "summary": "Many widescreen head units project Apple CarPlay and Android Auto into a boxed window (for example 1280×720 on a 1920×720 panel) with the factory menus taking the rest. On supported units and software, coding switches projection to the full width of the display. We check the head unit generation, screen and software from your VIN before you book.",
       "categories": [
         "coding-retrofits"
       ],
@@ -563,7 +552,7 @@
         "hardware",
         "firmware"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "30–60 minutes",
       "mode": "Mobile",
       "caveats": [
@@ -571,14 +560,13 @@
         "Support depends on head unit generation and software. BMW NBT EVO on ID5 / ID6 with the 10.25″ screen is well supported; Mercedes NTG5.5 and some VW Group MIB2.5 / MIB3 builds depend on the software version. Some newer or locked firmware builds can't be changed, and a dealer software update can reset it.",
         "CarPlay or Android Auto must already be active. If it isn't, see factory activation (BMW CarPlay activation is a BMW-licensed feature we don't sell).",
         "Wireless projection depends on the head unit's hardware. Full-screen coding doesn't make a wired-only unit wireless.",
-        "Phone apps decide how they use the extra width. Most maps and media apps scale well; a few still letterbox.",
-        "Full refund if we can't complete it on a car we confirmed as compatible."
+        "Phone apps decide how they use the extra width. Most maps and media apps scale well; a few still letterbox."
       ],
       "faq_count": 4,
       "product": {
         "sku": "NK-CARPLAY-FULL",
         "name": "Full-screen CarPlay & Android Auto coding",
-        "type": "variable",
+        "type": "simple",
         "virtual": true,
         "catalog_visibility": "hidden",
         "intake": [
@@ -589,24 +577,7 @@
           "nk_location",
           "nk_date"
         ],
-        "attribute": "Head unit",
-        "variations": [
-          {
-            "option": "BMW / MINI — NBT EVO (ID5 / ID6)",
-            "price": 99,
-            "trade_price": 80
-          },
-          {
-            "option": "Mercedes-Benz — NTG5.5",
-            "price": 129,
-            "trade_price": 105
-          },
-          {
-            "option": "VW / Audi / SEAT / Skoda — MIB2.5 / MIB3",
-            "price": 119,
-            "trade_price": 95
-          }
-        ]
+        "price": 120
       }
     },
     {
@@ -648,21 +619,20 @@
         "hardware",
         "firmware"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "45–90 minutes",
       "mode": "Mobile",
       "caveats": [
         "The head unit must have the right hardware. On VW Group cars the USB hub needs the Apple authentication chip (usually a data-capable port marked with a phone symbol). Charge-only ports and lower-spec units such as Composition Media without App-Connect hardware need parts first.",
-        "Some units need a software update before activation, and some need a feature-enablement code (FEC) or online release from the manufacturer. Locked or very new software builds can't always be activated. We confirm which applies to your VIN before you pay.",
+        "Some units need a software update before activation, and some need a feature-enablement code (FEC) or online release from the manufacturer. Locked or very new software builds can't always be activated. We confirm which applies to your VIN before you book.",
         "Wireless CarPlay depends on the head unit's Wi-Fi hardware. Many units are wired only, and coding can't add wireless.",
-        "BMW / MINI CarPlay is a licensed feature (FSC) sold by BMW, so we don't offer activation. Full-screen coding for BMWs that already have CarPlay is on its own page.",
-        "Full refund if a compatibility issue we couldn't see in advance stops the activation."
+        "BMW / MINI CarPlay is a licensed feature (FSC) sold by BMW, so we don't offer activation. Full-screen coding for BMWs that already have CarPlay is on its own page."
       ],
       "faq_count": 4,
       "product": {
         "sku": "NK-CARPLAY",
         "name": "Apple CarPlay & Android Auto activation",
-        "type": "variable",
+        "type": "simple",
         "virtual": true,
         "catalog_visibility": "hidden",
         "intake": [
@@ -673,29 +643,7 @@
           "nk_location",
           "nk_date"
         ],
-        "attribute": "Head unit",
-        "variations": [
-          {
-            "option": "VW / Audi / SEAT / Skoda — MIB2 / MIB2.5",
-            "price": 149,
-            "trade_price": 120
-          },
-          {
-            "option": "VW / Audi / SEAT / Skoda — MIB3",
-            "price": 169,
-            "trade_price": 135
-          },
-          {
-            "option": "Mercedes-Benz — NTG5 / NTG5.5",
-            "price": 199,
-            "trade_price": 165
-          },
-          {
-            "option": "Ford — SYNC 3",
-            "price": 129,
-            "trade_price": 100
-          }
-        ]
+        "price": 120
       }
     },
     {
@@ -740,7 +688,7 @@
         "coding",
         "hardware"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "30–75 minutes",
       "mode": "Mobile",
       "caveats": [
@@ -753,7 +701,7 @@
       "product": {
         "sku": "NK-CODE-PERF",
         "name": "Performance menus & cluster coding",
-        "type": "variable",
+        "type": "simple",
         "virtual": true,
         "catalog_visibility": "hidden",
         "intake": [
@@ -764,24 +712,7 @@
           "nk_location",
           "nk_date"
         ],
-        "attribute": "Marque",
-        "variations": [
-          {
-            "option": "Mercedes-Benz (NTG5.5 / MBUX)",
-            "price": 99,
-            "trade_price": 80
-          },
-          {
-            "option": "VW / Audi / SEAT / Skoda (Virtual Cockpit / MIB)",
-            "price": 79,
-            "trade_price": 60
-          },
-          {
-            "option": "BMW / MINI (G-series)",
-            "price": 99,
-            "trade_price": 80
-          }
-        ]
+        "price": 120
       }
     },
     {
@@ -818,7 +749,7 @@
         "online"
       ],
       "booking": "fixed",
-      "turnaround": "Usually same or next working day",
+      "turnaround": "Logged once we have the invoice and VIN",
       "mode": "Remote, or at your garage",
       "caveats": [
         "We only record genuine work backed by an invoice. We never create service history for work that wasn't done.",
@@ -845,28 +776,23 @@
         "variations": [
           {
             "option": "Mercedes-Benz Digital Service Booklet",
-            "price": 75,
-            "trade_price": 60
+            "price": 75
           },
           {
             "option": "Land Rover / Jaguar Online Service History",
-            "price": 75,
-            "trade_price": 60
+            "price": 75
           },
           {
             "option": "BMW / MINI service history",
-            "price": 75,
-            "trade_price": 60
+            "price": 75
           },
           {
             "option": "Ford Digital Service Record",
-            "price": 75,
-            "trade_price": 60
+            "price": 75
           },
           {
             "option": "VW / Audi / SEAT / Skoda digital service schedule",
-            "price": 75,
-            "trade_price": 60
+            "price": 75
           }
         ]
       }
@@ -909,19 +835,18 @@
         "coding",
         "diagnosis"
       ],
-      "booking": "deposit",
+      "booking": "hourly",
       "turnaround": "60–120 minutes",
       "mode": "Mobile (level ground needed) or at your garage",
       "caveats": [
         "Calibration needs a level surface and accurate measurement, so a sloped drive may mean we calibrate at your garage or ours.",
-        "It won't hold if there's a leak, a failing compressor or a faulty sensor. That gets diagnosed and repaired first, which is why this starts with a deposit.",
-        "Lowering stays within the range the system can calibrate to. Going lower affects headlamp aim, wheel alignment and possibly your insurance, so tell your insurer and check alignment and headlamp aim afterwards.",
-        "The deposit is deducted from the final bill if you go ahead."
+        "It won't hold if there's a leak, a failing compressor or a faulty sensor. That gets diagnosed and repaired first.",
+        "Lowering stays within the range the system can calibrate to. Going lower affects headlamp aim, wheel alignment and possibly your insurance, so tell your insurer and check alignment and headlamp aim afterwards."
       ],
       "faq_count": 2,
       "product": {
         "sku": "NK-AIRSUS",
-        "name": "Air suspension calibration — deposit",
+        "name": "Air suspension calibration",
         "type": "simple",
         "virtual": true,
         "catalog_visibility": "hidden",
@@ -933,8 +858,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 75,
-        "trade_price": 60
+        "price": 120
       }
     },
     {
@@ -971,7 +895,7 @@
         "hardware",
         "firmware"
       ],
-      "booking": "quote",
+      "booking": "hourly",
       "turnaround": "1–3 hours depending on scope",
       "mode": "Mobile or at your garage",
       "caveats": [
@@ -979,12 +903,12 @@
         "Analogue speedometer faces printed in km/h may need a new face or cluster. Coding can change the digital display and mileage units, but not the printed dial.",
         "UK headlamp beam pattern can only be coded on some adaptive or matrix units. Many imports need headlamp adjustment or replacement to pass the MOT.",
         "Navigation map regions, voice languages and connected services are licensed by the manufacturer, and may need a map purchase or software load.",
-        "We assess first with a deposit because the outcome depends so heavily on the exact hardware."
+        "We assess the exact hardware first, because the outcome depends so heavily on it."
       ],
       "faq_count": 2,
       "product": {
         "sku": "NK-IMPORT-ASSESS",
-        "name": "Import / region conversion — deposit",
+        "name": "Import / region conversion",
         "type": "simple",
         "virtual": true,
         "catalog_visibility": "hidden",
@@ -996,8 +920,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 90,
-        "trade_price": 75
+        "price": 120
       }
     },
     {
@@ -1031,7 +954,7 @@
       "job_type": [
         "coding"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "30–60 minutes",
       "mode": "Mobile",
       "caveats": [
@@ -1044,7 +967,7 @@
       "product": {
         "sku": "NK-CODE-COMFORT",
         "name": "Comfort coding",
-        "type": "variable",
+        "type": "simple",
         "virtual": true,
         "catalog_visibility": "hidden",
         "intake": [
@@ -1055,24 +978,7 @@
           "nk_location",
           "nk_date"
         ],
-        "attribute": "Package",
-        "variations": [
-          {
-            "option": "Single option (e.g. Start/Stop memory)",
-            "price": 60,
-            "trade_price": 45
-          },
-          {
-            "option": "Up to 3 options",
-            "price": 90,
-            "trade_price": 70
-          },
-          {
-            "option": "Up to 6 options",
-            "price": 130,
-            "trade_price": 100
-          }
-        ]
+        "price": 120
       }
     },
     {
@@ -1114,7 +1020,7 @@
         "coding",
         "hardware"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "30–45 minutes",
       "mode": "Mobile",
       "caveats": [
@@ -1138,8 +1044,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 79,
-        "trade_price": 60
+        "price": 120
       }
     },
     {
@@ -1180,7 +1085,7 @@
       "job_type": [
         "hardware"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "45–120 minutes",
       "mode": "Mobile or at your garage",
       "caveats": [
@@ -1203,8 +1108,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 75,
-        "trade_price": 60
+        "price": 120
       }
     },
     {
@@ -1248,19 +1152,18 @@
       "job_type": [
         "diagnosis"
       ],
-      "booking": "deposit",
+      "booking": "hourly",
       "turnaround": "60–120 minutes for diagnosis",
-      "mode": "Mobile, at your workshop or ours",
+      "mode": "Mobile, or at your garage",
       "caveats": [
         "We repair AdBlue systems. We never delete, disable or emulate them. Removing or defeating emissions equipment is illegal for road use, fails the MOT and voids insurance.",
         "If the countdown has reached zero, the engine may not restart until the fault is repaired and reset, so call us early.",
-        "Parts such as NOx sensors and tank-integrated pump/heater units are often supplied separately. We'll quote them, or fit customer-supplied parts on request.",
-        "The deposit covers diagnosis and is deducted from the final invoice if you go ahead with the repair."
+        "Parts such as NOx sensors and tank-integrated pump/heater units are often supplied separately. We'll quote them, or fit customer-supplied parts on request."
       ],
       "faq_count": 4,
       "product": {
         "sku": "NK-DIAG-ADBLUE",
-        "name": "AdBlue / SCR diagnostic — deposit",
+        "name": "AdBlue / SCR diagnostic",
         "type": "simple",
         "virtual": true,
         "catalog_visibility": "hidden",
@@ -1272,8 +1175,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 75,
-        "trade_price": 60
+        "price": 120
       }
     },
     {
@@ -1311,7 +1213,7 @@
       "job_type": [
         "diagnosis"
       ],
-      "booking": "deposit",
+      "booking": "hourly",
       "turnaround": "60–120 minutes",
       "mode": "Mobile or at your garage",
       "caveats": [
@@ -1322,7 +1224,7 @@
       "faq_count": 2,
       "product": {
         "sku": "NK-DIAG-SOS",
-        "name": "SOS / eCall diagnostic — deposit",
+        "name": "SOS / eCall diagnostic",
         "type": "simple",
         "virtual": true,
         "catalog_visibility": "hidden",
@@ -1334,8 +1236,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 75,
-        "trade_price": 60
+        "price": 120
       }
     },
     {
@@ -1380,19 +1281,18 @@
       "job_type": [
         "diagnosis"
       ],
-      "booking": "deposit",
+      "booking": "hourly",
       "turnaround": "60–120 minutes (a regeneration takes 20–40 minutes)",
       "mode": "Mobile (needs a safe, ventilated outdoor space)",
       "caveats": [
         "If soot load is above the manufacturer's safe limit, a forced regeneration can damage the filter. Removal and cleaning, or replacement, may be the only safe option.",
         "Forced regeneration produces high exhaust temperatures, so the car must be outside on a clear, non-flammable surface.",
-        "We do not remove, delete or bypass DPFs. It's illegal for road use and an MOT failure.",
-        "The deposit is deducted from the final bill if you go ahead."
+        "We do not remove, delete or bypass DPFs. It's illegal for road use and an MOT failure."
       ],
       "faq_count": 3,
       "product": {
         "sku": "NK-DIAG-DPF",
-        "name": "DPF diagnostic & regeneration — deposit",
+        "name": "DPF diagnostic & regeneration",
         "type": "simple",
         "virtual": true,
         "catalog_visibility": "hidden",
@@ -1404,8 +1304,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 85,
-        "trade_price": 65
+        "price": 120
       }
     },
     {
@@ -1445,7 +1344,7 @@
       "job_type": [
         "coding"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "20–45 minutes",
       "mode": "Mobile or at your garage",
       "caveats": [
@@ -1467,8 +1366,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 45,
-        "trade_price": 35
+        "price": 120
       }
     },
     {
@@ -1510,7 +1408,7 @@
       "job_type": [
         "coding"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "15–30 minutes",
       "mode": "Mobile or at your garage",
       "caveats": [
@@ -1532,8 +1430,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 45,
-        "trade_price": 30
+        "price": 120
       }
     },
     {
@@ -1580,18 +1477,18 @@
         "hardware",
         "online"
       ],
-      "booking": "quote",
+      "booking": "hourly",
       "turnaround": "Varies — confirmed at booking",
-      "mode": "Mobile, at your garage, or bench where possible",
+      "mode": "Mobile, or at your garage",
       "caveats": [
-        "Some modules can't be reused from another car at all (e.g. certain immobiliser, ESP and gateway units). Others need the manufacturer's online release: VW Group component protection removal needs an authenticated GeKo session, and Mercedes SCN coding needs an online connection. We confirm availability for your module before you pay.",
+        "Some modules can't be reused from another car at all (e.g. certain immobiliser, ESP and gateway units). Others need the manufacturer's online release: VW Group component protection removal needs an authenticated GeKo session, and Mercedes SCN coding needs an online connection. We confirm availability for your module before you book.",
         "We don't do immobiliser cloning, key programming or mileage changes.",
         "Software flashing and bench work use a stabilised programming power supply and the correct calibration files. We'll tell you if your job needs this."
       ],
       "faq_count": 2,
       "product": {
         "sku": "NK-MODULE-ASSESS",
-        "name": "Module coding & adaptation — assessment deposit",
+        "name": "Module coding & adaptation",
         "type": "simple",
         "virtual": true,
         "catalog_visibility": "hidden",
@@ -1603,8 +1500,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 90,
-        "trade_price": 75
+        "price": 120
       }
     },
     {
@@ -1613,7 +1509,7 @@
       "slug": "warning-light-full-diagnostic",
       "short": "Full dealer-level diagnostic",
       "h1": "A warning light you can't identify? Get a full dealer-level diagnostic on your drive",
-      "summary": "Engine light, gearbox warning, \"Visit workshop\", limp mode or several lights at once: we scan every module with manufacturer software, check live data and give you a plain-English written report of the cause and the fix. Book a mobile visit or a workshop slot.",
+      "summary": "Engine light, gearbox warning, \"Visit workshop\", limp mode or several lights at once: we scan every module with manufacturer software, check live data and give you a plain-English written report of the cause and the fix. We come to you.",
       "categories": [
         "distress-diagnostics"
       ],
@@ -1648,18 +1544,17 @@
       "job_type": [
         "diagnosis"
       ],
-      "booking": "deposit",
+      "booking": "hourly",
       "turnaround": "45–90 minutes",
-      "mode": "Mobile, or at our / your workshop",
+      "mode": "Mobile, or at your garage",
       "caveats": [
-        "Some faults need parts, mechanical inspection or a road test to confirm, and we'll be clear when that's the case.",
-        "The deposit is deducted from the final invoice if we carry out the repair."
+        "Some faults need parts, mechanical inspection or a road test to confirm, and we'll be clear when that's the case."
       ],
       "faq_count": 1,
       "product": {
         "sku": "NK-DIAG-FULL",
-        "name": "Full diagnostic slot — deposit",
-        "type": "variable",
+        "name": "Full diagnostic",
+        "type": "simple",
         "virtual": true,
         "catalog_visibility": "hidden",
         "intake": [
@@ -1670,24 +1565,7 @@
           "nk_location",
           "nk_date"
         ],
-        "attribute": "Where",
-        "variations": [
-          {
-            "option": "Mobile — North Kent (Gravesend, Dartford, Medway)",
-            "price": 65,
-            "trade_price": 50
-          },
-          {
-            "option": "Mobile — London, Essex or Sussex",
-            "price": 85,
-            "trade_price": 70
-          },
-          {
-            "option": "Workshop — at our base or your garage",
-            "price": 55,
-            "trade_price": 45
-          }
-        ]
+        "price": 120
       }
     },
     {
@@ -1729,7 +1607,7 @@
       "job_type": [
         "diagnosis"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "45–60 minutes",
       "mode": "Mobile — at the seller's address",
       "caveats": [
@@ -1752,8 +1630,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 120,
-        "trade_price": 100
+        "price": 120
       }
     },
     {
@@ -1806,19 +1683,19 @@
       "job_type": [
         "coding"
       ],
-      "booking": "fixed",
-      "turnaround": "Booked by the job or the half-day",
+      "booking": "hourly",
+      "turnaround": "By the job, or a longer session",
       "mode": "At your garage",
       "caveats": [
         "Prices assume the part is correct for the car and correctly fitted. Extra fault finding is charged at the trade diagnostic rate, with your agreement first.",
         "Jobs needing a manufacturer online session (component protection, SCN, some software loads) depend on that service being available, and are confirmed before we travel.",
-        "Garages with a trade account get trade prices on every job."
+        "Garages are charged the same flat hourly rate, invoiced to the garage."
       ],
       "faq_count": 2,
       "product": {
         "sku": "NK-TRADE-SUPPORT",
         "name": "Trade on-site support",
-        "type": "variable",
+        "type": "simple",
         "virtual": true,
         "catalog_visibility": "hidden",
         "intake": [
@@ -1829,24 +1706,7 @@
           "nk_location",
           "nk_date"
         ],
-        "attribute": "Booking",
-        "variations": [
-          {
-            "option": "Single coding / adaptation job",
-            "price": 60,
-            "trade_price": 50
-          },
-          {
-            "option": "Half day on site (up to 4 hours)",
-            "price": 260,
-            "trade_price": 220
-          },
-          {
-            "option": "Full day on site (up to 8 hours)",
-            "price": 480,
-            "trade_price": 400
-          }
-        ]
+        "price": 120
       }
     },
     {
@@ -1855,7 +1715,7 @@
       "slug": "nox-sensor-adblue-doser-adaptation",
       "short": "NOx sensor & AdBlue part adaptations",
       "h1": "Fitted a new NOx sensor, doser or AdBlue tank? Get it adapted so the warning actually clears",
-      "summary": "Many cars need telling when SCR components are replaced. Without the adaptation, the fault and countdown can return within miles. A quick, fixed-price job for owners and garages who've already fitted the part.",
+      "summary": "Many cars need telling when SCR components are replaced. Without the adaptation, the fault and countdown can return within miles. A quick job for owners and garages who've already fitted the part.",
       "categories": [
         "service-resets-history"
       ],
@@ -1883,7 +1743,7 @@
       "job_type": [
         "coding"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "30–60 minutes",
       "mode": "Mobile or at your garage",
       "caveats": [
@@ -1906,8 +1766,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 60,
-        "trade_price": 45
+        "price": 120
       }
     },
     {
@@ -1916,7 +1775,7 @@
       "slug": "dpf-replacement-pressure-sensor-reset",
       "short": "New DPF / pressure sensor reset",
       "h1": "Replaced the DPF or pressure sensor? Reset the learned values so it regenerates correctly",
-      "summary": "After a new or cleaned DPF, or a new differential pressure sensor, the engine ECU still holds the old ash and soot values. Without a reset it can over-regenerate or flag a fault. A fixed-price follow-up job.",
+      "summary": "After a new or cleaned DPF, or a new differential pressure sensor, the engine ECU still holds the old ash and soot values. Without a reset it can over-regenerate or flag a fault. A short follow-up job.",
       "categories": [
         "service-resets-history"
       ],
@@ -1942,7 +1801,7 @@
       "job_type": [
         "coding"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "30–45 minutes",
       "mode": "Mobile or at your garage",
       "caveats": [
@@ -1963,8 +1822,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 50,
-        "trade_price": 38
+        "price": 120
       }
     },
     {
@@ -1999,7 +1857,7 @@
       "job_type": [
         "coding"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "30–60 minutes",
       "mode": "Mobile or at your garage",
       "caveats": [
@@ -2021,8 +1879,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 60,
-        "trade_price": 45
+        "price": 120
       }
     },
     {
@@ -2031,7 +1888,7 @@
       "slug": "post-repair-adaptations",
       "short": "Steering angle, throttle & gearbox adaptations",
       "h1": "Warning lights after a repair or alignment? Finish it with the right adaptations",
-      "summary": "Wheel alignment, suspension work, a throttle body clean or a gearbox fluid change often need an electronic reset to finish the job. Skip it and you get ESP lights, rough idle or harsh shifts. Quick, fixed-price adaptations.",
+      "summary": "Wheel alignment, suspension work, a throttle body clean or a gearbox fluid change often need an electronic reset to finish the job. Skip it and you get ESP lights, rough idle or harsh shifts. Usually a quick job.",
       "categories": [
         "service-resets-history"
       ],
@@ -2064,7 +1921,7 @@
       "job_type": [
         "coding"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "20–60 minutes",
       "mode": "Mobile or at your garage",
       "caveats": [
@@ -2086,8 +1943,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 45,
-        "trade_price": 35
+        "price": 120
       }
     },
     {
@@ -2127,7 +1983,7 @@
       "job_type": [
         "coding"
       ],
-      "booking": "fixed",
+      "booking": "hourly",
       "turnaround": "10–20 minutes",
       "mode": "Mobile or at your garage",
       "caveats": [
@@ -2148,8 +2004,7 @@
           "nk_location",
           "nk_date"
         ],
-        "price": 30,
-        "trade_price": 20
+        "price": 120
       }
     }
   ]

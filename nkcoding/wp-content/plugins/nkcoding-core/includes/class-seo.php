@@ -82,9 +82,19 @@ class NKC_SEO {
 		return $parts;
 	}
 
+	/** Business description for schema: the home page meta description, else the tagline. */
+	public static function description_for_home() {
+		$home = (int) get_option( 'page_on_front' );
+		$desc = $home ? get_post_meta( $home, '_nk_meta_desc', true ) : '';
+		return $desc ? $desc : get_bloginfo( 'description' );
+	}
+
 	public static function description() {
 		if ( is_front_page() ) {
-			return get_bloginfo( 'description' );
+			// The home page's own meta description wins over the site tagline.
+			$home = (int) get_option( 'page_on_front' );
+			$desc = $home ? get_post_meta( $home, '_nk_meta_desc', true ) : '';
+			return $desc ? $desc : get_bloginfo( 'description' );
 		}
 		if ( is_singular() ) {
 			$id = get_queried_object_id();
@@ -95,7 +105,7 @@ class NKC_SEO {
 			return term_description();
 		}
 		if ( is_post_type_archive( 'nk_service' ) ) {
-			return __( 'Search every warning light, fault and coding job we handle — AdBlue, DPF, SOS, EPB, CarPlay, service history and more — with honest compatibility notes and fixed prices across North Kent, London, Essex & Sussex.', 'nkcoding' );
+			return __( 'Search every warning light, fault and coding job we handle — AdBlue, DPF, SOS, EPB, CarPlay, service history and more — with honest compatibility notes. £120 per hour, no call-out fee, across North Kent & London.', 'nkcoding' );
 		}
 		return '';
 	}

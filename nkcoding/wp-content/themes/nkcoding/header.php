@@ -13,7 +13,7 @@
 
 <div class="nk-strip">
 	<div class="nk-wrap nk-strip__inner">
-		<p><?php esc_html_e( 'North Kent & London', 'nkcoding' ); ?> <span aria-hidden="true">·</span> <?php esc_html_e( 'Essex & Sussex by appointment', 'nkcoding' ); ?> <span aria-hidden="true">·</span> <?php esc_html_e( 'Fully mobile', 'nkcoding' ); ?></p>
+		<p><?php esc_html_e( 'North Kent & London', 'nkcoding' ); ?> <span aria-hidden="true">·</span> <?php esc_html_e( 'No call-out fee', 'nkcoding' ); ?> <span aria-hidden="true">·</span> <?php esc_html_e( 'Fully mobile', 'nkcoding' ); ?></p>
 		<?php if ( nkc_tel() ) : ?>
 			<a href="tel:<?php echo esc_attr( nkc_tel() ); ?>"><?php echo esc_html( nkc_setting( 'phone' ) ); ?></a>
 		<?php endif; ?>

@@ -24,7 +24,7 @@ $areas_pg = get_page_by_path( 'areas-we-cover' );
 				<span class="nk-load" style="--d:3"><em><?php esc_html_e( 'already has.', 'nkcoding' ); ?></em></span>
 			</h1>
 			<div class="nk-hero__body nk-load" style="--d:4">
-				<p class="nk-hero__lede"><?php esc_html_e( 'Full-screen CarPlay, factory smartphone activation, performance menus, digital service history and import conversions, coded with the manufacturers\' own software at your door. Plus dealer-level fault finding when the dash lights up. Compatibility is checked from your VIN before you pay.', 'nkcoding' ); ?></p>
+				<p class="nk-hero__lede"><?php esc_html_e( 'Full-screen CarPlay, factory smartphone activation, performance menus, digital service history and import conversions, coded with the manufacturers\' own software at your door. Plus dealer-level fault finding when the dash lights up. Compatibility is checked from your VIN before you book.', 'nkcoding' ); ?></p>
 
 				<form class="nk-hero__search" role="search" method="get" action="<?php echo esc_url( (string) $hub ); ?>">
 					<label for="nk-hero-q" class="nk-hero__search-label"><?php esc_html_e( 'What do you want to fix or unlock?', 'nkcoding' ); ?></label>
@@ -44,9 +44,9 @@ $areas_pg = get_page_by_path( 'areas-we-cover' );
 			</div>
 
 			<dl class="nk-ledger nk-load" style="--d:5">
-				<div><dt><?php esc_html_e( 'Coverage', 'nkcoding' ); ?></dt><dd><?php esc_html_e( 'North Kent, London, Essex & Sussex', 'nkcoding' ); ?></dd></div>
+				<div><dt><?php esc_html_e( 'Coverage', 'nkcoding' ); ?></dt><dd><?php esc_html_e( 'North Kent & London, fully mobile', 'nkcoding' ); ?></dd></div>
 				<div><dt><?php esc_html_e( 'Tooling', 'nkcoding' ); ?></dt><dd><?php esc_html_e( 'Factory software, 12 marque groups', 'nkcoding' ); ?></dd></div>
-				<div><dt><?php esc_html_e( 'Pricing', 'nkcoding' ); ?></dt><dd><?php esc_html_e( 'Fixed, or deposit-led', 'nkcoding' ); ?></dd></div>
+				<div><dt><?php esc_html_e( 'Pricing', 'nkcoding' ); ?></dt><dd><?php echo esc_html( sprintf( /* translators: %s hourly rate */ __( '%s/hr flat, no call-out fee', 'nkcoding' ), nkc_money( nkc_hourly_rate() ) ) ); ?></dd></div>
 				<div><dt><?php esc_html_e( 'Compatibility', 'nkcoding' ); ?></dt><dd><?php esc_html_e( 'Checked from your VIN first', 'nkcoding' ); ?></dd></div>
 			</dl>
 		</div>
@@ -63,7 +63,7 @@ $areas_pg = get_page_by_path( 'areas-we-cover' );
 			<header class="nk-section__head">
 				<p class="nk-label">01 — <?php esc_html_e( 'Coding unlocks', 'nkcoding' ); ?></p>
 				<h2><?php esc_html_e( 'Factory features,', 'nkcoding' ); ?> <em><?php esc_html_e( 'switched on properly.', 'nkcoding' ); ?></em></h2>
-				<p><?php esc_html_e( 'Each page says plainly what the job depends on: straightforward coding, the hardware fitted, or the software and certificates on your car. If it can\'t be done, you find out before you pay.', 'nkcoding' ); ?></p>
+				<p><?php esc_html_e( 'Each page says plainly what the job depends on: straightforward coding, the hardware fitted, or the software and certificates on your car. If it can\'t be done, you find out before you book.', 'nkcoding' ); ?></p>
 			</header>
 			<ol class="nk-unlocks">
 				<?php
@@ -77,7 +77,7 @@ $areas_pg = get_page_by_path( 'areas-we-cover' );
 							<span class="nk-unlocks__name"><?php echo esc_html( get_post_meta( $item->ID, '_nk_short', true ) ?: $us['title'] ); ?></span>
 							<span class="nk-unlocks__meta">
 								<?php if ( $lead && isset( $types[ $lead ] ) ) : ?><span class="nk-tag nk-tag--req nk-tag--<?php echo esc_attr( $lead ); ?>"><?php echo esc_html( $types[ $lead ]['short'] ); ?></span><?php endif; ?>
-								<?php if ( null !== $us['price_from'] ) : ?><em><?php echo esc_html( sprintf( /* translators: %s price */ __( 'from %s', 'nkcoding' ), nkc_money( $us['price_from'] ) ) ); ?></em><?php endif; ?>
+								<?php if ( 'fixed' === $us['booking'] && nkc_price_label( $us ) ) : ?><em><?php echo esc_html( nkc_price_label( $us ) ); ?></em><?php endif; ?>
 							</span>
 							<span class="nk-arrow" aria-hidden="true">→</span>
 						</a>
@@ -118,7 +118,7 @@ $areas_pg = get_page_by_path( 'areas-we-cover' );
 						<p class="nk-cat__desc"><?php echo esc_html( wp_strip_all_tags( $cat->description ) ); ?></p>
 						<ul class="nk-cat__list">
 							<?php foreach ( $cat_items as $item ) : $s = nkc_service( $item ); ?>
-								<li><a href="<?php echo esc_url( $s['url'] ); ?>"><span><?php echo esc_html( get_post_meta( $item->ID, '_nk_short', true ) ?: $s['title'] ); ?></span><?php if ( null !== $s['price_from'] ) : ?><em><?php echo esc_html( nkc_money( $s['price_from'] ) ); ?></em><?php endif; ?></a></li>
+								<li><a href="<?php echo esc_url( $s['url'] ); ?>"><span><?php echo esc_html( get_post_meta( $item->ID, '_nk_short', true ) ?: $s['title'] ); ?></span><?php if ( 'fixed' === $s['booking'] && nkc_price_label( $s ) ) : ?><em><?php echo esc_html( nkc_price_label( $s ) ); ?></em><?php endif; ?></a></li>
 							<?php endforeach; ?>
 						</ul>
 						<a class="nk-more" href="<?php echo esc_url( get_term_link( $cat ) ); ?>"><?php esc_html_e( 'See all', 'nkcoding' ); ?> <span class="nk-arrow" aria-hidden="true">→</span></a>
@@ -177,7 +177,7 @@ $areas_pg = get_page_by_path( 'areas-we-cover' );
 				<div>
 					<p class="nk-label"><?php esc_html_e( 'For independent garages', 'nkcoding' ); ?></p>
 					<h2><?php esc_html_e( 'Your customer, your bay,', 'nkcoding' ); ?> <em><?php esc_html_e( 'our software.', 'nkcoding' ); ?></em></h2>
-					<p><?php esc_html_e( 'Module coding and adaptations, SCR and DPF resets, injector coding, coding unlocks for your customers and fault support your scan tool can\'t reach. You keep the customer, and trade pricing applies on account.', 'nkcoding' ); ?></p>
+					<p><?php esc_html_e( 'Module coding and adaptations, SCR and DPF resets, injector coding, coding unlocks for your customers and fault support your scan tool can\'t reach. You keep the customer, and we invoice your garage.', 'nkcoding' ); ?></p>
 				</div>
 				<a class="nk-btn nk-btn--outline" href="<?php echo esc_url( get_permalink( $trade ) ); ?>"><?php esc_html_e( 'Trade support', 'nkcoding' ); ?> <span class="nk-arrow" aria-hidden="true">→</span></a>
 			</div>
@@ -190,9 +190,9 @@ $areas_pg = get_page_by_path( 'areas-we-cover' );
 			<div>
 				<p class="nk-label">06 — <?php esc_html_e( 'Coverage', 'nkcoding' ); ?></p>
 				<h2><?php esc_html_e( 'Based in North Kent.', 'nkcoding' ); ?> <em><?php esc_html_e( 'Fully mobile.', 'nkcoding' ); ?></em></h2>
-				<p><?php esc_html_e( 'Urgent countdowns close to home are often seen within a day or two. London and south Essex run on regular days, and Sussex is by planned visit.', 'nkcoding' ); ?></p>
+				<p><?php esc_html_e( 'We come to your home, workplace or garage across North Kent and south and south-east London. Central and north London by arrangement. No call-out fee.', 'nkcoding' ); ?></p>
 				<?php if ( $areas_pg ) : ?>
-					<a class="nk-more" href="<?php echo esc_url( get_permalink( $areas_pg ) ); ?>"><?php esc_html_e( 'Coverage & response times', 'nkcoding' ); ?> <span class="nk-arrow" aria-hidden="true">→</span></a>
+					<a class="nk-more" href="<?php echo esc_url( get_permalink( $areas_pg ) ); ?>"><?php esc_html_e( 'Towns we cover', 'nkcoding' ); ?> <span class="nk-arrow" aria-hidden="true">→</span></a>
 				<?php endif; ?>
 			</div>
 			<ul class="nk-areas">
@@ -215,11 +215,11 @@ $areas_pg = get_page_by_path( 'areas-we-cover' );
 
 	<?php
 	$faqs = array(
-		array( __( 'Do you come to me?', 'nkcoding' ), __( 'Yes. We\'re mobile across North Kent, south-east London and nearby Essex, with Sussex and wider London on planned days. We can also work at your garage.', 'nkcoding' ) ),
+		array( __( 'Do you come to me?', 'nkcoding' ), __( 'Yes. We\'re fully mobile across North Kent and south and south-east London, with central and north London by arrangement. We work at your home, your workplace or your garage, and there\'s no call-out fee.', 'nkcoding' ) ),
 		array( __( 'Can any feature be unlocked by coding?', 'nkcoding' ), __( 'No, and anyone who says otherwise is guessing. Coding switches on what the car\'s hardware and software already support. Full-screen CarPlay, CarPlay activation and performance menus depend on the exact head unit, screen, USB port and software build, and sometimes a manufacturer certificate. We check your VIN first and tell you straight.', 'nkcoding' ) ),
-		array( __( 'What if it can\'t be done?', 'nkcoding' ), __( 'Compatibility and online-access requirements are checked from your VIN before booking. Diagnostic deposits pay for the diagnosis and come off the repair if you go ahead. If a fixed-price job turns out to be impossible for a reason we couldn\'t see in advance, you get a full refund.', 'nkcoding' ) ),
+		array( __( 'What if it can\'t be done?', 'nkcoding' ), __( 'We check compatibility and any manufacturer online requirements from your reg or VIN before booking, so you know in advance whether it\'s likely to be possible. If something only shows up once we\'re connected, we tell you before going any further, and you get the findings in your written report.', 'nkcoding' ) ),
 		array( __( 'Do you do AdBlue, DPF or EGR deletes?', 'nkcoding' ), __( 'No. They\'re illegal for road use, fail the MOT and can void your insurance. We repair the systems so they work as designed.', 'nkcoding' ) ),
-		array( __( 'Which makes do you cover?', 'nkcoding' ), __( 'Mercedes-Benz, VW Group (VW, Audi, SEAT, Škoda, Cupra), BMW & MINI, Land Rover & Jaguar, Ford and Volvo are our core marques. For anything else, send the reg and we\'ll tell you honestly what we can do.', 'nkcoding' ) ),
+		array( __( 'Which makes do you cover?', 'nkcoding' ), __( 'Mercedes-Benz, VW Group (VW, Audi, SEAT, Škoda, Cupra), BMW & MINI, Porsche, Land Rover & Jaguar, Volvo, Ford, Toyota & Lexus, Honda, Vauxhall, Nissan, Renault & Dacia, and Peugeot, Citroën & DS, each with its manufacturer\'s own software. For anything else, send the reg and we\'ll tell you honestly what we can do.', 'nkcoding' ) ),
 	);
 	?>
 	<section class="nk-section nk-section--rule" data-reveal>

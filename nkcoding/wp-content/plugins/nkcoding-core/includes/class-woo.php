@@ -107,12 +107,10 @@ class NKC_Woo {
 			return $text;
 		}
 		switch ( get_post_meta( $service, '_nk_booking', true ) ) {
-			case 'deposit':
-				return __( 'Book diagnostic & pay deposit', 'nkcoding' );
-			case 'quote':
-				return __( 'Book compatibility check', 'nkcoding' );
-			default:
+			case 'fixed':
 				return __( 'Book & pay', 'nkcoding' );
+			default:
+				return __( 'Book this job', 'nkcoding' );
 		}
 	}
 
@@ -187,7 +185,7 @@ class NKC_Woo {
 					<input type="text" id="nk_vin" name="nk_vin" maxlength="17" autocomplete="off" autocapitalize="characters" value="<?php echo esc_attr( $val( 'vin' ) ); ?>">
 				</p>
 			</div>
-			<p class="nk-intake__small"><?php esc_html_e( 'We confirm the appointment time with you by phone or WhatsApp. If we find we can\'t help after checking your details, you get a full refund.', 'nkcoding' ); ?></p>
+			<p class="nk-intake__small"><?php esc_html_e( 'We confirm the appointment time with you by phone or WhatsApp. If we find we can\'t help after checking your details, we\'ll tell you before the appointment.', 'nkcoding' ); ?></p>
 		</fieldset>
 		<?php
 	}

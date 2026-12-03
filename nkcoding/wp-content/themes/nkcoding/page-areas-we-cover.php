@@ -6,10 +6,8 @@
 defined( 'ABSPATH' ) || exit;
 get_header();
 $notes = array(
-	'north-kent' => __( 'Home patch — urgent faults often within 1–2 days', 'nkcoding' ),
-	'london'     => __( 'South-east London weekly · wider London on set days', 'nkcoding' ),
-	'essex'      => __( 'Thurrock & south Essex weekly · rest by appointment', 'nkcoding' ),
-	'sussex'     => __( 'Planned visits — best for coding & bookable work', 'nkcoding' ),
+	'north-kent' => __( 'Our home patch', 'nkcoding' ),
+	'london'     => __( 'South & south-east London · central & north by arrangement', 'nkcoding' ),
 );
 while ( have_posts() ) :
 	the_post();

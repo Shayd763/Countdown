@@ -112,7 +112,7 @@ class NKC_Forms {
 		$out .= self::field( 'email', nkc_is_static() ? __( 'Email', 'nkcoding' ) : __( 'Email (your trade login)', 'nkcoding' ), 'email', true, 'autocomplete="email"' );
 		$out .= self::field( 'postcode', __( 'Workshop postcode', 'nkcoding' ), 'text', true, 'autocomplete="postal-code" autocapitalize="characters"' );
 		$out .= self::field( 'message', __( 'Marques you see most & the jobs you\'d send us', 'nkcoding' ), 'textarea', false );
-		$out .= '</div>' . self::submit( __( 'Apply for a trade account', 'nkcoding' ) ) . '</form>';
+		$out .= '</div>' . self::submit( __( 'Send trade enquiry', 'nkcoding' ) ) . '</form>';
 		return $out;
 	}
 

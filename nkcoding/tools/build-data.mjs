@@ -67,7 +67,7 @@ const term = (t) => ({ slug: t.slug, name: t.name, ...(t.kind ? { kind: t.kind }
 const model = {
   _about: 'NK Coding directory data model, generated from wp-content/plugins/nkcoding-core/data/seed.json by tools/build-data.mjs. Edit seed.json, not this file.',
   job_types: REQ,
-  booking_types: { fixed: 'Fixed price, paid online', deposit: 'Diagnostic / assessment deposit, deducted from the final bill', quote: 'Free compatibility check, then a deposit' },
+  booking_types: { hourly: 'Flat hourly rate (Settings → NK Coding), estimate before work starts', fixed: 'Fixed fee (the product price)' },
   taxonomies: {
     nk_category: { label: 'Category', url: '/services/{slug}/', terms: seed.categories.map(term) },
     nk_symptom: { label: 'Problem / feature', url: '/symptom/{slug}/', terms: seed.symptoms.map(term) },

@@ -1,6 +1,6 @@
 # NK Coding: WordPress + WooCommerce build
 
-A problem-first coding and diagnostics directory with built-in booking for **nkcoding.co.uk**. Niche coding unlocks come first (full-screen CarPlay, factory CarPlay activation, AMG/performance menus, digital service history, air suspension calibration, import conversions). Local distress diagnostics and B2B trade support back them up. It covers North Kent (Gravesend, Dartford, Medway), London, Essex and Sussex, for car owners and independent garages.
+A problem-first coding and diagnostics directory with built-in booking for **nkcoding.co.uk**. Niche coding unlocks come first (full-screen CarPlay, factory CarPlay activation, AMG/performance menus, digital service history, air suspension calibration, import conversions). Local distress diagnostics and B2B trade support back them up. It covers North Kent (Dartford, Gravesend, Medway and surrounding towns) and London, for car owners and independent garages. Pricing is as on the current site: £120 per hour flat with no call-out fee, and digital service history at £75 per entry.
 
 > **Going live now on Fasthosts (FTP, no WordPress):** upload the ready-made plain HTML site in [`static-site/`](static-site/) with FileZilla. See [`STATIC-SITE.md`](STATIC-SITE.md). Bookings arrive by WhatsApp or email. The WordPress + WooCommerce build below is for later, and uses the same content and URLs.
 
@@ -31,13 +31,13 @@ nkcoding/
 
 You need a WordPress host (PHP 7.4+, WordPress 6.4+) with SSL. Any decent UK host works, e.g. SiteGround, Krystal, 20i or Cloudways.
 
-1. **Install WordPress.** In *Settings → General*, set the site title to `NKCoding` (the importer sets this from seed.json) and the tagline to something like *Mobile dealer-level car diagnostics & coding across North Kent, London, Essex & Sussex*. This tagline becomes the homepage meta description.
+1. **Install WordPress.** In *Settings → General*, set the site title to `NKCoding` (the importer sets this from seed.json) and the tagline to something like *Mobile dealer-level car diagnostics & coding across North Kent & London*. This tagline becomes the homepage meta description.
 2. **Install WooCommerce** (*Plugins → Add New*). Skip or close its setup wizard.
 3. **Upload the theme:** *Appearance → Themes → Add New → Upload* → `dist/nkcoding-theme.zip` → **Activate**.
 4. **Upload the plugin:** *Plugins → Add New → Upload* → `dist/nkcoding-core.zip` → **Activate**.
 5. **Business details:** *Settings → NK Coding*. The importer pre-fills these from your current nkcoding.co.uk site: NKCoding — North Kent Coding & Diagnostics, 07722 115258 (call and WhatsApp), shailendavdra@gmail.com, £120 per hour. Add opening hours (your current site doesn't publish any) and make everything match your Google Business Profile exactly. If you're mobile-only, leave **"hide street address"** ticked.
 6. **Import the content:** *Tools → NK Coding setup → Import starter content*. This creates:
-   - 23 problem/service pages, niche unlocks first, each linked to a simple or variable WooCommerce product with prices and trade prices
+   - 23 problem/service pages, niche unlocks first, each linked to a WooCommerce product (a £120 session for hourly jobs; £75 per entry for digital service history)
    - 16 problems & feature unlocks, 3 categories, 12 marque groups (each with its factory software listed) and 22 chassis/platforms, 10 head units and 10 vehicle systems, 10 coverage areas (all with their own copy)
    - Trade, Contact, Equipment & limits, Areas, Marques, Guides and Booking terms pages
    - Main and footer menus, `/%postname%/` permalinks, and WooCommerce set to GBP, UK-only, no shipping, guest checkout
@@ -54,7 +54,7 @@ You need a WordPress host (PHP 7.4+, WordPress 6.4+) with SSL. Any decent UK hos
 
 | What | Where | Why |
 |---|---|---|
-| **Every price & trade price** | *Products* (or edit `seed.json` before importing) | All prices are **placeholders** I set at typical UK mobile rates. |
+| **Hourly rate** | *Settings → NK Coding → Hourly rate* | £120, taken from the current site. Every hourly service, card and the schema read it from here. |
 | **Booking terms** | *Pages → Booking Terms* | It's a template. Check the VAT status, cancellation window and call-out policy. |
 | **Equipment page** | *Pages → Factory Diagnostic Software & Equipment* | Check that the kit list matches your T6 Pro Max software load exactly (see note below). |
 | **Factory software per marque** | *Fixes & Services → Marques → edit a marque → Factory software* | Taken from the brands page on nkcoding.co.uk (software names only, no hardware interfaces). It feeds the marque pages, the `[nk_software]` table on the Equipment and Trade pages, the homepage tooling list and the schema `knowsAbout`, so garages searching for "ODIS", "Xentry" or "PIWIS" find you. Remove anything that isn't on your SSD. |
@@ -94,19 +94,18 @@ All content is written so you only promise what that setup can deliver:
 | `/services/{category}/` | Coding unlocks & retrofits · Distress diagnostics · Resets, adaptations & service history |
 | `/marque/{marque}/{chassis}/` | e.g. `/marque/mercedes-benz/mercedes-w205/`, with platform notes and online-access caveats |
 | `/areas/{area}/{town}/` | e.g. `/areas/north-kent/gravesend/`, each with unique local copy |
-| `/trade/` | B2B page with a trade account application form and trade jobs |
+| `/trade/` | B2B page with the factory software table, a trade enquiry form and trade jobs |
 | `/contact/` | "Describe your fault" form, plus phone/WhatsApp and hours |
 
 ### Booking flow (WooCommerce)
 
 - Each service page embeds its product's **Book** button. The service page is the single canonical URL, and product URLs 301-redirect to it, so you never get duplicate thin product pages.
-- **Three booking types**, set per service:
-  - **Fixed price:** pay online. Simple products (e.g. EPB £45) or **variable** ones: full-screen CarPlay and CarPlay activation by head unit, performance menus and DSH by marque, comfort coding by package, diagnostic slots by mobile area or workshop, and trade support by job, half day or full day.
-  - **Diagnostic deposit:** for variable jobs (AdBlue, DPF, SOS, air suspension). It's deducted from the final invoice, so you never lock in a price before reading fault data.
-  - **Assessment deposit:** compatibility first (module adaptation, import conversions).
+- **Two booking types**, set per service:
+  - **Hourly** (most jobs): £120 per hour, estimate before work starts, no call-out fee. The product is a £120 session.
+  - **Fixed fee:** digital service history, £75 per entry, variable by manufacturer record.
 - **Booking form:** registration (styled as a number plate), postcode with a live "in our coverage area" hint, symptom or fault codes, mobile / bring-in / trade-at-garage, preferred date and VIN (optional). All of it shows in the basket, at checkout, on the order and in your order emails.
 - After "Book", customers go **straight to checkout** (can be switched off in *Settings → NK Coding*). Shipping is disabled.
-- **Trade pricing:** approve a garage by setting their user role to **Trade garage**. From then on they see trade prices automatically, on simple and variable products. Trade applications from `/trade/` arrive by email and in *Fixes & Services → Enquiries*.
+- **Trade:** garages pay the same rate and are invoiced. The plugin still supports separate trade prices (the **Trade garage** user role and a trade price field on products) if you introduce them later. Trade enquiries from `/trade/` arrive by email and in *Fixes & Services → Enquiries*.
 
 ### Editing content
 
@@ -142,7 +141,6 @@ I tested this locally on WordPress 6.5 + WooCommerce 8.9 (PHP 8.3). The code avo
 - All template types return 200, and product URLs 301 to their service pages.
 - Directory search and filters work, including chassis → marque and head unit → group matching, whole-word synonyms and URL sync.
 - The booking intake is validated, carried through the cart and checkout, and saved on the order. A full order was placed.
-- Trade prices apply to the trade role only.
 - Enquiry and trade forms send and are stored in wp-admin.
 - No PHP notices, no browser console errors, and no horizontal overflow on mobile.
 

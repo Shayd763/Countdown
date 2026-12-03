@@ -40,7 +40,7 @@ while ( have_posts() ) :
 					<p><?php echo esc_html( implode( ', ', array_filter( array( nkc_setting( 'street' ), nkc_setting( 'locality' ), nkc_setting( 'postcode' ) ) ) ) ); ?></p>
 				<?php else : ?>
 					<h3><?php esc_html_e( 'Mobile service', 'nkcoding' ); ?></h3>
-					<p><?php esc_html_e( 'We come to you across North Kent, London, Essex and Sussex.', 'nkcoding' ); ?></p>
+					<p><?php esc_html_e( 'We come to you across North Kent and south and south-east London, with central and north London by arrangement.', 'nkcoding' ); ?></p>
 				<?php endif; ?>
 			</div>
 		</aside>

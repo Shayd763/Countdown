@@ -199,9 +199,7 @@ class NKC_Directory {
 		}
 		$keywords = strtolower( wp_strip_all_tags( implode( ' ', array_unique( $software ) ) . ' ' . $s['title'] . ' ' . $s['summary'] . ' ' . get_post_meta( $post->ID, '_nk_short', true ) . ' ' . str_replace( '-', ' ', implode( ' ', $data ) ) . ' ' . implode( ' ', wp_list_pluck( array_intersect_key( $types, array_flip( $req ) ), 'label' ) ) ) );
 		$badge    = array(
-			'fixed'   => __( 'Fixed price', 'nkcoding' ),
-			'deposit' => __( 'Diagnostic deposit', 'nkcoding' ),
-			'quote'   => __( 'Free compatibility check', 'nkcoding' ),
+			'fixed' => __( 'Fixed fee', 'nkcoding' ),
 		);
 
 		$html  = '<li class="nk-card" data-category="' . esc_attr( $data['category'] ) . '" data-symptom="' . esc_attr( $data['symptom'] ) . '" data-marque="' . esc_attr( $data['marque'] ) . '" data-system="' . esc_attr( $data['system'] ) . '" data-requires="' . esc_attr( implode( ' ', $req ) ) . '" data-audience="' . esc_attr( $data['audience'] ) . '" data-search="' . esc_attr( $keywords ) . '">';
@@ -213,10 +211,13 @@ class NKC_Directory {
 		$html .= '<span class="nk-card__title">' . esc_html( get_post_meta( $post->ID, '_nk_short', true ) ?: $s['title'] ) . '</span>';
 		$html .= '<span class="nk-card__summary">' . esc_html( wp_trim_words( $s['summary'], 22 ) ) . '</span>';
 		$html .= '<span class="nk-card__meta">';
-		if ( null !== $s['price_from'] ) {
-			$html .= '<span class="nk-card__price">' . esc_html( sprintf( /* translators: %s price */ __( 'From %s', 'nkcoding' ), nkc_money( $s['price_from'] ) ) ) . '</span>';
+		$price = nkc_price_label( $s, true );
+		if ( $price ) {
+			$html .= '<span class="nk-card__price">' . esc_html( $price ) . '</span>';
 		}
-		$html .= '<span class="nk-tag nk-tag--' . esc_attr( $s['booking'] ) . '">' . esc_html( $badge[ $s['booking'] ] ?? '' ) . '</span>';
+		if ( isset( $badge[ $s['booking'] ] ) ) {
+			$html .= '<span class="nk-tag nk-tag--' . esc_attr( $s['booking'] ) . '">' . esc_html( $badge[ $s['booking'] ] ) . '</span>';
+		}
 		// Lead with the most important dependency, so "coding only" and "needs hardware" read differently at a glance.
 		$lead = array_values( array_diff( $req, array( 'coding' ) ) )[0] ?? ( $req ? 'coding' : '' );
 		if ( $lead ) {
