@@ -1,0 +1,52 @@
+<?php
+/**
+ * Marques hub: each manufacturer, its software and platforms.
+ */
+
+defined( 'ABSPATH' ) || exit;
+get_header();
+$software = array(
+	'mercedes-benz'     => 'Xentry · DTS Monaco',
+	'vw-group'          => 'ODIS',
+	'bmw-mini'          => 'ENET · DoIP',
+	'land-rover-jaguar' => 'SDD · Pathfinder',
+	'ford'              => __( 'Manufacturer software', 'nkcoding' ),
+	'volvo'             => __( 'Manufacturer software', 'nkcoding' ),
+);
+while ( have_posts() ) :
+	the_post();
+	?>
+<main id="main" class="nk-main">
+	<header class="nk-page-head nk-page-head--dark">
+		<div class="nk-wrap">
+			<?php nkt_breadcrumbs(); ?>
+			<h1><?php the_title(); ?></h1>
+			<div class="nk-page-head__lede"><?php the_content(); ?></div>
+		</div>
+	</header>
+	<div class="nk-wrap nk-section nk-section--tight">
+		<ul class="nk-area-cards" role="list">
+			<?php foreach ( nkt_terms( 'nk_marque' ) as $m ) : ?>
+				<li class="nk-area-card">
+					<h2><a href="<?php echo esc_url( get_term_link( $m ) ); ?>"><?php echo esc_html( $m->name ); ?></a></h2>
+					<?php if ( isset( $software[ $m->slug ] ) ) : ?>
+						<p class="nk-area-card__note"><?php echo nkc_icon( 'code' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php echo esc_html( $software[ $m->slug ] ); ?></p>
+					<?php endif; ?>
+					<p><?php echo esc_html( wp_strip_all_tags( $m->description ) ); ?></p>
+					<?php $kids = nkt_terms( 'nk_marque', array( 'parent' => $m->term_id ) ); ?>
+					<?php if ( $kids ) : ?>
+						<p class="nk-chiplinks">
+							<?php foreach ( $kids as $k ) : ?>
+								<a href="<?php echo esc_url( get_term_link( $k ) ); ?>"><?php echo esc_html( $k->name ); ?></a>
+							<?php endforeach; ?>
+						</p>
+					<?php endif; ?>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+	<?php get_template_part( 'template-parts/cta-band', null, array( 'heading' => __( 'Different make or model?', 'nkcoding' ), 'text' => __( 'Send the registration and we\'ll tell you honestly what we can do for it.', 'nkcoding' ) ) ); ?>
+</main>
+	<?php
+endwhile;
+get_footer();
