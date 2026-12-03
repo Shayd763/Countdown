@@ -18,17 +18,18 @@ while ( have_posts() ) :
 	<header class="nk-page-head nk-page-head--dark">
 		<div class="nk-wrap">
 			<?php nkt_breadcrumbs(); ?>
-			<h1><?php the_title(); ?></h1>
+			<p class="nk-label nk-load" style="--d:0"><?php esc_html_e( 'Coverage', 'nkcoding' ); ?></p>
+			<h1 class="nk-load" style="--d:1"><?php the_title(); ?></h1>
 			<div class="nk-page-head__lede"><?php the_content(); ?></div>
 		</div>
 	</header>
 	<div class="nk-wrap nk-section nk-section--tight">
-		<ul class="nk-area-cards" role="list">
+		<ul class="nk-area-cards" role="list" data-reveal>
 			<?php foreach ( nkt_terms( 'nk_area' ) as $a ) : ?>
 				<li class="nk-area-card">
-					<h2><a href="<?php echo esc_url( get_term_link( $a ) ); ?>"><?php echo nkc_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( $a->name ); ?></a></h2>
+					<h2><a href="<?php echo esc_url( get_term_link( $a ) ); ?>"><?php echo esc_html( $a->name ); ?></a></h2>
 					<?php if ( isset( $notes[ $a->slug ] ) ) : ?>
-						<p class="nk-area-card__note"><?php echo nkc_icon( 'clock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php echo esc_html( $notes[ $a->slug ] ); ?></p>
+						<p class="nk-area-card__note"><?php echo esc_html( $notes[ $a->slug ] ); ?></p>
 					<?php endif; ?>
 					<p><?php echo esc_html( wp_strip_all_tags( $a->description ) ); ?></p>
 					<?php $kids = nkt_terms( 'nk_area', array( 'parent' => $a->term_id ) ); ?>

@@ -109,7 +109,6 @@ class NKC_Directory {
 		$uid = wp_unique_id( 'nkd' );
 		echo '<form class="nk-filters" role="search" data-nk-filters action="' . esc_url( get_post_type_archive_link( 'nk_service' ) ) . '" method="get">';
 		echo '<div class="nk-filters__search"><label class="screen-reader-text" for="' . esc_attr( $uid ) . '-q">' . esc_html__( 'Search faults, warning lights or features', 'nkcoding' ) . '</label>';
-		echo nkc_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '<input id="' . esc_attr( $uid ) . '-q" type="search" name="q" value="' . esc_attr( $q ) . '" placeholder="' . esc_attr__( 'Try "AdBlue", "DPF", "CarPlay", "W205"…', 'nkcoding' ) . '" autocomplete="off" data-nk-q></div>';
 
 		$cats = self::terms_used( $posts, 'nk_category' );
@@ -192,7 +191,6 @@ class NKC_Directory {
 
 		$html  = '<li class="nk-card" data-category="' . esc_attr( $data['category'] ) . '" data-symptom="' . esc_attr( $data['symptom'] ) . '" data-marque="' . esc_attr( $data['marque'] ) . '" data-audience="' . esc_attr( $data['audience'] ) . '" data-search="' . esc_attr( $keywords ) . '">';
 		$html .= '<a class="nk-card__link" href="' . esc_url( $s['url'] ) . '">';
-		$html .= '<span class="nk-card__icon">' . nkc_icon( $s['icon'] ) . '</span>';
 		$html .= '<span class="nk-card__body">';
 		if ( $cat ) {
 			$html .= '<span class="nk-card__eyebrow">' . esc_html( $cat->name ) . '</span>';
@@ -210,7 +208,7 @@ class NKC_Directory {
 			$html .= '<span class="nk-card__marques">' . esc_html( implode( ' · ', array_slice( $names, 0, 4 ) ) . ( count( $names ) > 4 ? ' +' . ( count( $names ) - 4 ) : '' ) ) . '</span>';
 		}
 		$html .= '</span></span>';
-		$html .= '<span class="nk-card__go">' . nkc_icon( 'arrow' ) . '</span>';
+		$html .= '<span class="nk-card__go" aria-hidden="true">→</span>';
 		$html .= '</a></li>';
 		return $html;
 	}

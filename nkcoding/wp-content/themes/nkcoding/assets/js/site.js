@@ -20,15 +20,49 @@
 		nav.addEventListener('click', function (e) {
 			if (e.target.closest('a')) { setOpen(false); }
 		});
-		window.matchMedia('(min-width: 1080px)').addEventListener('change', function () { setOpen(false); });
+		window.matchMedia('(min-width: 1100px)').addEventListener('change', function () { setOpen(false); });
 	}
 
-	// Header shadow once scrolled.
+	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	// Header state, scroll progress bar and sticky mobile action bar.
 	var header = document.querySelector('[data-nk-header]');
-	if (header) {
-		var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
-		window.addEventListener('scroll', onScroll, { passive: true });
-		onScroll();
+	var progress = document.querySelector('[data-nk-progress]');
+	var bar = document.querySelector('.nk-bar');
+	var ticking = false;
+	var update = function () {
+		ticking = false;
+		var y = window.scrollY || 0;
+		if (header) {
+			header.classList.toggle('is-scrolled', y > 8);
+			document.documentElement.style.setProperty('--nav-top', Math.max(0, header.getBoundingClientRect().bottom) + 'px');
+		}
+		if (progress) {
+			var max = document.documentElement.scrollHeight - window.innerHeight;
+			progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+		}
+		if (bar) { bar.classList.toggle('is-visible', y > 320); }
+	};
+	var onScroll = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } };
+	window.addEventListener('scroll', onScroll, { passive: true });
+	window.addEventListener('resize', onScroll);
+	update();
+
+	// Reveal sections as they enter the viewport, staggering their list items.
+	var reveals = document.querySelectorAll('[data-reveal]');
+	Array.prototype.forEach.call(reveals, function (sec) {
+		var items = sec.querySelectorAll('.nk-index li, .nk-steps li, .nk-marques li, .nk-cat, .nk-area-card, .nk-card');
+		Array.prototype.forEach.call(items, function (el, i) { el.style.setProperty('--i', Math.min(i, 12)); });
+	});
+	if (reduce || !('IntersectionObserver' in window)) {
+		Array.prototype.forEach.call(reveals, function (el) { el.classList.add('is-in'); });
+	} else {
+		var io = new IntersectionObserver(function (entries) {
+			entries.forEach(function (en) {
+				if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+			});
+		}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+		Array.prototype.forEach.call(reveals, function (el) { io.observe(el); });
 	}
 
 	// Focus the booking card when jumping to #book (screen readers & keyboard users land in the form).
@@ -65,18 +99,5 @@
 		};
 		pc.addEventListener('input', check);
 		check();
-	}
-
-	// Hero countdown: ticks down slowly while the hero is visible (respects reduced motion).
-	var cd = document.querySelector('[data-nk-countdown]');
-	if (cd && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		var n = 500;
-		var timer = setInterval(function () {
-			n = n <= 50 ? 500 : n - 10;
-			cd.textContent = n;
-		}, 900);
-		document.addEventListener('visibilitychange', function () {
-			if (document.hidden) { clearInterval(timer); }
-		});
 	}
 })();

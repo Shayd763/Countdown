@@ -102,7 +102,7 @@ All content is written so you only promise what that setup can deliver:
 - **Structured data (JSON-LD):** `AutoRepair` (LocalBusiness, with areaServed and hours) on every page; `Service` + `Offer`/`AggregateOffer` + `FAQPage` on problem pages; `ItemList` on directory, area and marque pages; `BreadcrumbList` that matches the visible breadcrumb. *(Since 2023 Google rarely shows FAQ rich results, but the markup is still valid and other engines and AI answers use it.)*
 - **Rank Math / Yoast friendly:** when either is active, the theme's own titles, meta descriptions and OG tags step aside automatically. The schema stays and uses `@id` references, so it doesn't conflict. Without an SEO plugin, every page still gets a title, meta description (each under 155 characters), canonical and Open Graph tags.
 - **Crawl hygiene:** WooCommerce products, audience filters, cart, checkout and search are kept out of the index and the sitemap. Core `wp-sitemap.xml` includes services, symptoms, categories, marques and areas.
-- **Performance:** no page builder, no jQuery on content pages, system fonts (zero font downloads), one CSS file (~42 KB, ~8 KB gzipped), about 7 KB of deferred JS in total. WooCommerce assets load only on booking, cart and checkout screens. Add a caching plugin (e.g. your host's, or LiteSpeed Cache) at launch.
+- **Performance:** no page builder, no jQuery on content pages, self-hosted fonts (Fraunces, Inter, IBM Plex Mono: about 230 KB of WOFF2, the two main faces preloaded, `font-display: swap`, no Google Fonts calls), one CSS file (~45 KB, ~9 KB gzipped), about 7 KB of deferred JS in total. WooCommerce assets load only on booking, cart and checkout screens. Add a caching plugin (e.g. your host's, or LiteSpeed Cache) at launch.
 - **Accessibility:** skip link, labelled forms, keyboard menu (Esc closes it), native `<details>` FAQs, visible focus, `aria-live` result counts, and reduced-motion support.
 
 ### Launch checklist
@@ -126,3 +126,18 @@ I tested this locally on WordPress 6.5 + WooCommerce 8.9 (PHP 8.3). The code avo
 - Trade prices apply to the trade role only.
 - Enquiry and trade forms send and are stored in wp-admin.
 - No PHP notices, no browser console errors, and no horizontal overflow on mobile.
+
+## Design & motion
+
+The theme follows the existing nkcoding.co.uk editorial look rather than a generic template:
+
+- **Palette:** cream paper `#f4f0e8`, ink `#171412`, oxblood `#8f2a22`, with hairline rules instead of shadows and rounded cards.
+- **Type:** Fraunces for headings, with the red italic `<em>` accent ("at your door."). Inter for body text. IBM Plex Mono for small uppercase labels, buttons and numbered section eyebrows ("01 — Symptoms"). All fonts are under the SIL Open Font License; the licences are in `assets/fonts/`.
+- **Motion:**
+  - Thin red scroll-progress bar.
+  - Staggered fade-up on hero text when a page loads.
+  - Sections reveal as they scroll into view, with list items cascading in.
+  - Underline sweeps on nav links and arrow nudges on hover.
+  - The mobile Call / WhatsApp / Book bar slides up after the first scroll.
+  - All motion is turned off for visitors with "reduce motion" set. Without JavaScript, all content is shown immediately.
+- To change colours, edit the custom properties at the top of `assets/css/main.css`.

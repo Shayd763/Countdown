@@ -3,7 +3,7 @@
 <footer class="nk-footer">
 	<div class="nk-wrap nk-footer__grid">
 		<section class="nk-footer__about">
-			<p class="nk-footer__brand"><strong>NK</strong> Coding</p>
+			<p class="nk-footer__brand"><span class="nk-brand__nk">NK</span><span class="nk-brand__coding">Coding</span></p>
 			<p><?php esc_html_e( 'Mobile dealer-level diagnostics and coding for car owners and independent garages. Honest about what\'s possible before you book.', 'nkcoding' ); ?></p>
 			<?php nkt_contact_actions( 'footer' ); ?>
 			<?php if ( nkc_setting( 'email' ) ) : ?>

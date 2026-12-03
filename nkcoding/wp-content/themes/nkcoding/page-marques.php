@@ -20,17 +20,18 @@ while ( have_posts() ) :
 	<header class="nk-page-head nk-page-head--dark">
 		<div class="nk-wrap">
 			<?php nkt_breadcrumbs(); ?>
-			<h1><?php the_title(); ?></h1>
+			<p class="nk-label nk-load" style="--d:0"><?php esc_html_e( 'Marques', 'nkcoding' ); ?></p>
+			<h1 class="nk-load" style="--d:1"><?php the_title(); ?></h1>
 			<div class="nk-page-head__lede"><?php the_content(); ?></div>
 		</div>
 	</header>
 	<div class="nk-wrap nk-section nk-section--tight">
-		<ul class="nk-area-cards" role="list">
+		<ul class="nk-area-cards" role="list" data-reveal>
 			<?php foreach ( nkt_terms( 'nk_marque' ) as $m ) : ?>
 				<li class="nk-area-card">
 					<h2><a href="<?php echo esc_url( get_term_link( $m ) ); ?>"><?php echo esc_html( $m->name ); ?></a></h2>
 					<?php if ( isset( $software[ $m->slug ] ) ) : ?>
-						<p class="nk-area-card__note"><?php echo nkc_icon( 'code' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php echo esc_html( $software[ $m->slug ] ); ?></p>
+						<p class="nk-area-card__note"><?php echo esc_html( $software[ $m->slug ] ); ?></p>
 					<?php endif; ?>
 					<p><?php echo esc_html( wp_strip_all_tags( $m->description ) ); ?></p>
 					<?php $kids = nkt_terms( 'nk_marque', array( 'parent' => $m->term_id ) ); ?>

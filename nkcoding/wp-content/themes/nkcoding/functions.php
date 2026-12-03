@@ -104,7 +104,11 @@ add_filter( 'emoji_svg_url', '__return_false' );
 add_action(
 	'wp_head',
 	static function () {
-		echo '<meta name="theme-color" content="#0b1220">' . "\n";
+		echo '<meta name="theme-color" content="#f4f0e8">' . "\n";
+		$base = get_template_directory_uri() . '/assets/fonts/';
+		foreach ( array( 'fraunces.woff2', 'inter.woff2' ) as $f ) {
+			echo '<link rel="preload" href="' . esc_url( $base . $f ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+		}
 	},
 	1
 );
@@ -151,11 +155,11 @@ function nkt_cart_link() {
 		return;
 	}
 	printf(
-		'<a class="nk-cart" href="%1$s" aria-label="%2$s">%3$s<span class="nk-cart__count">%4$d</span></a>',
+		'<a class="nk-cart" href="%1$s" aria-label="%2$s">%3$s <span class="nk-cart__count">%4$d</span></a>',
 		esc_url( wc_get_cart_url() ),
 		/* translators: %d: items in basket */
 		esc_attr( sprintf( _n( 'Basket: %d booking', 'Basket: %d bookings', $count, 'nkcoding' ), $count ) ),
-		nkc_icon( 'cart' ), // phpcs:ignore WordPress.Security.EscapeOutput
+		esc_html__( 'Basket', 'nkcoding' ),
 		(int) $count
 	);
 }
@@ -182,20 +186,20 @@ function nkt_breadcrumbs() {
 	echo '</ol></nav>';
 }
 
-/** Primary contact actions (used in header, sticky bar and CTA bands). */
+/** Primary contact actions (used in the sticky bar, CTA bands and footer). */
 function nkt_contact_actions( $context = 'band', $wa_message = '' ) {
 	$tel     = nkc_tel();
 	$wa      = nkc_whatsapp_url( $wa_message ?: __( 'Hi NK Coding, I have a question about my car: ', 'nkcoding' ) );
 	$contact = get_page_by_path( 'contact' );
 	echo '<div class="nk-actions nk-actions--' . esc_attr( $context ) . '">';
+	if ( $contact && 'bar' !== $context ) {
+		echo '<a class="nk-btn nk-btn--primary" href="' . esc_url( get_permalink( $contact ) ) . '">' . esc_html__( 'Request a booking', 'nkcoding' ) . ' <span class="nk-arrow" aria-hidden="true">→</span></a>';
+	}
 	if ( $tel ) {
-		echo '<a class="nk-btn nk-btn--call" href="tel:' . esc_attr( $tel ) . '">' . nkc_icon( 'phone' ) . '<span>' . esc_html( 'bar' === $context ? __( 'Call', 'nkcoding' ) : nkc_setting( 'phone' ) ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<a class="nk-btn nk-btn--outline nk-btn--call" href="tel:' . esc_attr( $tel ) . '">' . esc_html( 'bar' === $context ? __( 'Call', 'nkcoding' ) : sprintf( /* translators: %s phone */ __( 'Call %s', 'nkcoding' ), nkc_setting( 'phone' ) ) ) . '</a>';
 	}
 	if ( $wa ) {
-		echo '<a class="nk-btn nk-btn--wa" href="' . esc_url( $wa ) . '" rel="noopener" target="_blank">' . nkc_icon( 'chat' ) . '<span>WhatsApp</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput
-	}
-	if ( $contact && 'header' !== $context ) {
-		echo '<a class="nk-btn nk-btn--ghost" href="' . esc_url( get_permalink( $contact ) ) . '">' . nkc_icon( 'search' ) . '<span>' . esc_html__( 'Free check', 'nkcoding' ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<a class="nk-btn nk-btn--outline nk-btn--wa" href="' . esc_url( $wa ) . '" rel="noopener" target="_blank">WhatsApp</a>';
 	}
 	echo '</div>';
 }
@@ -252,7 +256,7 @@ add_action(
 		echo '<div class="nk-bar" role="region" aria-label="' . esc_attr__( 'Quick contact', 'nkcoding' ) . '">';
 		nkt_contact_actions( 'bar' );
 		if ( is_singular( 'nk_service' ) ) {
-			echo '<a class="nk-btn nk-btn--primary" href="#book">' . nkc_icon( 'calendar' ) . '<span>' . esc_html__( 'Book', 'nkcoding' ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<a class="nk-btn nk-btn--primary" href="#book">' . esc_html__( 'Book', 'nkcoding' ) . '</a>';
 		}
 		echo '</div>';
 	},

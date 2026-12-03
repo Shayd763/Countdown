@@ -14,7 +14,7 @@ while ( have_posts() ) :
 	<header class="nk-page-head">
 		<div class="nk-wrap<?php echo esc_attr( $cls ); ?>">
 			<?php nkt_breadcrumbs(); ?>
-			<h1><?php the_title(); ?></h1>
+			<h1 class="nk-load" style="--d:1"><?php the_title(); ?></h1>
 			<?php if ( has_excerpt() ) : ?>
 				<p class="nk-page-head__lede"><?php echo esc_html( get_the_excerpt() ); ?></p>
 			<?php endif; ?>

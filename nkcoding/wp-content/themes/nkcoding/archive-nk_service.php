@@ -11,7 +11,8 @@ global $wp_query;
 	<header class="nk-page-head nk-page-head--dark">
 		<div class="nk-wrap">
 			<?php nkt_breadcrumbs(); ?>
-			<h1><?php esc_html_e( 'Find the fix', 'nkcoding' ); ?></h1>
+			<p class="nk-label nk-load" style="--d:0"><?php esc_html_e( 'Directory', 'nkcoding' ); ?></p>
+			<h1 class="nk-load" style="--d:1"><?php esc_html_e( 'Find the', 'nkcoding' ); ?> <em><?php esc_html_e( 'fix.', 'nkcoding' ); ?></em></h1>
 			<p class="nk-page-head__lede"><?php esc_html_e( 'Search by warning light, fault or feature, or filter by your car. Every page explains the causes, how we fix it, what it costs and any compatibility catches.', 'nkcoding' ); ?></p>
 		</div>
 	</header>

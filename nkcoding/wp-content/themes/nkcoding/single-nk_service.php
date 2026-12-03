@@ -18,54 +18,53 @@ while ( have_posts() ) :
 	$short    = get_post_meta( get_the_ID(), '_nk_short', true ) ?: get_the_title();
 	$booking  = array(
 		'fixed'   => array( __( 'Fixed price', 'nkcoding' ), __( 'Pay online when you book. Full refund if a compatibility issue we couldn\'t see in advance stops the job.', 'nkcoding' ) ),
-		'deposit' => array( __( 'Diagnostic deposit', 'nkcoding' ), __( 'Covers diagnosis and is deducted from your repair. You get a firm price before any parts or extra work.', 'nkcoding' ) ),
-		'quote'   => array( __( 'Assessment deposit', 'nkcoding' ), __( 'We confirm what\'s possible for your exact car first. The deposit is deducted from the final price.', 'nkcoding' ) ),
+		'deposit' => array( __( 'Diagnostic deposit', 'nkcoding' ), __( 'Covers diagnosis and comes off your repair. You get a firm price before any parts or extra work.', 'nkcoding' ) ),
+		'quote'   => array( __( 'Assessment deposit', 'nkcoding' ), __( 'We confirm what\'s possible for your exact car first. The deposit comes off the final price.', 'nkcoding' ) ),
 	);
-	$b        = $booking[ $s['booking'] ] ?? $booking['fixed'];
+	$b   = $booking[ $s['booking'] ] ?? $booking['fixed'];
+	$n   = 0;
+	$num = static function () use ( &$n ) {
+		return str_pad( (string) ++$n, 2, '0', STR_PAD_LEFT );
+	};
 	?>
 <main id="main" class="nk-main">
-	<div class="nk-service-hero">
+	<header class="nk-service-hero">
 		<div class="nk-wrap">
 			<?php nkt_breadcrumbs(); ?>
-			<div class="nk-service-hero__grid">
-				<div>
-					<?php if ( $cat ) : ?>
-						<a class="nk-eyebrow nk-eyebrow--link" href="<?php echo esc_url( get_term_link( $cat ) ); ?>"><?php echo esc_html( $cat->name ); ?></a>
-					<?php endif; ?>
-					<h1 class="nk-service-hero__title"><?php echo esc_html( $s['headline'] ); ?></h1>
-					<p class="nk-service-hero__lede"><?php echo esc_html( $s['summary'] ); ?></p>
-					<ul class="nk-facts">
-						<?php if ( null !== $s['price_from'] ) : ?>
-							<li><span><?php echo 'deposit' === $s['booking'] || 'quote' === $s['booking'] ? esc_html__( 'Deposit', 'nkcoding' ) : esc_html__( 'From', 'nkcoding' ); ?></span><strong><?php echo esc_html( nkc_money( $s['price_from'] ) ); ?></strong></li>
-						<?php endif; ?>
-						<?php if ( $s['turnaround'] ) : ?>
-							<li><span><?php esc_html_e( 'Typical time', 'nkcoding' ); ?></span><strong><?php echo esc_html( $s['turnaround'] ); ?></strong></li>
-						<?php endif; ?>
-						<?php if ( $s['mode'] ) : ?>
-							<li><span><?php esc_html_e( 'Where', 'nkcoding' ); ?></span><strong><?php echo esc_html( $s['mode'] ); ?></strong></li>
-						<?php endif; ?>
-					</ul>
-					<div class="nk-service-hero__cta">
-						<a class="nk-btn nk-btn--primary nk-btn--lg" href="#book"><?php echo nkc_icon( 'calendar' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Book now', 'nkcoding' ); ?></a>
-						<?php if ( nkc_whatsapp_url() ) : ?>
-							<a class="nk-btn nk-btn--ghost-light nk-btn--lg" href="<?php echo esc_url( nkc_whatsapp_url( sprintf( /* translators: %s service */ __( 'Hi, I\'d like to check if you can help with: %s. My reg is ', 'nkcoding' ), $short ) ) ); ?>" target="_blank" rel="noopener"><?php echo nkc_icon( 'chat' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Ask first on WhatsApp', 'nkcoding' ); ?></a>
-						<?php endif; ?>
-					</div>
-				</div>
-				<div class="nk-service-hero__art" aria-hidden="true">
-					<span><?php echo nkc_icon( $s['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-				</div>
+			<?php if ( $cat ) : ?>
+				<a class="nk-label nk-load" style="--d:0" href="<?php echo esc_url( get_term_link( $cat ) ); ?>"><?php echo esc_html( $cat->name ); ?></a>
+			<?php endif; ?>
+			<h1 class="nk-service-hero__title nk-load" style="--d:1"><?php echo esc_html( $s['headline'] ); ?></h1>
+			<p class="nk-service-hero__lede nk-load" style="--d:2"><?php echo esc_html( $s['summary'] ); ?></p>
+			<div class="nk-service-hero__cta nk-load" style="--d:3">
+				<a class="nk-btn nk-btn--primary" href="#book"><?php esc_html_e( 'Book this job', 'nkcoding' ); ?> <span class="nk-arrow" aria-hidden="true">→</span></a>
+				<?php if ( nkc_whatsapp_url() ) : ?>
+					<a class="nk-btn nk-btn--outline" href="<?php echo esc_url( nkc_whatsapp_url( sprintf( /* translators: %s service */ __( 'Hi, I\'d like to check if you can help with: %s. My reg is ', 'nkcoding' ), $short ) ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Ask first on WhatsApp', 'nkcoding' ); ?></a>
+				<?php endif; ?>
 			</div>
+			<dl class="nk-ledger nk-load" style="--d:4">
+				<?php if ( null !== $s['price_from'] ) : ?>
+					<div><dt><?php echo in_array( $s['booking'], array( 'deposit', 'quote' ), true ) ? esc_html__( 'Deposit', 'nkcoding' ) : esc_html__( 'From', 'nkcoding' ); ?></dt><dd><?php echo esc_html( nkc_money( $s['price_from'] ) ); ?></dd></div>
+				<?php endif; ?>
+				<?php if ( $s['turnaround'] ) : ?>
+					<div><dt><?php esc_html_e( 'Typical time', 'nkcoding' ); ?></dt><dd><?php echo esc_html( $s['turnaround'] ); ?></dd></div>
+				<?php endif; ?>
+				<?php if ( $s['mode'] ) : ?>
+					<div><dt><?php esc_html_e( 'Where', 'nkcoding' ); ?></dt><dd><?php echo esc_html( $s['mode'] ); ?></dd></div>
+				<?php endif; ?>
+				<div><dt><?php esc_html_e( 'Booking', 'nkcoding' ); ?></dt><dd><?php echo esc_html( $b[0] ); ?></dd></div>
+			</dl>
 		</div>
-	</div>
+	</header>
 
 	<div class="nk-wrap nk-service">
 		<div class="nk-service__main">
 
 			<?php if ( $s['triggers'] ) : ?>
-				<section class="nk-block" aria-labelledby="nk-why">
-					<h2 id="nk-why"><?php esc_html_e( 'What causes it', 'nkcoding' ); ?></h2>
-					<ul class="nk-ticks nk-ticks--cause">
+				<section class="nk-block" aria-labelledby="nk-why" data-reveal>
+					<p class="nk-label"><?php echo esc_html( $num() ); ?> — <?php esc_html_e( 'Causes', 'nkcoding' ); ?></p>
+					<h2 id="nk-why"><?php esc_html_e( 'What usually causes it', 'nkcoding' ); ?></h2>
+					<ul class="nk-list">
 						<?php foreach ( $s['triggers'] as $t ) : ?>
 							<li><?php echo esc_html( $t ); ?></li>
 						<?php endforeach; ?>
@@ -74,8 +73,9 @@ while ( have_posts() ) :
 			<?php endif; ?>
 
 			<?php if ( $s['resolution'] ) : ?>
-				<section class="nk-block" aria-labelledby="nk-how">
-					<h2 id="nk-how"><?php esc_html_e( 'How we fix it', 'nkcoding' ); ?></h2>
+				<section class="nk-block" aria-labelledby="nk-how" data-reveal>
+					<p class="nk-label"><?php echo esc_html( $num() ); ?> — <?php esc_html_e( 'Method', 'nkcoding' ); ?></p>
+					<h2 id="nk-how"><?php esc_html_e( 'How we put it right', 'nkcoding' ); ?></h2>
 					<ol class="nk-process">
 						<?php foreach ( $s['resolution'] as $r ) : ?>
 							<li><?php echo esc_html( $r ); ?></li>
@@ -85,40 +85,46 @@ while ( have_posts() ) :
 			<?php endif; ?>
 
 			<?php if ( $s['caveats'] || ( $marques && ! is_wp_error( $marques ) ) ) : ?>
-				<section class="nk-block nk-caveats" aria-labelledby="nk-compat">
-					<h2 id="nk-compat"><?php echo nkc_icon( 'shield' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Compatibility & honest caveats', 'nkcoding' ); ?></h2>
-					<?php if ( $marques && ! is_wp_error( $marques ) ) : ?>
-						<?php
+				<section class="nk-block nk-caveats" aria-labelledby="nk-compat" data-reveal>
+					<p class="nk-label"><?php echo esc_html( $num() ); ?> — <?php esc_html_e( 'Compatibility', 'nkcoding' ); ?></p>
+					<h2 id="nk-compat"><?php esc_html_e( 'Will it work on your car?', 'nkcoding' ); ?></h2>
+					<?php
+					if ( $marques && ! is_wp_error( $marques ) ) :
 						$top = array_filter( $marques, static fn( $m ) => 0 === $m->parent );
 						$sub = array_filter( $marques, static fn( $m ) => 0 !== $m->parent );
 						$fmt = static function ( $terms ) {
 							return implode( ', ', array_map( static fn( $m ) => '<a href="' . esc_url( get_term_link( $m ) ) . '">' . esc_html( $m->name ) . '</a>', $terms ) );
 						};
 						?>
-						<p class="nk-caveats__marques"><strong><?php esc_html_e( 'Marques:', 'nkcoding' ); ?></strong> <?php echo wp_kses_post( $fmt( $top ) ); ?>
-						<?php if ( $sub ) : ?>
-							<br><strong><?php esc_html_e( 'Common platforms:', 'nkcoding' ); ?></strong> <?php echo wp_kses_post( $fmt( $sub ) ); ?>
-						<?php endif; ?>
-						</p>
+						<dl class="nk-caveats__marques">
+							<div><dt><?php esc_html_e( 'Marques', 'nkcoding' ); ?></dt><dd><?php echo wp_kses_post( $fmt( $top ) ); ?></dd></div>
+							<?php if ( $sub ) : ?>
+								<div><dt><?php esc_html_e( 'Common platforms', 'nkcoding' ); ?></dt><dd><?php echo wp_kses_post( $fmt( $sub ) ); ?></dd></div>
+							<?php endif; ?>
+						</dl>
 					<?php endif; ?>
-					<ul>
-						<?php foreach ( $s['caveats'] as $c ) : ?>
-							<li><?php echo esc_html( $c ); ?></li>
-						<?php endforeach; ?>
-					</ul>
+					<?php if ( $s['caveats'] ) : ?>
+						<h3 class="nk-caveats__h"><?php esc_html_e( 'Worth knowing first', 'nkcoding' ); ?></h3>
+						<ul class="nk-list nk-list--note">
+							<?php foreach ( $s['caveats'] as $c ) : ?>
+								<li><?php echo esc_html( $c ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
 				</section>
 			<?php endif; ?>
 
 			<?php if ( trim( get_the_content() ) ) : ?>
-				<section class="nk-block nk-prose">
+				<section class="nk-block nk-prose" data-reveal>
 					<?php the_content(); ?>
 				</section>
 			<?php endif; ?>
 
 			<?php if ( $s['prep'] ) : ?>
-				<section class="nk-block" aria-labelledby="nk-prep">
+				<section class="nk-block" aria-labelledby="nk-prep" data-reveal>
+					<p class="nk-label"><?php echo esc_html( $num() ); ?> — <?php esc_html_e( 'Preparation', 'nkcoding' ); ?></p>
 					<h2 id="nk-prep"><?php esc_html_e( 'Have this ready when you book', 'nkcoding' ); ?></h2>
-					<ul class="nk-ticks">
+					<ul class="nk-list">
 						<?php foreach ( $s['prep'] as $p ) : ?>
 							<li><?php echo esc_html( $p ); ?></li>
 						<?php endforeach; ?>
@@ -127,8 +133,9 @@ while ( have_posts() ) :
 			<?php endif; ?>
 
 			<?php if ( $s['faqs'] ) : ?>
-				<section class="nk-block" aria-labelledby="nk-faq">
-					<h2 id="nk-faq"><?php esc_html_e( 'Questions people ask', 'nkcoding' ); ?></h2>
+				<section class="nk-block" aria-labelledby="nk-faq" data-reveal>
+					<p class="nk-label"><?php echo esc_html( $num() ); ?> — <?php esc_html_e( 'Questions', 'nkcoding' ); ?></p>
+					<h2 id="nk-faq"><?php esc_html_e( 'What people ask', 'nkcoding' ); ?></h2>
 					<div class="nk-faq">
 						<?php foreach ( $s['faqs'] as $i => $f ) : ?>
 							<details<?php echo 0 === $i ? ' open' : ''; ?>><summary><?php echo esc_html( $f['q'] ); ?></summary><div><p><?php echo esc_html( $f['a'] ); ?></p></div></details>
@@ -138,10 +145,11 @@ while ( have_posts() ) :
 			<?php endif; ?>
 
 			<?php if ( $areas && ! is_wp_error( $areas ) ) : ?>
-				<section class="nk-block nk-local" aria-labelledby="nk-local">
-					<h2 id="nk-local"><?php echo nkc_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php echo esc_html( sprintf( /* translators: %s service name */ __( '%s near you', 'nkcoding' ), $short ) ); ?></h2>
-					<p><?php esc_html_e( 'Mobile across North Kent (often within a day or two for urgent faults), south-east London and Essex weekly, and Sussex and wider London on planned days.', 'nkcoding' ); ?></p>
-					<p class="nk-chiplinks">
+				<section class="nk-block" aria-labelledby="nk-local" data-reveal>
+					<p class="nk-label"><?php echo esc_html( $num() ); ?> — <?php esc_html_e( 'Coverage', 'nkcoding' ); ?></p>
+					<h2 id="nk-local"><?php echo esc_html( sprintf( /* translators: %s service name */ __( '%s near you', 'nkcoding' ), $short ) ); ?></h2>
+					<p><?php esc_html_e( 'Mobile across North Kent (urgent faults often within a day or two), south-east London and Essex weekly, and Sussex and wider London on planned days.', 'nkcoding' ); ?></p>
+					<p class="nk-inline-links">
 						<?php foreach ( $areas as $a ) : ?>
 							<a href="<?php echo esc_url( get_term_link( $a ) ); ?>"><?php echo esc_html( $a->name ); ?></a>
 						<?php endforeach; ?>
@@ -152,7 +160,7 @@ while ( have_posts() ) :
 
 		<aside class="nk-service__aside">
 			<div class="nk-book" id="book" tabindex="-1">
-				<p class="nk-book__type nk-tag nk-tag--<?php echo esc_attr( $s['booking'] ); ?>"><?php echo esc_html( $b[0] ); ?></p>
+				<p class="nk-label"><?php echo esc_html( $b[0] ); ?></p>
 				<h2 class="nk-book__title"><?php echo esc_html( $short ); ?></h2>
 				<?php
 				if ( $s['product'] && function_exists( 'woocommerce_template_single_add_to_cart' ) ) :
@@ -175,9 +183,9 @@ while ( have_posts() ) :
 					<?php endif; ?>
 				<?php endif; ?>
 				<ul class="nk-book__trust">
-					<li><?php echo nkc_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Time confirmed by phone or WhatsApp', 'nkcoding' ); ?></li>
-					<li><?php echo nkc_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Manufacturer-level software', 'nkcoding' ); ?></li>
-					<li><?php echo nkc_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Garages: trade prices on account', 'nkcoding' ); ?></li>
+					<li><?php esc_html_e( 'Time confirmed by phone or WhatsApp', 'nkcoding' ); ?></li>
+					<li><?php esc_html_e( 'Manufacturer-level software', 'nkcoding' ); ?></li>
+					<li><?php esc_html_e( 'Garages: trade prices on account', 'nkcoding' ); ?></li>
 				</ul>
 				<?php if ( nkc_tel() ) : ?>
 					<p class="nk-book__call"><?php esc_html_e( 'Prefer to talk?', 'nkcoding' ); ?> <a href="tel:<?php echo esc_attr( nkc_tel() ); ?>"><?php echo esc_html( nkc_setting( 'phone' ) ); ?></a></p>
@@ -218,9 +226,10 @@ while ( have_posts() ) :
 	}
 	if ( $related_ids && class_exists( 'NKC_Directory' ) ) :
 		?>
-		<section class="nk-section nk-section--alt">
+		<section class="nk-section nk-section--rule" data-reveal>
 			<div class="nk-wrap">
-				<h2><?php esc_html_e( 'Related fixes', 'nkcoding' ); ?></h2>
+				<p class="nk-label"><?php esc_html_e( 'Related', 'nkcoding' ); ?></p>
+				<h2><?php esc_html_e( 'Often booked', 'nkcoding' ); ?> <em><?php esc_html_e( 'alongside.', 'nkcoding' ); ?></em></h2>
 				<ul class="nk-cards nk-cards--3" role="list">
 					<?php
 					foreach ( $related_ids as $rid ) {

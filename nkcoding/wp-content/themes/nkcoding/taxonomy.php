@@ -32,7 +32,19 @@ $list_heading = array(
 		<div class="nk-wrap nk-page-head__grid">
 			<div>
 				<?php nkt_breadcrumbs(); ?>
-				<h1><?php echo esc_html( $h1 ); ?></h1>
+				<?php
+				$labels = array(
+					'nk_symptom'  => __( 'Symptom', 'nkcoding' ),
+					'nk_category' => __( 'Service category', 'nkcoding' ),
+					'nk_marque'   => $term->parent ? __( 'Platform', 'nkcoding' ) : __( 'Marque', 'nkcoding' ),
+					'nk_area'     => __( 'Coverage area', 'nkcoding' ),
+					'nk_audience' => __( 'Audience', 'nkcoding' ),
+				);
+				if ( isset( $labels[ $tax ] ) ) {
+					echo '<p class="nk-label nk-load" style="--d:0">' . esc_html( $labels[ $tax ] ) . '</p>';
+				}
+				?>
+				<h1 class="nk-load" style="--d:1"><?php echo esc_html( $h1 ); ?></h1>
 				<?php if ( $term->description ) : ?>
 					<div class="nk-page-head__lede"><?php echo wp_kses_post( wpautop( $term->description ) ); ?></div>
 				<?php endif; ?>
@@ -40,9 +52,6 @@ $list_heading = array(
 					<?php nkt_contact_actions( 'head' ); ?>
 				<?php endif; ?>
 			</div>
-			<?php if ( $is_nk && function_exists( 'nkc_term_icon' ) ) : ?>
-				<span class="nk-page-head__icon" aria-hidden="true"><?php echo nkc_icon( nkc_term_icon( $term, 'nk_area' === $tax ? 'pin' : 'wrench' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-			<?php endif; ?>
 		</div>
 	</header>
 
