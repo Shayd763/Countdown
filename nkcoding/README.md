@@ -11,7 +11,7 @@ nkcoding/
 │   └── nkcoding-theme.zip                  (theme)
 ├── wp-content/
 │   ├── plugins/nkcoding-core/              plugin source: content model, directory, booking, schema, SEO, forms, importer
-│   │   └── data/seed.json                  ← ALL starter content: 22 services, problems, marques, head units, areas, pages, prices
+│   │   └── data/seed.json                  ← ALL starter content: 23 services, problems, marques, head units, areas, pages, prices
 │   └── themes/nkcoding/                    theme source: templates, CSS, JS
 ├── data/
 │   ├── directory.json                      normalised data model (taxonomies, services, job types, product setup)
@@ -29,14 +29,14 @@ nkcoding/
 
 You need a WordPress host (PHP 7.4+, WordPress 6.4+) with SSL. Any decent UK host works, e.g. SiteGround, Krystal, 20i or Cloudways.
 
-1. **Install WordPress.** In *Settings → General*, set the site title to `NK Coding` and the tagline to something like *Mobile dealer-level car diagnostics & coding across North Kent, London, Essex & Sussex*. This tagline becomes the homepage meta description.
+1. **Install WordPress.** In *Settings → General*, set the site title to `NKCoding` (the importer sets this from seed.json) and the tagline to something like *Mobile dealer-level car diagnostics & coding across North Kent, London, Essex & Sussex*. This tagline becomes the homepage meta description.
 2. **Install WooCommerce** (*Plugins → Add New*). Skip or close its setup wizard.
 3. **Upload the theme:** *Appearance → Themes → Add New → Upload* → `dist/nkcoding-theme.zip` → **Activate**.
 4. **Upload the plugin:** *Plugins → Add New → Upload* → `dist/nkcoding-core.zip` → **Activate**.
-5. **Business details:** *Settings → NK Coding*. Fill in phone, WhatsApp, email and hours. Make them match your Google Business Profile exactly. If you're mobile-only, leave **"hide street address"** ticked.
+5. **Business details:** *Settings → NK Coding*. The importer pre-fills these from your current nkcoding.co.uk site: NKCoding — North Kent Coding & Diagnostics, 07722 115258 (call and WhatsApp), shailendavdra@gmail.com, £120 per hour. Add opening hours (your current site doesn't publish any) and make everything match your Google Business Profile exactly. If you're mobile-only, leave **"hide street address"** ticked.
 6. **Import the content:** *Tools → NK Coding setup → Import starter content*. This creates:
-   - 22 problem/service pages, niche unlocks first, each linked to a simple or variable WooCommerce product with prices and trade prices
-   - 16 problems & feature unlocks, 3 categories, 6 marques with 22 chassis/platforms, 10 head units and 10 vehicle systems, 7 coverage areas (all with their own copy)
+   - 23 problem/service pages, niche unlocks first, each linked to a simple or variable WooCommerce product with prices and trade prices
+   - 16 problems & feature unlocks, 3 categories, 12 marque groups (each with its factory software listed) and 22 chassis/platforms, 10 head units and 10 vehicle systems, 10 coverage areas (all with their own copy)
    - Trade, Contact, Equipment & limits, Areas, Marques, Guides and Booking terms pages
    - Main and footer menus, `/%postname%/` permalinks, and WooCommerce set to GBP, UK-only, no shipping, guest checkout
    - It's safe to run again: existing items are skipped.
@@ -54,9 +54,14 @@ You need a WordPress host (PHP 7.4+, WordPress 6.4+) with SSL. Any decent UK hos
 |---|---|---|
 | **Every price & trade price** | *Products* (or edit `seed.json` before importing) | All prices are **placeholders** I set at typical UK mobile rates. |
 | **Booking terms** | *Pages → Booking Terms* | It's a template. Check the VAT status, cancellation window and call-out policy. |
-| **Equipment page** | *Pages → Our Equipment & Honest Limits* | Check that the kit list matches your T6 Pro Max software load exactly (see note below). |
+| **Equipment page** | *Pages → Factory Diagnostic Software & Equipment* | Check that the kit list matches your T6 Pro Max software load exactly (see note below). |
+| **Factory software per marque** | *Fixes & Services → Marques → edit a marque → Factory software* | Taken from the brands page on nkcoding.co.uk (software names only, no hardware interfaces). It feeds the marque pages, the `[nk_software]` table on the Equipment and Trade pages, the homepage tooling list and the schema `knowsAbout`, so garages searching for "ODIS", "Xentry" or "PIWIS" find you. Remove anything that isn't on your SSD. |
 | **Areas / response times** | *Fixes & Services → Coverage areas*, plus `page-areas-we-cover.php` | "Within 1–2 days" etc. must be promises you can keep. |
 | **Search engine visibility** | *Settings → Reading* | Untick "Discourage search engines" at launch. |
+
+### Factory software and B2B search
+
+Each marque term has a **Factory software** field (e.g. VW Group: `ODIS-S · ODIS-E · VCDS`). It appears in the marque page header and title (*ODIS Coding & Diagnostics for VW, Audi, SEAT & Skoda*), on the Marques hub, the homepage tooling list and the `[nk_software]` table. It's also added to the LocalBusiness schema `knowsAbout`. The Trade page has a *Factory software we bring to your bay* section and is titled for searches like "mobile ODIS coding Kent". Put the shortcode `[nk_software]` on any page to show the table.
 
 ### Built around your current kit (TabScan T6 Pro Max + software SSD)
 

@@ -14,18 +14,20 @@ function nkc_setting( $key, $default = '' ) {
 		$opts = wp_parse_args(
 			(array) get_option( 'nkc_settings', array() ),
 			array(
-				'business_name' => 'NK Coding',
-				'phone'         => '',
-				'whatsapp'      => '',
-				'email'         => get_option( 'admin_email' ),
+				// Contact details from the existing nkcoding.co.uk site. Change them in Settings → NK Coding.
+				'business_name' => 'NKCoding',
+				'legal_name'    => 'NKCoding — North Kent Coding & Diagnostics',
+				'phone'         => '07722 115258',
+				'whatsapp'      => '+447722115258',
+				'email'         => 'shailendavdra@gmail.com',
 				'street'        => '',
-				'locality'      => 'Gravesend',
+				'locality'      => '',
 				'region'        => 'Kent',
 				'postcode'      => '',
 				'lat'           => '',
 				'lng'           => '',
-				'hours'         => "Mo-Fr 08:00-18:00\nSa 09:00-14:00",
-				'price_range'   => '££',
+				'hours'         => '', // Not published on the current site: add yours (e.g. "Mo-Fr 08:00-18:00") in Settings → NK Coding.
+				'price_range'   => '£120 per hour',
 				'same_as'       => '',
 				'hide_address'  => '1',
 				'checkout_redirect' => '1',
@@ -34,6 +36,34 @@ function nkc_setting( $key, $default = '' ) {
 		);
 	}
 	return isset( $opts[ $key ] ) && '' !== $opts[ $key ] ? $opts[ $key ] : $default;
+}
+
+/**
+ * Factory software for a marque term (term meta nk_software, "Xentry · DAS · DTS Monaco").
+ * Returns a list of names.
+ */
+function nkc_term_software( $term ) {
+	$term = get_term( $term );
+	if ( ! $term || is_wp_error( $term ) ) {
+		return array();
+	}
+	$raw = (string) get_term_meta( $term->term_id, 'nk_software', true );
+	if ( '' === $raw && $term->parent ) {
+		return nkc_term_software( $term->parent );
+	}
+	return array_values( array_filter( array_map( 'trim', preg_split( '/[·,|\n]+/u', $raw ) ) ) );
+}
+
+/** Every factory software name across all marques (de-duplicated, in marque order). */
+function nkc_all_software() {
+	$out   = array();
+	$terms = get_terms( array( 'taxonomy' => 'nk_marque', 'hide_empty' => false, 'parent' => 0, 'meta_key' => 'nk_order', 'orderby' => 'meta_value_num', 'order' => 'ASC' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	if ( ! is_wp_error( $terms ) ) {
+		foreach ( $terms as $t ) {
+			$out = array_merge( $out, nkc_term_software( $t ) );
+		}
+	}
+	return array_values( array_unique( $out ) );
 }
 
 /** Phone number in tel: format. */

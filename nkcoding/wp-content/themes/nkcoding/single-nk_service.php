@@ -215,6 +215,7 @@ while ( have_posts() ) :
 				<ul class="nk-book__trust">
 					<li><?php esc_html_e( 'Time confirmed by phone or WhatsApp', 'nkcoding' ); ?></li>
 					<li><?php esc_html_e( 'Manufacturer-level software', 'nkcoding' ); ?></li>
+					<li><?php esc_html_e( 'Written report emailed after every job', 'nkcoding' ); ?></li>
 					<li><?php esc_html_e( 'Garages: trade prices on account', 'nkcoding' ); ?></li>
 				</ul>
 				<?php if ( nkc_tel() ) : ?>

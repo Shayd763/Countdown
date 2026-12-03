@@ -64,10 +64,10 @@ The card shows the most significant one (anything other than `coding` wins). The
 |---|---|---|---|
 | `nk_category` | Category (chips) | `/services/{slug}/` | Coding unlocks & retrofits · Distress diagnostics · Resets, adaptations & service history |
 | `nk_symptom` | Problem, feature or warning | `/symptom/{slug}/` | Term meta `nk_kind` = `feature` (niche problem / unlock) or `fault` (warning light) |
-| `nk_marque` | Marque / chassis | `/marque/{marque}/{chassis}/` | 6 marques, 22 chassis/platforms |
+| `nk_marque` | Marque / chassis | `/marque/{marque}/{chassis}/` | 12 marque groups, 22 chassis/platforms. Term meta `nk_software` = factory software (`·`-separated), shown on marque pages, `[nk_software]` and in schema |
 | `nk_system` | Head unit / system | `/system/{group}/{system}/` | *Head units & infotainment* (MIB2/2.5, MIB3, NTG5/5.5, MBUX, NBT EVO, MGU, SYNC 3, InControl Touch Pro, Pivi Pro, Sensus) and *Vehicle systems* (SCR, DPF, EPB, air suspension, cluster, telematics…) |
 | `nk_audience` | I am a… | `/for/{slug}/` (noindex) | Car owners · Independent garages |
-| `nk_area` | — (pages, not a filter) | `/areas/{area}/{town}/` | North Kent → Gravesend, Dartford, Medway; London; Essex; Sussex |
+| `nk_area` | — (pages, not a filter) | `/areas/{area}/{town}/` | North Kent → Gravesend, Dartford, Medway; London → Bexley, Bromley, Greenwich & Lewisham; Essex; Sussex |
 
 Selecting a parent term (e.g. *VW Group*, *Head units*) also matches services tagged with any of its children.
 
@@ -97,7 +97,7 @@ Trade prices live in `_nk_trade_price` on the product or variation and apply aut
 | 1 | [`full-screen-carplay-android-auto`](../wp-content/plugins/nkcoding-core/data/seed.json) | Coding unlocks & retrofits | Hardware, Firmware | fixed | `NK-CARPLAY-FULL` | Variable · Head unit: BMW / MINI — NBT EVO (ID5 / ID6) £99; Mercedes-Benz — NTG5.5 £129; VW / Audi / SEAT / Skoda — MIB2.5 / MIB3 £119 |
 | 2 | [`apple-carplay-android-auto-activation`](../wp-content/plugins/nkcoding-core/data/seed.json) | Coding unlocks & retrofits | Hardware, Firmware | fixed | `NK-CARPLAY` | Variable · Head unit: VW / Audi / SEAT / Skoda — MIB2 / MIB2.5 £149; VW / Audi / SEAT / Skoda — MIB3 £169; Mercedes-Benz — NTG5 / NTG5.5 £199; Ford — SYNC 3 £129 |
 | 3 | [`performance-menus-cluster-coding`](../wp-content/plugins/nkcoding-core/data/seed.json) | Coding unlocks & retrofits | Coding, Hardware | fixed | `NK-CODE-PERF` | Variable · Marque: Mercedes-Benz (NTG5.5 / MBUX) £99; VW / Audi / SEAT / Skoda (Virtual Cockpit / MIB) £79; BMW / MINI (G-series) £99 |
-| 4 | [`digital-service-history-update`](../wp-content/plugins/nkcoding-core/data/seed.json) | Coding unlocks & retrofits | Online | fixed | `NK-DSH` | Variable · Manufacturer record: Mercedes-Benz Digital Service Booklet £45; Land Rover / Jaguar Online Service History £45; BMW / MINI service history £45; Ford Digital Service Record £40; VW / Audi / SEAT / Skoda digital service schedule £40 |
+| 4 | [`digital-service-history-update`](../wp-content/plugins/nkcoding-core/data/seed.json) | Coding unlocks & retrofits | Online | fixed | `NK-DSH` | Variable · Manufacturer record: Mercedes-Benz Digital Service Booklet £75; Land Rover / Jaguar Online Service History £75; BMW / MINI service history £75; Ford Digital Service Record £75; VW / Audi / SEAT / Skoda digital service schedule £75 |
 | 5 | [`air-suspension-calibration`](../wp-content/plugins/nkcoding-core/data/seed.json) | Coding unlocks & retrofits | Coding, Diagnosis | deposit | `NK-AIRSUS` | Simple · £75 (trade £60) |
 | 6 | [`import-region-conversion`](../wp-content/plugins/nkcoding-core/data/seed.json) | Coding unlocks & retrofits | Hardware, Firmware | quote | `NK-IMPORT-ASSESS` | Simple · £90 (trade £75) |
 | 7 | [`comfort-convenience-coding`](../wp-content/plugins/nkcoding-core/data/seed.json) | Coding unlocks & retrofits | Coding | fixed | `NK-CODE-COMFORT` | Variable · Package: Single option (e.g. Start/Stop memory) £60; Up to 3 options £90; Up to 6 options £130 |
@@ -110,12 +110,13 @@ Trade prices live in `_nk_trade_price` on the product or variation and apply aut
 | 14 | [`battery-registration-coding`](../wp-content/plugins/nkcoding-core/data/seed.json) | Resets, adaptations & service history | Coding | fixed | `NK-BATT-REG` | Simple · £45 (trade £30) |
 | 15 | [`replacement-used-module-adaptation`](../wp-content/plugins/nkcoding-core/data/seed.json) | Distress diagnostics | Hardware, Online | quote | `NK-MODULE-ASSESS` | Simple · £90 (trade £75) |
 | 16 | [`warning-light-full-diagnostic`](../wp-content/plugins/nkcoding-core/data/seed.json) | Distress diagnostics | Diagnosis | deposit | `NK-DIAG-FULL` | Variable · Where: Mobile — North Kent (Gravesend, Dartford, Medway) £65; Mobile — London, Essex or Sussex £85; Workshop — at our base or your garage £55 |
-| 17 | [`trade-garage-coding-support`](../wp-content/plugins/nkcoding-core/data/seed.json) | Resets, adaptations & service history | Coding | fixed | `NK-TRADE-SUPPORT` | Variable · Booking: Single coding / adaptation job £60; Half day on site (up to 4 hours) £260; Full day on site (up to 8 hours) £480 |
-| 18 | [`nox-sensor-adblue-doser-adaptation`](../wp-content/plugins/nkcoding-core/data/seed.json) | Resets, adaptations & service history | Coding | fixed | `NK-ADAPT-SCR` | Simple · £60 (trade £45) |
-| 19 | [`dpf-replacement-pressure-sensor-reset`](../wp-content/plugins/nkcoding-core/data/seed.json) | Resets, adaptations & service history | Coding | fixed | `NK-RESET-DPF` | Simple · £50 (trade £38) |
-| 20 | [`injector-coding`](../wp-content/plugins/nkcoding-core/data/seed.json) | Resets, adaptations & service history | Coding | fixed | `NK-INJ-CODE` | Simple · £60 (trade £45) |
-| 21 | [`post-repair-adaptations`](../wp-content/plugins/nkcoding-core/data/seed.json) | Resets, adaptations & service history | Coding | fixed | `NK-ADAPT-POST` | Simple · £45 (trade £35) |
-| 22 | [`service-light-reset`](../wp-content/plugins/nkcoding-core/data/seed.json) | Resets, adaptations & service history | Coding | fixed | `NK-SVC-RESET` | Simple · £30 (trade £20) |
+| 17 | [`pre-purchase-diagnostic-scan`](../wp-content/plugins/nkcoding-core/data/seed.json) | Distress diagnostics | Diagnosis | fixed | `NK-PREPURCHASE` | Simple · £120 (trade £100) |
+| 18 | [`trade-garage-coding-support`](../wp-content/plugins/nkcoding-core/data/seed.json) | Resets, adaptations & service history | Coding | fixed | `NK-TRADE-SUPPORT` | Variable · Booking: Single coding / adaptation job £60; Half day on site (up to 4 hours) £260; Full day on site (up to 8 hours) £480 |
+| 19 | [`nox-sensor-adblue-doser-adaptation`](../wp-content/plugins/nkcoding-core/data/seed.json) | Resets, adaptations & service history | Coding | fixed | `NK-ADAPT-SCR` | Simple · £60 (trade £45) |
+| 20 | [`dpf-replacement-pressure-sensor-reset`](../wp-content/plugins/nkcoding-core/data/seed.json) | Resets, adaptations & service history | Coding | fixed | `NK-RESET-DPF` | Simple · £50 (trade £38) |
+| 21 | [`injector-coding`](../wp-content/plugins/nkcoding-core/data/seed.json) | Resets, adaptations & service history | Coding | fixed | `NK-INJ-CODE` | Simple · £60 (trade £45) |
+| 22 | [`post-repair-adaptations`](../wp-content/plugins/nkcoding-core/data/seed.json) | Resets, adaptations & service history | Coding | fixed | `NK-ADAPT-POST` | Simple · £45 (trade £35) |
+| 23 | [`service-light-reset`](../wp-content/plugins/nkcoding-core/data/seed.json) | Resets, adaptations & service history | Coding | fixed | `NK-SVC-RESET` | Simple · £30 (trade £20) |
 
 ## Implementation steps
 

@@ -45,7 +45,7 @@ $areas_pg = get_page_by_path( 'areas-we-cover' );
 
 			<dl class="nk-ledger nk-load" style="--d:5">
 				<div><dt><?php esc_html_e( 'Coverage', 'nkcoding' ); ?></dt><dd><?php esc_html_e( 'North Kent, London, Essex & Sussex', 'nkcoding' ); ?></dd></div>
-				<div><dt><?php esc_html_e( 'Tooling', 'nkcoding' ); ?></dt><dd><?php esc_html_e( 'Multi-brand OEM software', 'nkcoding' ); ?></dd></div>
+				<div><dt><?php esc_html_e( 'Tooling', 'nkcoding' ); ?></dt><dd><?php esc_html_e( 'Factory software, 12 marque groups', 'nkcoding' ); ?></dd></div>
 				<div><dt><?php esc_html_e( 'Pricing', 'nkcoding' ); ?></dt><dd><?php esc_html_e( 'Fixed, or deposit-led', 'nkcoding' ); ?></dd></div>
 				<div><dt><?php esc_html_e( 'Compatibility', 'nkcoding' ); ?></dt><dd><?php esc_html_e( 'Checked from your VIN first', 'nkcoding' ); ?></dd></div>
 			</dl>
@@ -147,7 +147,7 @@ $areas_pg = get_page_by_path( 'areas-we-cover' );
 			<div>
 				<p class="nk-label">05 — <?php esc_html_e( 'Tooling', 'nkcoding' ); ?></p>
 				<h2><?php esc_html_e( 'The software the dealers use.', 'nkcoding' ); ?> <em><?php esc_html_e( 'And its limits.', 'nkcoding' ); ?></em></h2>
-				<p><?php esc_html_e( 'A TabScan T6 Pro Max interface over CAN, DoIP and ENET, running each manufacturer\'s own diagnostic and engineering software, gives the same coding, adaptations and guided tests as a main-dealer workshop. A stabilised power supply backs every software load and bench job.', 'nkcoding' ); ?></p>
+				<p><?php esc_html_e( 'A TabScan T6 Pro Max interface over CAN, DoIP and ENET, running each manufacturer\'s own software (ODIS, Xentry, DTS Monaco, ISTA, E-sys, PIWIS, Pathfinder, VIDA, FDRS and more), gives the same coding, adaptations and guided tests as a main-dealer workshop. A stabilised power supply backs every software load and bench job.', 'nkcoding' ); ?></p>
 				<p><?php esc_html_e( 'Coding can\'t add hardware, and some jobs need firmware, a feature certificate or an online session with the manufacturer. We check that first, so you\'re never charged for something that can\'t be finished.', 'nkcoding' ); ?></p>
 				<?php if ( $equip ) : ?>
 					<a class="nk-btn nk-btn--outline-light" href="<?php echo esc_url( get_permalink( $equip ) ); ?>"><?php esc_html_e( 'View capabilities', 'nkcoding' ); ?></a>
@@ -155,23 +155,15 @@ $areas_pg = get_page_by_path( 'areas-we-cover' );
 			</div>
 			<ul class="nk-marques">
 				<?php
-				$software = array(
-					'mercedes-benz'     => array( 'Mercedes-Benz', 'Xentry · DTS Monaco' ),
-					'vw-group'          => array( 'VW · Audi · SEAT · Škoda', 'ODIS' ),
-					'land-rover-jaguar' => array( 'Land Rover · Jaguar', 'SDD · Pathfinder' ),
-					'bmw-mini'          => array( 'BMW · MINI', 'ENET · DoIP' ),
-					'ford'              => array( 'Ford', __( 'OEM software', 'nkcoding' ) ),
-					'volvo'             => array( 'Volvo', __( 'OEM software', 'nkcoding' ) ),
-				);
-				foreach ( $software as $slug => $m ) :
-					$term = get_term_by( 'slug', $slug, 'nk_marque' );
-					$url  = $term ? get_term_link( $term ) : '';
+				foreach ( nkt_terms( 'nk_marque', array( 'parent' => 0 ) ) as $term ) :
+					$sw  = function_exists( 'nkc_term_software' ) ? nkc_term_software( $term ) : array();
+					$url = get_term_link( $term );
 					?>
 					<li>
-						<?php if ( $url && ! is_wp_error( $url ) ) : ?><a href="<?php echo esc_url( $url ); ?>"><?php endif; ?>
-						<span class="nk-marques__name"><?php echo esc_html( $m[0] ); ?></span>
-						<span class="nk-marques__sw"><?php echo esc_html( $m[1] ); ?></span>
-						<?php if ( $url && ! is_wp_error( $url ) ) : ?></a><?php endif; ?>
+						<?php if ( ! is_wp_error( $url ) ) : ?><a href="<?php echo esc_url( $url ); ?>"><?php endif; ?>
+						<span class="nk-marques__name"><?php echo esc_html( $term->name ); ?></span>
+						<span class="nk-marques__sw"><?php echo esc_html( $sw ? implode( ' · ', $sw ) : __( 'Manufacturer software', 'nkcoding' ) ); ?></span>
+						<?php if ( ! is_wp_error( $url ) ) : ?></a><?php endif; ?>
 					</li>
 				<?php endforeach; ?>
 			</ul>

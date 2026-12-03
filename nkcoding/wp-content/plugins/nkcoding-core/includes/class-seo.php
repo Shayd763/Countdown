@@ -74,6 +74,10 @@ class NKC_SEO {
 		if ( $custom ) {
 			$parts['title'] = $custom;
 			unset( $parts['tagline'] );
+			// A title that already names the brand or location doesn't need the site name appended.
+			if ( false !== strpos( $custom, ' | ' ) ) {
+				unset( $parts['site'] );
+			}
 		}
 		return $parts;
 	}

@@ -18,6 +18,7 @@ class NKC_Directory {
 
 	public static function init() {
 		add_shortcode( 'nk_directory', array( __CLASS__, 'shortcode' ) );
+		add_shortcode( 'nk_software', array( __CLASS__, 'software_table' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_assets' ) );
 	}
 
@@ -101,6 +102,10 @@ class NKC_Directory {
 			$seen[ $t->term_id ] = $t;
 		}
 		return array_values( $seen );
+	}
+
+	public static function software_table() {
+		return nkc_software_table_html();
 	}
 
 	private static function filter_bar( $posts ) {
@@ -220,6 +225,27 @@ class NKC_Directory {
 		$html .= '</a></li>';
 		return $html;
 	}
+}
+
+/**
+ * [nk_software] — marque → factory diagnostic software table, linked to each marque page.
+ * Driven by the marque terms' "Factory software" field, so it stays in step with the marque pages.
+ */
+function nkc_software_table_html() {
+	$terms = get_terms( array( 'taxonomy' => 'nk_marque', 'hide_empty' => false, 'parent' => 0, 'meta_key' => 'nk_order', 'orderby' => 'meta_value_num', 'order' => 'ASC' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	if ( is_wp_error( $terms ) || ! $terms ) {
+		return '';
+	}
+	$html = '<div class="nk-software"><table class="nk-software__table"><thead><tr><th scope="col">' . esc_html__( 'Marque', 'nkcoding' ) . '</th><th scope="col">' . esc_html__( 'Factory software', 'nkcoding' ) . '</th></tr></thead><tbody>';
+	foreach ( $terms as $t ) {
+		$sw = nkc_term_software( $t );
+		if ( ! $sw ) {
+			continue;
+		}
+		$html .= '<tr><th scope="row"><a href="' . esc_url( get_term_link( $t ) ) . '">' . esc_html( $t->name ) . '</a></th><td>' . esc_html( implode( ' · ', $sw ) ) . '</td></tr>';
+	}
+	$html .= '</tbody></table></div>';
+	return $html;
 }
 
 function nkc_directory( $args = array() ) {

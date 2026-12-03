@@ -14,7 +14,8 @@ $intro = get_term_meta( $term->term_id, 'nk_intro', true );
 $kids  = get_terms( array( 'taxonomy' => $tax, 'parent' => $term->term_id, 'hide_empty' => false ) );
 $is_nk = 0 === strpos( $tax, 'nk_' );
 
-$h1 = $h1 ?: $term->name;
+// The SEO title may carry a " | location" suffix for the <title>; the H1 drops it.
+$h1 = $h1 ? trim( explode( ' | ', $h1 )[0] ) : $term->name;
 if ( 'nk_symptom' === $tax && ! get_term_meta( $term->term_id, 'nk_seo_title', true ) ) {
 	/* translators: %s: symptom name */
 	$h1 = 'feature' === get_term_meta( $term->term_id, 'nk_kind', true ) ? $term->name : sprintf( __( '%s: causes & fixes', 'nkcoding' ), $term->name );
@@ -38,7 +39,7 @@ $list_heading = array(
 					'nk_symptom'  => 'feature' === get_term_meta( $term->term_id, 'nk_kind', true ) ? __( 'Feature unlock', 'nkcoding' ) : __( 'Symptom', 'nkcoding' ),
 					'nk_category' => __( 'Service category', 'nkcoding' ),
 					'nk_marque'   => $term->parent ? __( 'Platform', 'nkcoding' ) : __( 'Marque', 'nkcoding' ),
-						'nk_system'   => $term->parent ? __( 'Head unit / system', 'nkcoding' ) : __( 'Systems', 'nkcoding' ),
+					'nk_system'   => $term->parent ? __( 'Head unit / system', 'nkcoding' ) : __( 'Systems', 'nkcoding' ),
 					'nk_area'     => __( 'Coverage area', 'nkcoding' ),
 					'nk_audience' => __( 'Audience', 'nkcoding' ),
 				);
@@ -49,6 +50,10 @@ $list_heading = array(
 				<h1 class="nk-load" style="--d:1"><?php echo esc_html( $h1 ); ?></h1>
 				<?php if ( $term->description ) : ?>
 					<div class="nk-page-head__lede"><?php echo wp_kses_post( wpautop( $term->description ) ); ?></div>
+				<?php endif; ?>
+				<?php $nk_sw = ( 'nk_marque' === $tax && function_exists( 'nkc_term_software' ) ) ? nkc_term_software( $term ) : array(); ?>
+				<?php if ( $nk_sw ) : ?>
+					<p class="nk-page-head__software"><span><?php esc_html_e( 'Factory software', 'nkcoding' ); ?></span> <?php echo esc_html( implode( ' · ', $nk_sw ) ); ?></p>
 				<?php endif; ?>
 				<?php if ( 'nk_area' === $tax ) : ?>
 					<?php nkt_contact_actions( 'head' ); ?>

@@ -27,6 +27,7 @@ class NKC_Seeder {
 		NKC_Content::register();
 
 		self::defaults();
+		self::business( $seed['business'] ?? array(), $update );
 		$map = self::TAX_MAP;
 		foreach ( $map as $key => $tax ) {
 			foreach ( $seed[ $key ] ?? array() as $i => $t ) {
@@ -44,6 +45,24 @@ class NKC_Seeder {
 		flush_rewrite_rules();
 		self::$report[] = 'Permalinks flushed.';
 		return self::$report;
+	}
+
+	/** Business contact details: fills empty settings (all of them with --update). */
+	private static function business( $b, $update ) {
+		if ( ! $b ) {
+			return;
+		}
+		$opts = (array) get_option( 'nkc_settings', array() );
+		foreach ( $b as $k => $v ) {
+			if ( $update || ! isset( $opts[ $k ] ) || '' === $opts[ $k ] ) {
+				$opts[ $k ] = is_array( $v ) ? implode( "\n", $v ) : (string) $v;
+			}
+		}
+		update_option( 'nkc_settings', $opts );
+		if ( ! empty( $b['business_name'] ) && ( $update || 'WordPress' === get_option( 'blogname' ) || '' === get_option( 'blogname' ) ) ) {
+			update_option( 'blogname', $b['business_name'] );
+		}
+		self::log( 'Business details applied from seed.json.' );
 	}
 
 	private static function log( $msg ) {
@@ -91,7 +110,7 @@ class NKC_Seeder {
 			$id = $res['term_id'];
 		}
 		// Term meta is always refreshed so re-importing picks up new order / kind / copy.
-		foreach ( array( 'icon' => 'nk_icon', 'seo_title' => 'nk_seo_title', 'intro' => 'nk_intro', 'kind' => 'nk_kind' ) as $k => $meta ) {
+		foreach ( array( 'icon' => 'nk_icon', 'seo_title' => 'nk_seo_title', 'intro' => 'nk_intro', 'kind' => 'nk_kind', 'software' => 'nk_software' ) as $k => $meta ) {
 			if ( ! empty( $t[ $k ] ) && ( ! $existing || $update || '' === (string) get_term_meta( $id, $meta, true ) || 'kind' === $k ) ) {
 				update_term_meta( $id, $meta, $t[ $k ] );
 			}

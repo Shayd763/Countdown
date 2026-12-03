@@ -1,5 +1,15 @@
 {
-  "_readme": "Directory data model for NK Coding. Prices are PLACEHOLDERS: review every price, trade price and caveat before launch. Order matters: categories, problems and services are imported in the order listed (niche coding unlocks first). Each service: categories / symptoms (problems & features) / marques / systems (head units & vehicle systems) / audiences are taxonomy slugs; requires = job type (coding | hardware | firmware | online | diagnosis); booking = fixed | deposit | quote; product = WooCommerce simple (price) or variable (attribute + variations). Re-import with `wp nk seed --update`.",
+  "_readme": "Directory data model for NK Coding. Prices are PLACEHOLDERS: review every price, trade price and caveat before launch. Order matters: categories, problems and services are imported in the order listed (niche coding unlocks first). Each service: categories / symptoms (problems & features) / marques / systems (head units & vehicle systems) / audiences are taxonomy slugs; requires = job type (coding | hardware | firmware | online | diagnosis); booking = fixed | deposit | quote; product = WooCommerce simple (price) or variable (attribute + variations). Re-import with `wp nk seed --update`. business = contact details applied to Settings → NK Coding (empty fields only, all with --update). Marque `software` = factory software names shown on marque pages, the [nk_software] table and in schema.",
+  "business": {
+    "business_name": "NKCoding",
+    "legal_name": "NKCoding — North Kent Coding & Diagnostics",
+    "phone": "07722 115258",
+    "whatsapp": "+447722115258",
+    "email": "shailendavdra@gmail.com",
+    "region": "Kent",
+    "price_range": "£120 per hour",
+    "hide_address": "1"
+  },
   "categories": [
     {
       "slug": "coding-retrofits",
@@ -159,8 +169,8 @@
       "slug": "mercedes-benz",
       "name": "Mercedes-Benz",
       "icon": "gauge",
-      "seo_title": "Mercedes-Benz Diagnostics & Coding — Xentry / DTS Monaco | Kent",
-      "description": "Xentry diagnostics and DTS Monaco engineering for Mercedes-Benz cars and vans: AdBlue/SCR, SOS faults, Airmatic, service records and coding.",
+      "seo_title": "Mercedes-Benz Xentry, DAS & DTS Monaco Coding and Diagnostics | Kent & London",
+      "description": "Xentry and DAS diagnostics, Vediamo and DTS Monaco engineering coding for Mercedes-Benz cars and vans: SCN coding, retrofits, AdBlue/SCR, SOS faults, Airmatic and service records.",
       "intro": "<h2>Mercedes-Benz: what we handle</h2><p>Mercedes is a strong fit for the kit we use. Xentry covers fault finding, guided tests and adaptations. DTS Monaco covers engineering-level variant coding. Common jobs: AdBlue/SCR countdowns on BlueTEC engines (C, E, GLC, Vito and Sprinter), SOS call system malfunctions, Airmatic level calibration, EPB service mode and ASSYST service resets.</p><p><strong>Worth knowing:</strong> some Mercedes functions, such as SCN coding after certain module replacements and some feature activations, need an online session with Mercedes-Benz. We check this from your VIN before booking, so you're never charged for something that can't be finished.</p>",
       "children": [
         {
@@ -193,14 +203,15 @@
           "name": "Sprinter W907 / Vito W447",
           "description": "Sprinter and Vito / V-Class vans, common AdBlue countdown candidates."
         }
-      ]
+      ],
+      "software": "Xentry · DAS · Vediamo · DTS Monaco"
     },
     {
       "slug": "vw-group",
       "name": "VW Group (VW, Audi, SEAT, Skoda, Cupra)",
       "icon": "gauge",
-      "seo_title": "VW, Audi, SEAT & Skoda Diagnostics & Coding (ODIS) | North Kent",
-      "description": "ODIS diagnostics and coding for Volkswagen, Audi, SEAT, Skoda and Cupra: AdBlue faults, DPF, EPB, CarPlay on MIB units, cluster and comfort coding.",
+      "seo_title": "ODIS Coding & Diagnostics for VW, Audi, SEAT & Skoda | Mobile, Kent & London",
+      "description": "ODIS-S service and ODIS-E engineering for Volkswagen, Audi, SEAT, Skoda and Cupra: long coding, adaptation channels, component protection, CarPlay on MIB units and cluster coding.",
       "intro": "<h2>VW Group: what we handle</h2><p>Using ODIS we cover guided fault finding, adaptations and coding across MQB, MQB Evo and MLB platforms, plus Crafter and Transporter vans. Popular jobs include AdBlue/SCR faults on 2.0 TDI engines, DPF regenerations, EPB service mode, CarPlay and Android Auto on MIB2/MIB3 head units, and Virtual Cockpit and comfort coding.</p><p><strong>Worth knowing:</strong> on many 2020-on models (Golf 8, Octavia 4, A3 8Y and others) some modules are SFD-locked and need an online unlock before coding. Component protection on used modules also needs an online session with VW Group. We confirm both before you book.</p>",
       "children": [
         {
@@ -223,14 +234,15 @@
           "name": "Transporter T6 / Crafter",
           "description": "VW commercial vans."
         }
-      ]
+      ],
+      "software": "ODIS-S · ODIS-E · VCDS"
     },
     {
       "slug": "bmw-mini",
       "name": "BMW & MINI",
       "icon": "gauge",
-      "seo_title": "BMW & MINI Diagnostics, Battery Registration & Coding | Kent",
-      "description": "BMW and MINI diagnostics over ENET/DoIP: battery registration, service resets, EPB, AdBlue on diesels and coding on F and G-series.",
+      "seo_title": "BMW & MINI ISTA and E-sys Coding, Programming & Diagnostics | Kent & London",
+      "description": "ISTA-D diagnostics, ISTA-P programming and E-sys coding for BMW and MINI F- and G-series: retrofits, full-screen CarPlay, battery registration, service resets and EPB.",
       "intro": "<h2>BMW & MINI: what we handle</h2><p>We connect over ENET and DoIP for F-series, G-series and MINI F5x fault finding, battery registration, CBS service resets, EPB service mode and adaptations after repairs. We also handle AdBlue/SCR faults on BMW diesels.</p><p><strong>Worth knowing:</strong> features that BMW sells as a licence (FSC), and some head-unit functions, can't be legitimately activated by coding alone. We'll tell you which category your request falls into.</p>",
       "children": [
         {
@@ -248,14 +260,24 @@
           "name": "MINI F55 / F56 / F60",
           "description": "Third-generation MINI hatch & Countryman."
         }
-      ]
+      ],
+      "software": "ISTA-D · ISTA-P · E-sys"
+    },
+    {
+      "slug": "porsche",
+      "name": "Porsche",
+      "icon": "gauge",
+      "software": "PIWIS 3 · PIWIS 2",
+      "seo_title": "Porsche PIWIS 3 Coding, Programming & Diagnostics | Kent & London",
+      "description": "PIWIS 3 and PIWIS 2 coding, programming and feature activation across the Porsche range, always to the correct specification for the VIN.",
+      "intro": "<h2>Porsche: what we handle</h2><p>We use PIWIS 3 (and PIWIS 2 for older models) for guided fault finding, module coding after replacement, feature activation and PASM / PDLS configuration on 911, Cayenne, Macan, Panamera and Taycan.</p><p><strong>Worth knowing:</strong> some Porsche software loads and activations need an online connection to Porsche. We confirm that from the VIN before booking.</p>"
     },
     {
       "slug": "land-rover-jaguar",
       "name": "Land Rover & Jaguar",
       "icon": "gauge",
-      "seo_title": "Land Rover & Jaguar Diagnostics — SDD / Pathfinder | Kent & Essex",
-      "description": "SDD and Pathfinder diagnostics for Land Rover and Jaguar: air suspension calibration, AdBlue/SCR, DPF, EPB and module configuration.",
+      "seo_title": "Land Rover & Jaguar Pathfinder, SDD & Topix Programming | Kent & London",
+      "description": "Pathfinder and SDD diagnostics with Topix online programming for Land Rover and Jaguar: module programming, car configuration, air suspension calibration, AdBlue/SCR and DPF.",
       "intro": "<h2>Land Rover & Jaguar: what we handle</h2><p>SDD covers older platforms and Pathfinder covers DoIP-era vehicles. We handle air suspension faults and ride-height calibration on Range Rover Sport and Discovery, AdBlue/SCR warnings on Ingenium diesels, DPF regeneration, EPB service and adaptations after repairs.</p><p><strong>Worth knowing:</strong> some JLR module configuration and software updates need an online JLR session and a stable programming power supply. We confirm what your job needs before we book it.</p>",
       "children": [
         {
@@ -278,14 +300,36 @@
           "name": "Jaguar F-Pace X761 / XE / XF",
           "description": "Ingenium-era Jaguars."
         }
-      ]
+      ],
+      "software": "Pathfinder · SDD · Topix"
+    },
+    {
+      "slug": "volvo",
+      "name": "Volvo",
+      "icon": "gauge",
+      "seo_title": "Volvo VIDA Diagnostics, Software Downloads & CEM Coding | Kent & London",
+      "description": "VIDA diagnostics, software downloads and CEM coding on Volvo SPA and CMA platforms: AdBlue/SCR, DPF, EPB, battery registration and air suspension.",
+      "intro": "<h2>Volvo: what we handle</h2><p>We cover Volvo SPA (XC90, XC60, S90/V90) and CMA (XC40) cars for fault finding, AdBlue/SCR faults on D4/D5 diesels, DPF regeneration, EPB service, battery registration and air suspension calibration.</p><p><strong>Worth knowing:</strong> many Volvo software loads and some feature changes are managed online by Volvo and are tied to the car's build. We'll tell you up front what's possible for your VIN.</p>",
+      "children": [
+        {
+          "slug": "volvo-spa",
+          "name": "SPA (XC90, XC60, S90/V90)",
+          "description": "2015-on large Volvos."
+        },
+        {
+          "slug": "volvo-cma",
+          "name": "CMA (XC40)",
+          "description": "Compact Volvo platform."
+        }
+      ],
+      "software": "VIDA"
     },
     {
       "slug": "ford",
       "name": "Ford",
       "icon": "gauge",
-      "seo_title": "Ford & Transit Diagnostics, AdBlue & DPF Faults | North Kent",
-      "description": "Ford car and Transit van diagnostics: AdBlue/SCR, DPF, injector coding, battery monitoring resets and SYNC 3 updates.",
+      "seo_title": "Ford FDRS & IDS Programming and Diagnostics — Cars & Transit | Kent & London",
+      "description": "FDRS and IDS diagnostics and programming for Ford cars and Transit vans: as-built coding, PMI, AdBlue/SCR, DPF, injector coding and SYNC 3.",
       "intro": "<h2>Ford: what we handle</h2><p>Transit and Transit Custom vans are some of our most common AdBlue and DPF jobs. Downtime costs money, so we come to your yard. We also cover injector coding, battery monitoring (BMS) resets, EPB service and SYNC 3 software-related CarPlay enablement.</p>",
       "children": [
         {
@@ -303,27 +347,53 @@
           "name": "Ranger",
           "description": "Ranger pickup."
         }
-      ]
+      ],
+      "software": "FDRS · IDS"
     },
     {
-      "slug": "volvo",
-      "name": "Volvo",
+      "slug": "toyota-lexus",
+      "name": "Toyota & Lexus",
       "icon": "gauge",
-      "seo_title": "Volvo Diagnostics, AdBlue & Air Suspension | Kent, London, Essex",
-      "description": "Volvo diagnostics on SPA and CMA platforms: AdBlue/SCR, DPF, EPB, battery registration and air suspension calibration.",
-      "intro": "<h2>Volvo: what we handle</h2><p>We cover Volvo SPA (XC90, XC60, S90/V90) and CMA (XC40) cars for fault finding, AdBlue/SCR faults on D4/D5 diesels, DPF regeneration, EPB service, battery registration and air suspension calibration.</p><p><strong>Worth knowing:</strong> many Volvo software loads and some feature changes are managed online by Volvo and are tied to the car's build. We'll tell you up front what's possible for your VIN.</p>",
-      "children": [
-        {
-          "slug": "volvo-spa",
-          "name": "SPA (XC90, XC60, S90/V90)",
-          "description": "2015-on large Volvos."
-        },
-        {
-          "slug": "volvo-cma",
-          "name": "CMA (XC40)",
-          "description": "Compact Volvo platform."
-        }
-      ]
+      "software": "Techstream · GTS",
+      "seo_title": "Toyota & Lexus Techstream Diagnostics & Customisation | Kent & London",
+      "description": "Techstream and GTS diagnostics, customisation settings, resets and adaptations for Toyota and Lexus, including hybrids.",
+      "intro": "<h2>Toyota & Lexus: what we handle</h2><p>Techstream and GTS cover full-system fault finding, customisation (lock, lighting and comfort settings), service resets, TPMS registration and adaptations after repairs, including hybrid system health checks.</p>"
+    },
+    {
+      "slug": "honda",
+      "name": "Honda & Acura",
+      "icon": "gauge",
+      "software": "HDS · i-HDS",
+      "seo_title": "Honda HDS & i-HDS Diagnostics and Programming | Kent & London",
+      "description": "HDS and i-HDS diagnostics, programming and adaptations for Honda and Acura.",
+      "intro": "<h2>Honda: what we handle</h2><p>HDS and i-HDS cover guided fault finding, module programming, adaptations and resets on Honda cars, including the Civic, CR-V, HR-V and Jazz.</p>"
+    },
+    {
+      "slug": "vauxhall-opel",
+      "name": "Vauxhall & Opel",
+      "icon": "gauge",
+      "software": "GDS2 · Tech2",
+      "seo_title": "Vauxhall & Opel GDS2 Coding, Programming & Diagnostics | Kent & London",
+      "description": "GDS2 and Tech2 coding, programming and configuration for Vauxhall and Opel.",
+      "intro": "<h2>Vauxhall & Opel: what we handle</h2><p>GDS2 (and Tech2 for older models) cover diagnostics, module programming and configuration on Astra, Corsa, Insignia, Mokka and Vivaro. Newer Stellantis-platform Vauxhalls use DiagBox.</p>"
+    },
+    {
+      "slug": "nissan-renault",
+      "name": "Nissan, Renault & Dacia",
+      "icon": "gauge",
+      "software": "CONSULT III+ · CLIP",
+      "seo_title": "Nissan CONSULT III+ & Renault CLIP Diagnostics and Coding | Kent & London",
+      "description": "CONSULT III+ for Nissan and Infiniti, CLIP for Renault and Dacia: diagnostics, coding and resets.",
+      "intro": "<h2>Nissan, Renault & Dacia: what we handle</h2><p>CONSULT III+ covers Nissan and Infiniti, and CLIP covers Renault and Dacia, for fault finding, coding, injector and battery resets, and adaptations after repairs.</p>"
+    },
+    {
+      "slug": "peugeot-citroen-ds",
+      "name": "Peugeot, Citroën & DS",
+      "icon": "gauge",
+      "software": "DiagBox",
+      "seo_title": "Peugeot, Citroën & DS DiagBox Diagnostics and Telecoding | Kent & London",
+      "description": "DiagBox diagnostics, telecoding and resets for Peugeot, Citroën, DS and Stellantis-platform Vauxhalls.",
+      "intro": "<h2>Peugeot, Citroën & DS: what we handle</h2><p>DiagBox covers diagnostics, telecoding (feature configuration), AdBlue and DPF faults, and resets on Peugeot, Citroën and DS, plus Stellantis-platform Vauxhalls.</p>"
     }
   ],
   "systems": [
@@ -452,7 +522,7 @@
       "name": "North Kent",
       "icon": "pin",
       "seo_title": "Mobile Car Diagnostics & Coding in North Kent",
-      "description": "Our home patch. Same-week mobile diagnostics and coding across Gravesend, Dartford, Medway and the villages in between.",
+      "description": "Our home patch: Dartford, Greenhithe, Swanscombe, Gravesend, Northfleet, Meopham, Swanley, Longfield, Sevenoaks and Medway. Usually same-week availability.",
       "intro": "<h2>Mobile diagnostics across North Kent</h2><p>North Kent is where we're based, so it's where we're quickest. Most AdBlue countdowns, DPF warnings and coding jobs here are booked within the week, and urgent countdowns often within a day or two. We work on drives, in workplace car parks and at independent garages along the A2, M2 and M25 corridor.</p>",
       "children": [
         {
@@ -483,8 +553,31 @@
       "name": "London",
       "icon": "pin",
       "seo_title": "Mobile Car Diagnostics & Coding in South East London",
-      "description": "South-east London weekly, wider London by appointment: Bexley, Bexleyheath, Sidcup, Erith, Bromley, Greenwich and Lewisham.",
-      "intro": "<h2>Diagnostics & coding in London</h2><p>We're in south-east London every week, covering Bexley, Bexleyheath, Sidcup, Erith, Welling, Bromley, Eltham, Greenwich and Lewisham. Further into London we group jobs onto set days, so ask when you book. London's stop-start driving is hard on DPFs and AdBlue systems, and many ULEZ-compliant diesels arrive with exactly those warnings. We fix the fault properly. We never delete emissions equipment.</p>"
+      "description": "South and south-east London weekly, central and north London by arrangement: Bexley, Bromley, Greenwich, Lewisham, Croydon, Canary Wharf and Docklands.",
+      "intro": "<h2>Diagnostics & coding in London</h2><p>We're in south-east London every week, covering Bexley, Bexleyheath, Sidcup, Erith, Welling, Bromley, Eltham, Greenwich and Lewisham. Further into London we group jobs onto set days, so ask when you book. London's stop-start driving is hard on DPFs and AdBlue systems, and many ULEZ-compliant diesels arrive with exactly those warnings. We fix the fault properly. We never delete emissions equipment.</p>",
+      "children": [
+        {
+          "slug": "bexley",
+          "name": "Bexley",
+          "seo_title": "Mobile Car Coding & Diagnostics in Bexley, Bexleyheath & Sidcup",
+          "description": "Mobile coding and diagnostics in Bexley, Bexleyheath, Sidcup, Welling and Erith.",
+          "intro": "<h2>Car coding and diagnostics in Bexley</h2><p>Bexley borough sits right on our doorstep, so Bexleyheath, Sidcup, Welling, Erith and Crayford are covered like North Kent: usually same-week. We work on driveways, at workplaces and at independent garages across the borough.</p>"
+        },
+        {
+          "slug": "bromley",
+          "name": "Bromley",
+          "seo_title": "Mobile Car Coding & Diagnostics in Bromley, Beckenham & Orpington",
+          "description": "Mobile coding and diagnostics in Bromley, Beckenham, Orpington, Chislehurst and Petts Wood.",
+          "intro": "<h2>Car coding and diagnostics in Bromley</h2><p>We cover Bromley town, Beckenham, Orpington, Chislehurst, Petts Wood and Hayes. The German executive cars common here are where coding earns its keep: full-screen CarPlay, performance menus, retrofits and digital service history after independent servicing.</p>"
+        },
+        {
+          "slug": "greenwich",
+          "name": "Greenwich & Lewisham",
+          "seo_title": "Mobile Car Coding & Diagnostics in Greenwich, Woolwich & Lewisham",
+          "description": "Mobile coding and diagnostics in Greenwich, Woolwich, Eltham, Lewisham, Catford, Canary Wharf and Docklands.",
+          "intro": "<h2>Car coding and diagnostics in Greenwich and Lewisham</h2><p>We cover Greenwich, Woolwich, Eltham, Charlton, Lewisham, Catford, Bermondsey, Canary Wharf and the Docklands, at home or at work. Short urban journeys mean DPF and AdBlue warnings are common here; we diagnose on site and tell you whether it's a drive cycle, a regeneration or a part.</p>"
+        }
+      ]
     },
     {
       "slug": "essex",
@@ -936,28 +1029,28 @@
         "variations": [
           {
             "option": "Mercedes-Benz Digital Service Booklet",
-            "price": 45,
-            "trade_price": 35
+            "price": 75,
+            "trade_price": 60
           },
           {
             "option": "Land Rover / Jaguar Online Service History",
-            "price": 45,
-            "trade_price": 35
+            "price": 75,
+            "trade_price": 60
           },
           {
             "option": "BMW / MINI service history",
-            "price": 45,
-            "trade_price": 35
+            "price": 75,
+            "trade_price": 60
           },
           {
             "option": "Ford Digital Service Record",
-            "price": 40,
-            "trade_price": 30
+            "price": 75,
+            "trade_price": 60
           },
           {
             "option": "VW / Audi / SEAT / Skoda digital service schedule",
-            "price": 40,
-            "trade_price": 30
+            "price": 75,
+            "trade_price": 60
           }
         ]
       },
@@ -1331,7 +1424,13 @@
         "bmw-mini",
         "land-rover-jaguar",
         "ford",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "audiences": [
         "trade",
@@ -1613,7 +1712,13 @@
         "land-rover-jaguar",
         "ford",
         "ford-transit",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "audiences": [
         "retail",
@@ -1707,7 +1812,13 @@
         "bmw-mini",
         "land-rover-jaguar",
         "ford",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "audiences": [
         "trade",
@@ -1779,7 +1890,13 @@
         "land-rover-jaguar",
         "ford",
         "volvo",
-        "mercedes-benz"
+        "mercedes-benz",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "audiences": [
         "retail",
@@ -1851,7 +1968,13 @@
         "bmw-mini",
         "land-rover-jaguar",
         "ford",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "audiences": [
         "trade",
@@ -1940,7 +2063,13 @@
         "bmw-mini",
         "land-rover-jaguar",
         "ford",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "audiences": [
         "retail",
@@ -1955,7 +2084,7 @@
       "resolution": [
         "Full network scan of every control module, with fault history and freeze-frame data",
         "Live data and guided tests to confirm the cause",
-        "Written report: what's wrong, how urgent it is, the fix and an estimated cost",
+        "Written report by email: what's wrong, how urgent it is, the fix and an estimated cost",
         "Clear faults on request once you understand them"
       ],
       "caveats": [
@@ -2003,6 +2132,89 @@
       ]
     },
     {
+      "slug": "pre-purchase-diagnostic-scan",
+      "short": "Pre-purchase diagnostic scan",
+      "title": "Pre-Purchase Diagnostic Scan & Written Report",
+      "headline": "Buying a used car? See every stored fault and the service data before you hand over the money",
+      "seo_title": "Pre-Purchase Car Diagnostic Scan & Report | Mobile, Kent & London",
+      "meta_description": "Full manufacturer-level scan of every module before you buy, with stored and pending faults and service data in a written report. Mobile, Kent & London.",
+      "summary": "A full manufacturer-level scan of every control module before you buy: stored and pending faults, warning history, service data and recent adaptations, in a written report you can use to negotiate or walk away. We meet you at the seller's address.",
+      "icon": "engine",
+      "booking": "fixed",
+      "turnaround": "45–60 minutes",
+      "mode": "Mobile — at the seller's address",
+      "categories": [
+        "distress-diagnostics"
+      ],
+      "symptoms": [
+        "engine-management-light",
+        "service-due"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "vw-group",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
+      ],
+      "systems": [
+        "vehicle-systems",
+        "service-records"
+      ],
+      "audiences": [
+        "retail",
+        "trade"
+      ],
+      "requires": [
+        "diagnosis"
+      ],
+      "areas": [],
+      "triggers": [
+        "Buying a used car privately or from a trader",
+        "Warning lights recently cleared before a sale (codes erased but readiness monitors not complete)",
+        "Expensive-to-fix systems: air suspension, DSG / automatic gearboxes, AdBlue, hybrid batteries"
+      ],
+      "resolution": [
+        "Full network scan of every module with manufacturer software, including fault history and freeze-frame data",
+        "Check readiness monitors and recent clear events (a sign faults were wiped before the sale)",
+        "Read service data and the digital service record where the manufacturer allows",
+        "Written report by email, usually before we leave, with what each fault means and a rough repair cost"
+      ],
+      "caveats": [
+        "This is an electronic inspection. It doesn't replace a mechanical inspection, a road test or an HPI / finance check.",
+        "Some faults only appear on a long drive or once the car is fully warm. We'll note anything we can't test on the day.",
+        "We need the seller's permission to connect to the car."
+      ],
+      "prep": [
+        "Registration and the seller's address",
+        "Seller's permission for the scan",
+        "Advert link if you have it"
+      ],
+      "faqs": [
+        {
+          "q": "Can you tell if faults were cleared before the sale?",
+          "a": "Often, yes. Readiness monitors that haven't completed and recent clear events are strong signs codes were wiped shortly before you arrived."
+        },
+        {
+          "q": "Do I get a report?",
+          "a": "Yes. Every job finishes with a written report by email listing the faults found, what they mean and what we did."
+        }
+      ],
+      "product": {
+        "sku": "NK-PREPURCHASE",
+        "name": "Pre-purchase diagnostic scan & report",
+        "price": 120,
+        "trade_price": 100
+      }
+    },
+    {
       "slug": "trade-garage-coding-support",
       "short": "Trade garage coding & fault support",
       "title": "Trade Coding, Adaptation & Fault Support at Your Garage",
@@ -2035,7 +2247,13 @@
         "land-rover-jaguar",
         "ford",
         "ford-transit",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "systems": [
         "vehicle-systems",
@@ -2353,7 +2571,13 @@
         "bmw-mini",
         "land-rover-jaguar",
         "ford",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "audiences": [
         "trade",
@@ -2423,7 +2647,13 @@
         "bmw-mini",
         "land-rover-jaguar",
         "ford",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "audiences": [
         "retail",
@@ -2473,10 +2703,10 @@
   "pages": [
     {
       "slug": "home",
-      "title": "Mobile Car Diagnostics & Coding — North Kent, London, Essex & Sussex",
+      "title": "Car Coding & Diagnostics — North Kent & London",
       "front_page": true,
-      "seo_title": "Car Coding Unlocks & Mobile Diagnostics | Gravesend, Dartford, Medway & London",
-      "meta_description": "Full-screen CarPlay, CarPlay activation, AMG menus, service history and dealer-level diagnostics at your door: North Kent, London, Essex & Sussex.",
+      "seo_title": "NKCoding | Mobile Car Coding & Diagnostics — North Kent & London",
+      "meta_description": "Mobile car coding, CarPlay, retrofits, diagnostics and digital service history with factory software (ODIS, Xentry, ISTA, PIWIS). North Kent & London.",
       "body": [
         [
           "p",
@@ -2493,8 +2723,8 @@
     {
       "slug": "trade",
       "title": "Trade Support for Independent Garages",
-      "seo_title": "Trade Diagnostics & Coding for Independent Garages | Kent & London",
-      "meta_description": "Dealer-level coding, module adaptations, SCR and DPF resets, injector coding and fault support at your garage. Trade pricing across North Kent & London.",
+      "seo_title": "Trade Coding & Diagnostics for Garages — ODIS, Xentry, ISTA, PIWIS | Kent & London",
+      "meta_description": "Mobile ODIS, Xentry, DTS Monaco, ISTA, E-sys, PIWIS and Pathfinder coding, programming and diagnostics at your garage. Trade rates across North Kent & London.",
       "body": [
         [
           "p",
@@ -2516,6 +2746,18 @@
             "SOS / eCall and telematics faults",
             "Retrofit coding for towbars, cameras and lighting"
           ]
+        ],
+        [
+          "h2",
+          "Factory software we bring to your bay"
+        ],
+        [
+          "p",
+          "When your scan tool can't code, programme or adapt it, we can bring the manufacturer's own software to your garage: ODIS for VW Group, Xentry and DTS Monaco for Mercedes-Benz, ISTA and E-sys for BMW and MINI, PIWIS for Porsche, Pathfinder and Topix for Jaguar Land Rover, VIDA, FDRS, Techstream and more."
+        ],
+        [
+          "shortcode",
+          "[nk_software]"
         ],
         [
           "h2",
@@ -2570,7 +2812,7 @@
       "body": [
         [
           "p",
-          "Not sure which service you need, or whether your car is compatible? Tell us the registration, what's on the dash and where the car is. We'll reply with a straight answer and a price, usually the same working day."
+          "Not sure which service you need, or whether your car is compatible? Call or WhatsApp <a href=\"tel:+447722115258\">07722 115258</a>, email <a href=\"mailto:shailendavdra@gmail.com\">shailendavdra@gmail.com</a>, or tell us below and we'll reply with a straight answer and a price."
         ],
         [
           "shortcode",
@@ -2580,28 +2822,34 @@
     },
     {
       "slug": "equipment",
-      "title": "Our Equipment & Honest Limits",
-      "seo_title": "Dealer-Level Diagnostic Equipment & What We Can (and Can't) Do",
-      "meta_description": "TabScan T6 Pro Max with Xentry, DTS Monaco, ODIS, SDD / Pathfinder, Ford and Volvo software over CAN, DoIP and ENET, plus an honest list of limits.",
+      "title": "Factory Diagnostic Software & Equipment",
+      "seo_title": "Factory Diagnostic Software: ODIS, Xentry, ISTA, PIWIS, Pathfinder | NKCoding",
+      "meta_description": "The manufacturer software we bring to your car or garage: ODIS, Xentry, DTS Monaco, ISTA, E-sys, PIWIS, Pathfinder, Topix, VIDA, FDRS, Techstream and more.",
       "body": [
         [
           "p",
-          "Good diagnostics comes down to two things: the right software, and being straight about its limits. Here's both."
+          "Generic scanners read basic codes and guess. We run each manufacturer's own diagnostic, coding and programming software, so coding, programming and adaptations are done to factory specification and documented in a written report. Here's the software, the interface it runs through, and the honest limits."
         ],
         [
           "h2",
-          "The kit"
+          "Factory software by marque"
+        ],
+        [
+          "shortcode",
+          "[nk_software]"
+        ],
+        [
+          "p",
+          "Plus the manufacturers' online portals for SCN / online coding, software updates and digital service history, where access is available. Don't see your marque? Send the make, model and year and we'll tell you straight away."
+        ],
+        [
+          "h2",
+          "The interface and power"
         ],
         [
           "ul",
           [
-            "<strong>TabScan T6 Pro Max</strong> vehicle communication interface (J2534 pass-thru) with CAN, DoIP and ENET connections, so it talks to older CAN-only cars and the latest Ethernet-based platforms",
-            "<strong>Mercedes-Benz:</strong> Xentry diagnostics and DTS Monaco engineering software for variant coding and head unit / cluster configuration",
-            "<strong>VW Group (VW, Audi, SEAT, Skoda, Cupra):</strong> ODIS service and engineering functions",
-            "<strong>Land Rover & Jaguar:</strong> SDD for older platforms and Pathfinder for current ones",
-            "<strong>Ford:</strong> manufacturer diagnostic software for SYNC 3, module programming and service functions",
-            "<strong>Volvo:</strong> manufacturer diagnostic software for SPA and CMA platforms",
-            "<strong>BMW & MINI:</strong> diagnostics and coding over ENET / DoIP",
+            "<strong>TabScan T6 Pro Max</strong> vehicle communication interface (J2534 pass-thru) with CAN, DoIP and ENET connections, running the factory software above, from older CAN-only cars to the latest Ethernet-based platforms",
             "<strong>Stabilised programming power supply</strong> for software loads and bench / ECU work, so a voltage dip never interrupts a flash"
           ]
         ],
@@ -2611,7 +2859,7 @@
         ],
         [
           "p",
-          "Manufacturer software reads every module, not just the engine, and runs the same guided tests, adaptations and calibrations as a main dealer workshop. That's why we can do AdBlue dosing tests, air suspension calibration, EPB service and module coding at your door."
+          "Manufacturer software reads every module, not just the engine, and runs the same guided tests, adaptations and calibrations as a main dealer workshop. That's why we can do AdBlue dosing tests, air suspension calibration, EPB service and module coding at your door, and why independent garages call us when their scan tool can't finish a job."
         ],
         [
           "h2",
@@ -2655,13 +2903,13 @@
     },
     {
       "slug": "marques",
-      "title": "Marques & Chassis",
-      "seo_title": "Marques We Diagnose & Code — Mercedes, VW Group, BMW, JLR, Ford, Volvo",
-      "meta_description": "Dealer-level diagnostics and coding for Mercedes-Benz, VW Group, BMW & MINI, Land Rover & Jaguar, Ford and Volvo, with notes for each platform.",
+      "title": "Marques, Factory Software & Head Units",
+      "seo_title": "Car Brands & Factory Diagnostic Software We Cover | NKCoding Kent & London",
+      "meta_description": "12 marque groups and their factory software: Mercedes Xentry, VW Group ODIS, BMW ISTA, Porsche PIWIS, JLR Pathfinder, Volvo VIDA, Ford FDRS and more.",
       "body": [
         [
           "p",
-          "Choose your manufacturer to see the jobs we handle for it, platform notes and what needs online manufacturer access."
+          "One specialist for all of them. Choose your manufacturer to see the factory software we use, the jobs we handle and platform notes, or pick your head unit or vehicle system below."
         ]
       ]
     },

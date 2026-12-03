@@ -26,6 +26,21 @@ class NKC_Schema {
 		return home_url( '/#business' );
 	}
 
+	/** Services, marques and every factory software platform: what B2B and AI search match on. */
+	public static function knows_about() {
+		$list = array( 'Vehicle diagnostics', 'ECU and module coding', 'Module programming', 'Full-screen Apple CarPlay coding', 'Apple CarPlay and Android Auto activation', 'Digital service history updates', 'AdBlue / SCR fault repair', 'DPF regeneration', 'Air suspension calibration', 'Pre-purchase diagnostic scans' );
+		$terms = get_terms( array( 'taxonomy' => 'nk_marque', 'hide_empty' => false, 'parent' => 0 ) );
+		if ( ! is_wp_error( $terms ) ) {
+			foreach ( $terms as $t ) {
+				$list[] = $t->name . ' diagnostics and coding';
+			}
+		}
+		foreach ( nkc_all_software() as $sw ) {
+			$list[] = $sw;
+		}
+		return array_values( array_unique( $list ) );
+	}
+
 	public static function business() {
 		$areas = array();
 		$terms = get_terms( array( 'taxonomy' => 'nk_area', 'hide_empty' => false ) );
@@ -38,12 +53,14 @@ class NKC_Schema {
 			'@type'       => 'AutoRepair',
 			'@id'         => self::business_id(),
 			'name'        => nkc_setting( 'business_name' ),
+			'alternateName' => nkc_setting( 'legal_name' ),
 			'url'         => home_url( '/' ),
 			'description' => get_bloginfo( 'description' ),
 			'priceRange'  => nkc_setting( 'price_range' ),
 			'areaServed'  => $areas,
-			'knowsAbout'  => array( 'Vehicle diagnostics', 'AdBlue / SCR fault repair', 'DPF regeneration', 'Electronic parking brake service', 'ECU and module coding', 'Apple CarPlay and Android Auto activation', 'Digital service history' ),
+			'knowsAbout'  => self::knows_about(),
 		);
+		$b = array_filter( $b );
 		if ( nkc_setting( 'phone' ) ) {
 			$b['telephone'] = nkc_tel();
 		}

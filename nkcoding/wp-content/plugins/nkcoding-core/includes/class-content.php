@@ -82,6 +82,7 @@ class NKC_Content {
 			);
 			register_term_meta( $tax, 'nk_icon', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'sanitize_callback' => 'sanitize_key' ) );
 			register_term_meta( $tax, 'nk_seo_title', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'sanitize_callback' => 'sanitize_text_field' ) );
+			register_term_meta( $tax, 'nk_software', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'sanitize_callback' => 'sanitize_text_field' ) );
 			register_term_meta( $tax, 'nk_kind', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'sanitize_callback' => 'sanitize_key' ) );
 			register_term_meta( $tax, 'nk_intro', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'sanitize_callback' => 'wp_kses_post' ) );
 		}

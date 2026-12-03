@@ -5,14 +5,6 @@
 
 defined( 'ABSPATH' ) || exit;
 get_header();
-$software = array(
-	'mercedes-benz'     => 'Xentry · DTS Monaco',
-	'vw-group'          => 'ODIS',
-	'bmw-mini'          => 'ENET · DoIP',
-	'land-rover-jaguar' => 'SDD · Pathfinder',
-	'ford'              => __( 'Manufacturer software', 'nkcoding' ),
-	'volvo'             => __( 'Manufacturer software', 'nkcoding' ),
-);
 while ( have_posts() ) :
 	the_post();
 	?>
@@ -27,11 +19,12 @@ while ( have_posts() ) :
 	</header>
 	<div class="nk-wrap nk-section nk-section--tight">
 		<ul class="nk-area-cards" role="list" data-reveal>
-			<?php foreach ( nkt_terms( 'nk_marque' ) as $m ) : ?>
+			<?php foreach ( nkt_terms( 'nk_marque', array( 'parent' => 0 ) ) as $m ) : ?>
 				<li class="nk-area-card">
 					<h2><a href="<?php echo esc_url( get_term_link( $m ) ); ?>"><?php echo esc_html( $m->name ); ?></a></h2>
-					<?php if ( isset( $software[ $m->slug ] ) ) : ?>
-						<p class="nk-area-card__note"><?php echo esc_html( $software[ $m->slug ] ); ?></p>
+					<?php $sw = function_exists( 'nkc_term_software' ) ? nkc_term_software( $m ) : array(); ?>
+					<?php if ( $sw ) : ?>
+						<p class="nk-area-card__note"><?php echo esc_html( implode( ' · ', $sw ) ); ?></p>
 					<?php endif; ?>
 					<p><?php echo esc_html( wp_strip_all_tags( $m->description ) ); ?></p>
 					<?php $kids = nkt_terms( 'nk_marque', array( 'parent' => $m->term_id ) ); ?>

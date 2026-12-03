@@ -215,6 +215,13 @@ class NKC_Admin {
 			<th scope="row"><label for="nk_seo_title"><?php esc_html_e( 'Page H1 / SEO title', 'nkcoding' ); ?></label></th>
 			<td><input name="nk_seo_title" id="nk_seo_title" type="text" value="<?php echo esc_attr( get_term_meta( $term->term_id, 'nk_seo_title', true ) ); ?>"></td>
 		</tr>
+		<?php if ( 'nk_marque' === $term->taxonomy ) : ?>
+		<tr class="form-field">
+			<th scope="row"><label for="nk_software"><?php esc_html_e( 'Factory software', 'nkcoding' ); ?></label></th>
+			<td><input name="nk_software" id="nk_software" type="text" value="<?php echo esc_attr( get_term_meta( $term->term_id, 'nk_software', true ) ); ?>">
+			<p class="description"><?php esc_html_e( 'Separate with " · ", e.g. "ODIS-S · ODIS-E". Shown on marque pages, the software table, the home page and in structured data, so garages searching for the software find you. Chassis terms inherit their marque\'s list.', 'nkcoding' ); ?></p></td>
+		</tr>
+		<?php endif; ?>
 		<?php if ( 'nk_symptom' === $term->taxonomy ) : ?>
 		<tr class="form-field">
 			<th scope="row"><label for="nk_kind"><?php esc_html_e( 'Kind', 'nkcoding' ); ?></label></th>
@@ -240,6 +247,9 @@ class NKC_Admin {
 		update_term_meta( $term_id, 'nk_icon', sanitize_key( wp_unslash( $_POST['nk_icon'] ?? '' ) ) );
 		update_term_meta( $term_id, 'nk_seo_title', sanitize_text_field( wp_unslash( $_POST['nk_seo_title'] ?? '' ) ) );
 		update_term_meta( $term_id, 'nk_intro', wp_kses_post( wp_unslash( $_POST['nk_intro'] ?? '' ) ) );
+		if ( isset( $_POST['nk_software'] ) ) {
+			update_term_meta( $term_id, 'nk_software', sanitize_text_field( wp_unslash( $_POST['nk_software'] ) ) );
+		}
 		if ( isset( $_POST['nk_kind'] ) ) {
 			update_term_meta( $term_id, 'nk_kind', 'feature' === $_POST['nk_kind'] ? 'feature' : 'fault' );
 		}
@@ -255,6 +265,7 @@ class NKC_Admin {
 	public static function fields() {
 		return array(
 			'business_name'     => array( __( 'Business name', 'nkcoding' ), 'text' ),
+			'legal_name'        => array( __( 'Full trading name (schema alternateName)', 'nkcoding' ), 'text' ),
 			'phone'             => array( __( 'Phone (shown in header & call buttons)', 'nkcoding' ), 'text' ),
 			'whatsapp'          => array( __( 'WhatsApp number (blank = same as phone)', 'nkcoding' ), 'text' ),
 			'email'             => array( __( 'Enquiry email', 'nkcoding' ), 'email' ),

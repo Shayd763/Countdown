@@ -143,7 +143,7 @@
         {
           "slug": "mercedes-benz",
           "name": "Mercedes-Benz",
-          "description": "Xentry diagnostics and DTS Monaco engineering for Mercedes-Benz cars and vans: AdBlue/SCR, SOS faults, Airmatic, service records and coding.",
+          "description": "Xentry and DAS diagnostics, Vediamo and DTS Monaco engineering coding for Mercedes-Benz cars and vans: SCN coding, retrofits, AdBlue/SCR, SOS faults, Airmatic and service records.",
           "children": [
             {
               "slug": "mercedes-w205",
@@ -180,7 +180,7 @@
         {
           "slug": "vw-group",
           "name": "VW Group (VW, Audi, SEAT, Skoda, Cupra)",
-          "description": "ODIS diagnostics and coding for Volkswagen, Audi, SEAT, Skoda and Cupra: AdBlue faults, DPF, EPB, CarPlay on MIB units, cluster and comfort coding.",
+          "description": "ODIS-S service and ODIS-E engineering for Volkswagen, Audi, SEAT, Skoda and Cupra: long coding, adaptation channels, component protection, CarPlay on MIB units and cluster coding.",
           "children": [
             {
               "slug": "vw-mqb",
@@ -207,7 +207,7 @@
         {
           "slug": "bmw-mini",
           "name": "BMW & MINI",
-          "description": "BMW and MINI diagnostics over ENET/DoIP: battery registration, service resets, EPB, AdBlue on diesels and coding on F and G-series.",
+          "description": "ISTA-D diagnostics, ISTA-P programming and E-sys coding for BMW and MINI F- and G-series: retrofits, full-screen CarPlay, battery registration, service resets and EPB.",
           "children": [
             {
               "slug": "bmw-f-series",
@@ -227,9 +227,14 @@
           ]
         },
         {
+          "slug": "porsche",
+          "name": "Porsche",
+          "description": "PIWIS 3 and PIWIS 2 coding, programming and feature activation across the Porsche range, always to the correct specification for the VIN."
+        },
+        {
           "slug": "land-rover-jaguar",
           "name": "Land Rover & Jaguar",
-          "description": "SDD and Pathfinder diagnostics for Land Rover and Jaguar: air suspension calibration, AdBlue/SCR, DPF, EPB and module configuration.",
+          "description": "Pathfinder and SDD diagnostics with Topix online programming for Land Rover and Jaguar: module programming, car configuration, air suspension calibration, AdBlue/SCR and DPF.",
           "children": [
             {
               "slug": "lr-l494",
@@ -254,9 +259,26 @@
           ]
         },
         {
+          "slug": "volvo",
+          "name": "Volvo",
+          "description": "VIDA diagnostics, software downloads and CEM coding on Volvo SPA and CMA platforms: AdBlue/SCR, DPF, EPB, battery registration and air suspension.",
+          "children": [
+            {
+              "slug": "volvo-spa",
+              "name": "SPA (XC90, XC60, S90/V90)",
+              "description": "2015-on large Volvos."
+            },
+            {
+              "slug": "volvo-cma",
+              "name": "CMA (XC40)",
+              "description": "Compact Volvo platform."
+            }
+          ]
+        },
+        {
           "slug": "ford",
           "name": "Ford",
-          "description": "Ford car and Transit van diagnostics: AdBlue/SCR, DPF, injector coding, battery monitoring resets and SYNC 3 updates.",
+          "description": "FDRS and IDS diagnostics and programming for Ford cars and Transit vans: as-built coding, PMI, AdBlue/SCR, DPF, injector coding and SYNC 3.",
           "children": [
             {
               "slug": "ford-transit",
@@ -276,21 +298,29 @@
           ]
         },
         {
-          "slug": "volvo",
-          "name": "Volvo",
-          "description": "Volvo diagnostics on SPA and CMA platforms: AdBlue/SCR, DPF, EPB, battery registration and air suspension calibration.",
-          "children": [
-            {
-              "slug": "volvo-spa",
-              "name": "SPA (XC90, XC60, S90/V90)",
-              "description": "2015-on large Volvos."
-            },
-            {
-              "slug": "volvo-cma",
-              "name": "CMA (XC40)",
-              "description": "Compact Volvo platform."
-            }
-          ]
+          "slug": "toyota-lexus",
+          "name": "Toyota & Lexus",
+          "description": "Techstream and GTS diagnostics, customisation settings, resets and adaptations for Toyota and Lexus, including hybrids."
+        },
+        {
+          "slug": "honda",
+          "name": "Honda & Acura",
+          "description": "HDS and i-HDS diagnostics, programming and adaptations for Honda and Acura."
+        },
+        {
+          "slug": "vauxhall-opel",
+          "name": "Vauxhall & Opel",
+          "description": "GDS2 and Tech2 coding, programming and configuration for Vauxhall and Opel."
+        },
+        {
+          "slug": "nissan-renault",
+          "name": "Nissan, Renault & Dacia",
+          "description": "CONSULT III+ for Nissan and Infiniti, CLIP for Renault and Dacia: diagnostics, coding and resets."
+        },
+        {
+          "slug": "peugeot-citroen-ds",
+          "name": "Peugeot, Citroën & DS",
+          "description": "DiagBox diagnostics, telecoding and resets for Peugeot, Citroën, DS and Stellantis-platform Vauxhalls."
         }
       ]
     },
@@ -437,7 +467,7 @@
         {
           "slug": "north-kent",
           "name": "North Kent",
-          "description": "Our home patch. Same-week mobile diagnostics and coding across Gravesend, Dartford, Medway and the villages in between.",
+          "description": "Our home patch: Dartford, Greenhithe, Swanscombe, Gravesend, Northfleet, Meopham, Swanley, Longfield, Sevenoaks and Medway. Usually same-week availability.",
           "children": [
             {
               "slug": "gravesend",
@@ -459,7 +489,24 @@
         {
           "slug": "london",
           "name": "London",
-          "description": "South-east London weekly, wider London by appointment: Bexley, Bexleyheath, Sidcup, Erith, Bromley, Greenwich and Lewisham."
+          "description": "South and south-east London weekly, central and north London by arrangement: Bexley, Bromley, Greenwich, Lewisham, Croydon, Canary Wharf and Docklands.",
+          "children": [
+            {
+              "slug": "bexley",
+              "name": "Bexley",
+              "description": "Mobile coding and diagnostics in Bexley, Bexleyheath, Sidcup, Welling and Erith."
+            },
+            {
+              "slug": "bromley",
+              "name": "Bromley",
+              "description": "Mobile coding and diagnostics in Bromley, Beckenham, Orpington, Chislehurst and Petts Wood."
+            },
+            {
+              "slug": "greenwich",
+              "name": "Greenwich & Lewisham",
+              "description": "Mobile coding and diagnostics in Greenwich, Woolwich, Eltham, Lewisham, Catford, Canary Wharf and Docklands."
+            }
+          ]
         },
         {
           "slug": "essex",
@@ -798,28 +845,28 @@
         "variations": [
           {
             "option": "Mercedes-Benz Digital Service Booklet",
-            "price": 45,
-            "trade_price": 35
+            "price": 75,
+            "trade_price": 60
           },
           {
             "option": "Land Rover / Jaguar Online Service History",
-            "price": 45,
-            "trade_price": 35
+            "price": 75,
+            "trade_price": 60
           },
           {
             "option": "BMW / MINI service history",
-            "price": 45,
-            "trade_price": 35
+            "price": 75,
+            "trade_price": 60
           },
           {
             "option": "Ford Digital Service Record",
-            "price": 40,
-            "trade_price": 30
+            "price": 75,
+            "trade_price": 60
           },
           {
             "option": "VW / Audi / SEAT / Skoda digital service schedule",
-            "price": 40,
-            "trade_price": 30
+            "price": 75,
+            "trade_price": 60
           }
         ]
       }
@@ -1115,7 +1162,13 @@
         "bmw-mini",
         "land-rover-jaguar",
         "ford",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "systems": [
         "body-gateway-modules"
@@ -1309,7 +1362,13 @@
         "land-rover-jaguar",
         "ford",
         "ford-transit",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "systems": [
         "dpf-system"
@@ -1368,7 +1427,13 @@
         "bmw-mini",
         "land-rover-jaguar",
         "ford",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "systems": [
         "epb-system"
@@ -1427,7 +1492,13 @@
         "land-rover-jaguar",
         "ford",
         "volvo",
-        "mercedes-benz"
+        "mercedes-benz",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "systems": [
         "battery-management"
@@ -1488,7 +1559,13 @@
         "bmw-mini",
         "land-rover-jaguar",
         "ford",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "systems": [
         "body-gateway-modules",
@@ -1553,7 +1630,13 @@
         "bmw-mini",
         "land-rover-jaguar",
         "ford",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "systems": [
         "vehicle-systems"
@@ -1609,6 +1692,72 @@
     },
     {
       "order": 17,
+      "url": "/fix/pre-purchase-diagnostic-scan/",
+      "slug": "pre-purchase-diagnostic-scan",
+      "short": "Pre-purchase diagnostic scan",
+      "h1": "Buying a used car? See every stored fault and the service data before you hand over the money",
+      "summary": "A full manufacturer-level scan of every control module before you buy: stored and pending faults, warning history, service data and recent adaptations, in a written report you can use to negotiate or walk away. We meet you at the seller's address.",
+      "categories": [
+        "distress-diagnostics"
+      ],
+      "problems": [
+        "engine-management-light",
+        "service-due"
+      ],
+      "marques": [
+        "mercedes-benz",
+        "vw-group",
+        "bmw-mini",
+        "land-rover-jaguar",
+        "ford",
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
+      ],
+      "systems": [
+        "vehicle-systems",
+        "service-records"
+      ],
+      "audiences": [
+        "retail",
+        "trade"
+      ],
+      "job_type": [
+        "diagnosis"
+      ],
+      "booking": "fixed",
+      "turnaround": "45–60 minutes",
+      "mode": "Mobile — at the seller's address",
+      "caveats": [
+        "This is an electronic inspection. It doesn't replace a mechanical inspection, a road test or an HPI / finance check.",
+        "Some faults only appear on a long drive or once the car is fully warm. We'll note anything we can't test on the day.",
+        "We need the seller's permission to connect to the car."
+      ],
+      "faq_count": 2,
+      "product": {
+        "sku": "NK-PREPURCHASE",
+        "name": "Pre-purchase diagnostic scan & report",
+        "type": "simple",
+        "virtual": true,
+        "catalog_visibility": "hidden",
+        "intake": [
+          "nk_reg",
+          "nk_vin",
+          "nk_symptom",
+          "nk_postcode",
+          "nk_location",
+          "nk_date"
+        ],
+        "price": 120,
+        "trade_price": 100
+      }
+    },
+    {
+      "order": 18,
       "url": "/fix/trade-garage-coding-support/",
       "slug": "trade-garage-coding-support",
       "short": "Trade garage coding & fault support",
@@ -1635,7 +1784,13 @@
         "land-rover-jaguar",
         "ford",
         "ford-transit",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "systems": [
         "vehicle-systems",
@@ -1695,7 +1850,7 @@
       }
     },
     {
-      "order": 18,
+      "order": 19,
       "url": "/fix/nox-sensor-adblue-doser-adaptation/",
       "slug": "nox-sensor-adblue-doser-adaptation",
       "short": "NOx sensor & AdBlue part adaptations",
@@ -1756,7 +1911,7 @@
       }
     },
     {
-      "order": 19,
+      "order": 20,
       "url": "/fix/dpf-replacement-pressure-sensor-reset/",
       "slug": "dpf-replacement-pressure-sensor-reset",
       "short": "New DPF / pressure sensor reset",
@@ -1813,7 +1968,7 @@
       }
     },
     {
-      "order": 20,
+      "order": 21,
       "url": "/fix/injector-coding/",
       "slug": "injector-coding",
       "short": "Injector coding",
@@ -1871,7 +2026,7 @@
       }
     },
     {
-      "order": 21,
+      "order": 22,
       "url": "/fix/post-repair-adaptations/",
       "slug": "post-repair-adaptations",
       "short": "Steering angle, throttle & gearbox adaptations",
@@ -1890,7 +2045,13 @@
         "bmw-mini",
         "land-rover-jaguar",
         "ford",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "systems": [
         "body-gateway-modules",
@@ -1930,7 +2091,7 @@
       }
     },
     {
-      "order": 22,
+      "order": 23,
       "url": "/fix/service-light-reset/",
       "slug": "service-light-reset",
       "short": "Service light reset",
@@ -1948,7 +2109,13 @@
         "bmw-mini",
         "land-rover-jaguar",
         "ford",
-        "volvo"
+        "volvo",
+        "porsche",
+        "toyota-lexus",
+        "honda",
+        "vauxhall-opel",
+        "nissan-renault",
+        "peugeot-citroen-ds"
       ],
       "systems": [
         "service-records"
